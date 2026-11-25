@@ -20,11 +20,11 @@ import { definition as scorecardGroupDashboardDefinitionNoTs } from './scorecard
 
 // Matrix
 import {
-  definition as matrixChartsDashboardDefinition,
-  monthlyDefinition as matrixChartDashboardDefinitionMonthly,
   annuallyDefinition as matrixChartDashboardDefinitionAnnually,
-  bucketedDefinition as matrixChartDashboardDefinitionBucketed,
   autoBucketedDefinition as matrixChartDashboardDefinitionAutoBucketed,
+  bucketedDefinition as matrixChartDashboardDefinitionBucketed,
+  monthlyDefinition as matrixChartDashboardDefinitionMonthly,
+  definition as matrixChartsDashboardDefinition,
 } from './matrix/definitions/definition'
 import { definition as matrixChartsDashboardDefinitionInvalid } from './matrix/definitions/definition-invalid'
 
@@ -44,12 +44,12 @@ import { definition as lineChartsDashboardDefinitionMergedDataset } from './line
 
 // line-timeseries
 import { definition as lineTimeseriesDashboardDefinition } from './line-timeseries/definitions/definition'
+import { definition as lineTimeseriesDashboardDefinitionBadData } from './line-timeseries/definitions/definition-bad-data'
 import { definition as lineTimeseriesDashboardDefinitionDaily } from './line-timeseries/definitions/definition-granularity-daily'
 import { definition as lineTimeseriesDashboardDefinitionMonthly } from './line-timeseries/definitions/definition-granularity-monthly'
 import { definition as lineTimeseriesDashboardDefinitionAnnually } from './line-timeseries/definitions/definition-granularity-yearly'
 import { definition as lineTimeseriesDashboardDefinitionInvalidVisDefinitions } from './line-timeseries/definitions/definition-invalid'
 import { definition as lineTimeseriesDashboardDefinitionMergedDataset } from './line-timeseries/definitions/definition-merged'
-import { definition as lineTimeseriesDashboardDefinitionBadData } from './line-timeseries/definitions/definition-bad-data'
 
 // Boxplot
 import { definition as boxPlotChartsDashboardDefinition } from './boxplot/definitions/definition'

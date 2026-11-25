@@ -7,6 +7,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   name: 'Bar charts dashboard',
   description:
     'This dashboard represents example Bar visualisations using the default dataset. The dashboard aims to show all the options available to display a Bar using the default dataset.',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

@@ -72,6 +72,74 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/v2/reports/{reportId}/{reportVariantId}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Returns the dataset for the given report ID and report variant ID filtered by the filters provided in the query. */
+    get: operations['configuredApiDatasetV2']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/v2/reports/{reportId}/{reportVariantId}/tables/{tableId}/result': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Returns the resulting rows of the executed statement in a paginated fashion which has been stored in a dedicated table. */
+    get: operations['getQueryExecutionResultV2']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/v2/reports/{reportId}/dashboards/{dashboardId}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Returns the dataset for the given report ID and dashboard ID filtered by the filters provided in the query. */
+    get: operations['configuredApiDatasetForDashboardV2']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/v2/reports/{reportId}/dashboards/{dashboardId}/tables/{tableId}/result': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Returns the resulting rows of the executed statement in a paginated fashion which has been stored in a dedicated table. */
+    get: operations['getDashboardQueryExecutionResultV2']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/user/subscriptions': {
     parameters: {
       query?: never
@@ -565,6 +633,63 @@ export interface components {
       /** Format: int32 */
       id?: number | null
     }
+    ColumnChange: {
+      columnName: string
+      newColumnValue: string
+    }
+    Condition: {
+      match?: string[] | null
+      exists?: string[] | null
+    }
+    LaoPolicyMetadata: WithRequired<components['schemas']['PolicySpecificMetadata'], 'policyType'> & {
+      identifyingColumn: string
+      identifyingColumnValue: string
+    }
+    Policy: {
+      id: string
+      /** @enum {string} */
+      type: 'ROW_LEVEL' | 'ACCESS' | 'LAO'
+      _action?: string[] | null
+      rule: components['schemas']['Rule'][]
+      name?: string | null
+      description?: string | null
+      action: string[]
+    }
+    PolicyBasedDataChange: {
+      rowIdentifier: components['schemas']['RowIdentifier']
+      columnChanges: components['schemas']['ColumnChange'][]
+      policy: components['schemas']['Policy']
+      policySpecificMetaData: components['schemas']['LaoPolicyMetadata']
+    }
+    PolicySpecificMetadata: {
+      /** @enum {string} */
+      policyType: 'ROW_LEVEL' | 'ACCESS' | 'LAO'
+    }
+    ReportExecutionResults: {
+      policyBasedDataChanges: components['schemas']['PolicyBasedDataChange'][]
+      data: {
+        [key: string]: unknown
+      }[]
+      /** @enum {string} */
+      resultType: 'REPORT' | 'DASHBOARD'
+    }
+    RowIdentifier: {
+      /** Format: int64 */
+      rowIndex: number
+    }
+    Rule: {
+      /** @enum {string} */
+      effect: 'PERMIT' | 'DENY'
+      condition?: components['schemas']['Condition'][] | null
+    }
+    DashboardExecutionResults: {
+      policyBasedDataChanges: components['schemas']['PolicyBasedDataChange'][]
+      data: {
+        [key: string]: unknown
+      }[]
+      /** @enum {string} */
+      resultType: 'REPORT' | 'DASHBOARD'
+    }
     UserReportSubscription: {
       userId: string
       reportId: string
@@ -712,7 +837,6 @@ export interface components {
         | 'autocompletemulti'
       mandatory: boolean
       pattern?: string | null
-      hint?: string | null
       staticOptions?: components['schemas']['FilterOption'][] | null
       dynamicOptions?: components['schemas']['DynamicFilterOption'] | null
       defaultValue?: string | null
@@ -751,6 +875,7 @@ export interface components {
       minSelected?: number | null
       /** Format: int32 */
       maxSelected?: number | null
+      hint?: string | null
     }
     FilterOption: {
       name: string
@@ -815,6 +940,7 @@ export interface components {
       id: string
       name: string
       description?: string | null
+      metadata: components['schemas']['MetaDataDefinition']
       sections: components['schemas']['DashboardSectionDefinition'][]
       filterFields?: components['schemas']['FieldDefinition'][] | null
       childVariants?: components['schemas']['DashboardDefinition'][] | null
@@ -858,7 +984,6 @@ export interface components {
     }
     DashboardVisualisationDefinition: {
       id: string
-      variantId?: string
       /** @enum {string} */
       type:
         | 'list'
@@ -875,6 +1000,11 @@ export interface components {
       description?: string | null
       columns: components['schemas']['DashboardVisualisationColumnsDefinition']
       options?: components['schemas']['DashboardOptionDefinition'] | null
+    }
+    MetaDataDefinition: {
+      author: string
+      owner: string
+      datasource?: string | null
     }
     ValueVisualisationColumnDefinition: {
       id: string
@@ -1108,6 +1238,322 @@ export interface operations {
         }
         content: {
           'application/json': components['schemas']['MissingReportSubmission']
+        }
+      }
+      /** @description Bad Request */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Gone */
+      410: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  configuredApiDatasetV2: {
+    parameters: {
+      query: {
+        selectedPage?: number
+        pageSize?: number
+        sortColumn?: string
+        sortedAsc?: boolean
+        /**
+         * @description The filter query parameters have to start with the prefix "filters." followed by the name of the filter.
+         *           For range filters, like date for instance, these need to be followed by a .start or .end suffix accordingly.
+         *           For multiselect filters, these are passed as one query parameter per filter with a comma separated list of values:
+         *           filters.someMultiselectFilter=a,b,c
+         * @example {
+         *       "filters.date.start": "2023-04-25",
+         *       "filters.date.end": "2023-05-30",
+         *       "filters.someMultiselectFilter": "a,b,c"
+         *     }
+         */
+        filters: {
+          [key: string]: string
+        }
+      }
+      header?: never
+      path: {
+        reportId: string
+        reportVariantId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Bad Request */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Gone */
+      410: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description default response */
+      default: {
+        headers: {
+          /** @description Provides additional information about why no data has been returned. */
+          'x-no-data-warning'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ReportExecutionResults']
+        }
+      }
+    }
+  }
+  getQueryExecutionResultV2: {
+    parameters: {
+      query: {
+        selectedPage?: number
+        pageSize?: number
+        /**
+         * @description The filter query parameters have to start with the prefix "filters." followed by the name of the filter.
+         *           For range filters, like date for instance, these need to be followed by a .start or .end suffix accordingly.
+         *           For multiselect filters, these are passed as one query parameter per filter with a comma separated list of values:
+         *           filters.someMultiselectFilter=a,b,c
+         * @example {
+         *       "filters.date.start": "2023-04-25",
+         *       "filters.date.end": "2023-05-30",
+         *       "filters.someMultiselectFilter": "a,b,c"
+         *     }
+         */
+        filters: {
+          [key: string]: string
+        }
+        sortColumn?: string
+        sortedAsc?: boolean
+      }
+      header?: never
+      path: {
+        reportId: string
+        reportVariantId: string
+        tableId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ReportExecutionResults']
+        }
+      }
+      /** @description Bad Request */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Gone */
+      410: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  configuredApiDatasetForDashboardV2: {
+    parameters: {
+      query: {
+        selectedPage?: number
+        pageSize?: number
+        sortColumn?: string
+        sortedAsc?: boolean
+        /**
+         * @description The filter query parameters have to start with the prefix "filters." followed by the name of the filter.
+         *           For range filters, like date for instance, these need to be followed by a .start or .end suffix accordingly.
+         *           For multiselect filters, these are passed as one query parameter per filter with a comma separated list of values:
+         *           filters.someMultiselectFilter=a,b,c
+         * @example {
+         *       "filters.date.start": "2023-04-25",
+         *       "filters.date.end": "2023-05-30",
+         *       "filters.someMultiselectFilter": "a,b,c"
+         *     }
+         */
+        filters: {
+          [key: string]: string
+        }
+      }
+      header?: never
+      path: {
+        reportId: string
+        dashboardId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Bad Request */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Gone */
+      410: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description Too Many Requests */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+      /** @description default response */
+      default: {
+        headers: {
+          /** @description Provides additional information about why no data has been returned. */
+          'x-no-data-warning'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['DashboardExecutionResults']
+        }
+      }
+    }
+  }
+  getDashboardQueryExecutionResultV2: {
+    parameters: {
+      query: {
+        selectedPage?: number
+        pageSize?: number
+        /**
+         * @description The filter query parameters have to start with the prefix "filters." followed by the name of the filter.
+         *           For range filters, like date for instance, these need to be followed by a .start or .end suffix accordingly.
+         *           For multiselect filters, these are passed as one query parameter per filter with a comma separated list of values:
+         *           filters.someMultiselectFilter=a,b,c
+         * @example {
+         *       "filters.date.start": "2023-04-25",
+         *       "filters.date.end": "2023-05-30",
+         *       "filters.someMultiselectFilter": "a,b,c"
+         *     }
+         */
+        filters: {
+          [key: string]: string
+        }
+      }
+      header?: never
+      path: {
+        reportId: string
+        dashboardId: string
+        tableId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['DashboardExecutionResults']
         }
       }
       /** @description Bad Request */
@@ -2888,4 +3334,7 @@ export interface operations {
       }
     }
   }
+}
+type WithRequired<T, K extends keyof T> = T & {
+  [P in K]-?: T[P]
 }

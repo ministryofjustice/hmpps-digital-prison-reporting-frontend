@@ -117,6 +117,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'dashboard-audit-testing-line',
   name: 'line chart - Audit testing',
   description: 'Test Dashboard used for audit testing of Line charts',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-0',

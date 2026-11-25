@@ -6,6 +6,10 @@ const basicDefinition: components['schemas']['DashboardDefinition'] = {
   id: 'matrix-examples',
   name: 'Matrix - daily',
   description: 'Matrix examples',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'matrix-auto-bucketed',
@@ -67,6 +71,10 @@ export const autoBucketedDefinition: components['schemas']['DashboardDefinition'
   id: 'matrix-examples_auto_bucketed',
   name: 'Matrix - auto bucketed',
   description: 'Matrix examples',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'matrix-auto-bucketed',
@@ -93,6 +101,10 @@ export const bucketedDefinition: components['schemas']['DashboardDefinition'] = 
   id: 'matrix-examples_bucketed',
   name: 'Matrix - custom bucketed',
   description: 'Matrix examples',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'matrix-test-custom-bucketed',

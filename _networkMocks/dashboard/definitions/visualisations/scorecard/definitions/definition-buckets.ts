@@ -5,6 +5,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'scorecard-example_bucket',
   name: 'Scorecard - Buckets ',
   description: 'Scorecard examples',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

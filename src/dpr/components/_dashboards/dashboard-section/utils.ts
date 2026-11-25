@@ -10,6 +10,10 @@ import ScorecardGroupVisualisation from '../scorecard-group/ScorecardGroup'
 import ScorecardVisualisation from '../scorecard/Scorecard'
 import ScorecardsUtils from '../scorecard/utils'
 
+type DashboardMasterSectionDefinition = components['schemas']['DashboardVisualisationDefinition'] & {
+  variantId?: string
+}
+
 export const createDashboardSections = (
   dashboardDefinition: components['schemas']['DashboardDefinition'],
   dashboardData: DashboardDataResponse[],
@@ -24,7 +28,7 @@ export const createDashboardSections = (
 
     let hasScorecard = false
     const visualisations: DashboardVisualisation[] = section.visualisations.map(
-      (visDefinition: components['schemas']['DashboardVisualisationDefinition']) => {
+      (visDefinition: DashboardMasterSectionDefinition) => {
         const { type, variantId, display, description: visDescription, id: visId } = visDefinition
         const isEnabled = featureFlagVisTypeMap[type]
 
@@ -132,6 +136,7 @@ export const addVariantIdToSection = (
  * @return {*}  {components['schemas']['DashboardSectionDefinition'][]}
  */
 export const buildMasterSections = (
+  // we build add the variant ids here, not from backend?
   definition: components['schemas']['DashboardDefinition'],
 ): components['schemas']['DashboardSectionDefinition'][] => {
   const parentSections = definition.sections.map(section => addVariantIdToSection(section, definition.id))

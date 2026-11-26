@@ -22,6 +22,8 @@ export const createDashboardSections = (
   dashboardFeatureFlags: Record<string, boolean>,
   partialDate?: PartialDate,
 ): DashboardSection[] => {
+  const { metadata } = dashboardDefinition
+
   return dashboardDefinition.sections.map((section: components['schemas']['DashboardSectionDefinition']) => {
     const { id, display: title, description } = section
     const featureFlagVisTypeMap = getFeatureFlagVisTypeMap(dashboardFeatureFlags)
@@ -59,7 +61,7 @@ export const createDashboardSections = (
           case DashboardVisualisationType.BAR:
           case DashboardVisualisationType.LINE:
           case DashboardVisualisationType.DONUT: {
-            const chartConfig = ChartUtils.createChart(visDefinition, dashboardDataForVis, type)
+            const chartConfig = ChartUtils.createChart(visDefinition, dashboardDataForVis, type, metadata)
 
             chartData = chartConfig?.chartData
             dataset = chartConfig?.dataset ?? []
@@ -74,6 +76,7 @@ export const createDashboardSections = (
               visDefinition,
               dashboardDataForVis,
               type,
+              metadata,
               query,
               partialDate,
             )

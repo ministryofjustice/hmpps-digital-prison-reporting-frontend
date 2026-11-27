@@ -24,7 +24,7 @@ export const getChartDetails = (
   if (dateData) {
     const { value } = dateData
     meta.push({
-      label: 'Values for:',
+      label: 'Values for',
       value,
     })
   }

@@ -9,6 +9,7 @@ import {
 import { StoreItemBuilder } from '../builder'
 import { RequestStatus } from '../../../../utils/ReportStatus/types'
 import { components } from '../../../../types/api'
+import { queryObjectToQs } from 'src/dpr/utils/queryMappers'
 
 export class RequestedReportBuilder extends StoreItemBuilder {
   filters!: ParamsConfig
@@ -56,10 +57,16 @@ export class RequestedReportBuilder extends StoreItemBuilder {
       search,
     }
 
+    let reportUrlData
+    if (this.internalRequestId && this.interactiveQuery) {
+      reportUrlData = this.setReportSearch(this.interactiveQuery.query)
+    }
+
     return {
       origin,
       request: requestUrlData,
       polling: pollingUrlData,
+      ...(reportUrlData && { report: reportUrlData }),
     }
   }
 
@@ -73,6 +80,12 @@ export class RequestedReportBuilder extends StoreItemBuilder {
     return {
       fullUrl: pollingFullUrl,
       pathname: pollingPath,
+    }
+  }
+
+  private setReportSearch = (interactiveQuery: Record<string, string | string[]>) => {
+    return {
+      search: `?${queryObjectToQs(interactiveQuery)}`,
     }
   }
 

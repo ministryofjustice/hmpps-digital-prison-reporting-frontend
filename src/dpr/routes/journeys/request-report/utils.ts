@@ -12,7 +12,7 @@ import { components } from 'src/dpr/types/api'
 import ReportQuery from 'src/dpr/types/ReportQuery'
 import { Services } from 'src/dpr/types/Services'
 import { getDashboardFields, getFields } from 'src/dpr/utils/definitionUtils'
-import { formBodyToQueryObject, qsToQueryObject } from 'src/dpr/utils/queryMappers'
+import { formBodyToQueryObject, getInteractiveQueryStringRequest, qsToQueryObject } from 'src/dpr/utils/queryMappers'
 import { setActiveJourneySortSearch, getActiveJourneyValue } from 'src/dpr/utils/sessionHelper'
 import { ChildReportExecutionData, ExecutionData } from 'src/dpr/types/ExecutionData'
 import { QuerySummaryItem } from 'src/dpr/components/_async/request-details/types'
@@ -112,7 +112,10 @@ const getReportRequestDataFromRequestQuery = async (req: Request, token: string,
   const variantSummary = definitionSummary.variants.find(v => v.id === id)
 
   const fields = getFields(definition)
+
+  const interactiveQueryString = getInteractiveQueryStringRequest(fields, query as Record<string, string | string[]>)
   const queryParams = query
+
   const sortData = buildSortData(query)
   const querySummary = buildQuerySummary(query, fields)
   const filterData = buildFilterData(query)
@@ -129,6 +132,7 @@ const getReportRequestDataFromRequestQuery = async (req: Request, token: string,
     definition,
     schedule,
     internalRequestId,
+    interactiveQueryString,
   }
 }
 
@@ -163,6 +167,8 @@ const getDashboardRequestDataFromRequestQuery = async (req: Request, token: stri
   const definition = await services.dashboardService.getDefinition(token, reportId, id)
 
   const fields = getDashboardFields(definition)
+  const interactiveQueryString = getInteractiveQueryStringRequest(fields, query as Record<string, string | string[]>)
+
   const childVariants = definition.childVariants ?? []
   const queryParams = query
   const querySummary = buildQuerySummary(query, fields)
@@ -180,6 +186,7 @@ const getDashboardRequestDataFromRequestQuery = async (req: Request, token: stri
     filterData,
     definition,
     internalRequestId,
+    interactiveQueryString,
   }
 }
 
@@ -309,6 +316,7 @@ const requestReport = async (
     definition,
     schedule,
     internalRequestId,
+    interactiveQueryString,
   }: {
     reportId: string
     id: string
@@ -320,6 +328,7 @@ const requestReport = async (
     definition: components['schemas']['SingleVariantReportDefinition']
     schedule: string | null | undefined
     internalRequestId?: string | undefined
+    interactiveQueryString?: string | undefined
   },
   req: Request,
   token: string,
@@ -367,22 +376,7 @@ const requestReport = async (
     ...(sortData && { sortData }),
   }
 
-  const interactiveDefaultFiltersSearch = getActiveJourneyValue(
-    req,
-    { id, reportId },
-    'interactiveDefaultFiltersSearch',
-  )
-
-  let interactiveQueryData: QueryData | undefined
-  if (interactiveDefaultFiltersSearch) {
-    const interactiveQueryObject = qsToQueryObject(interactiveDefaultFiltersSearch)
-    const interactiveQuerySummary = buildQuerySummary(interactiveQueryObject, fields)
-
-    interactiveQueryData = {
-      query: interactiveQueryObject,
-      querySummary: interactiveQuerySummary,
-    }
-  }
+  const interactiveQueryData = getInteractiveQueryData(req, id, reportId, fields, interactiveQueryString)
 
   const childExecutionData = await requestChildVariants(
     childVariants,
@@ -466,6 +460,36 @@ const requestChildVariants = async (
   return results.filter((result): result is ChildReportExecutionData => result !== null)
 }
 
+const getInteractiveQueryData = (
+  req: Request,
+  id: string,
+  reportId: string,
+  fields: components['schemas']['FieldDefinition'][],
+  interactiveQueryString?: string | undefined,
+) => {
+  const interactiveDefaultFiltersSearch = getActiveJourneyValue(
+    req,
+    { id, reportId },
+    'interactiveDefaultFiltersSearch',
+  )
+
+  const filtersSearch = interactiveQueryString || interactiveDefaultFiltersSearch
+
+  let interactiveQueryData: QueryData | undefined
+
+  if (filtersSearch) {
+    const interactiveQueryObject = qsToQueryObject(filtersSearch)
+    const interactiveQuerySummary = buildQuerySummary(interactiveQueryObject, fields)
+
+    interactiveQueryData = {
+      query: interactiveQueryObject,
+      querySummary: interactiveQuerySummary,
+    }
+  }
+
+  return interactiveQueryData
+}
+
 /**
  * Request the dashboard - get the execution data
  *
@@ -486,6 +510,7 @@ const requestDashboard = async (
     filterData,
     definition,
     internalRequestId,
+    interactiveQueryString,
   }: {
     reportId: string
     id: string
@@ -496,6 +521,7 @@ const requestDashboard = async (
     filterData: Record<string, string>
     definition: components['schemas']['DashboardDefinition']
     internalRequestId?: string | undefined
+    interactiveQueryString?: string | undefined
   },
   req: Request,
   token: string,
@@ -537,22 +563,7 @@ const requestDashboard = async (
     query,
   }
 
-  const interactiveDefaultFiltersSearch = getActiveJourneyValue(
-    req,
-    { id, reportId },
-    'interactiveDefaultFiltersSearch',
-  )
-
-  let interactiveQueryData: QueryData | undefined
-  if (interactiveDefaultFiltersSearch) {
-    const interactiveQueryObject = qsToQueryObject(interactiveDefaultFiltersSearch)
-    const interactiveQuerySummary = buildQuerySummary(interactiveQueryObject, fields)
-
-    interactiveQueryData = {
-      query: interactiveQueryObject,
-      querySummary: interactiveQuerySummary,
-    }
-  }
+  const interactiveQueryData = getInteractiveQueryData(req, id, reportId, fields, interactiveQueryString)
 
   const childExecutionData = await requestChildVariants(
     childVariants,

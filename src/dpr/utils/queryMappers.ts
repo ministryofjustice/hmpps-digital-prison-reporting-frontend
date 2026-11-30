@@ -1,4 +1,6 @@
+import { components } from '../types/api'
 import { uiDateToApi } from './dateHelper'
+import { getFieldsWithInteractiveFilters } from './definitionUtils'
 
 // ------------------------------------------
 // Normalization
@@ -223,4 +225,28 @@ export const formBodyToQueryObject = (
     acc[key] = normaliseUiDateIfPresent(String(value))
     return acc
   }, {})
+}
+
+// ------------------------------------------
+// Query to Field mappers
+// ------------------------------------------
+
+/**
+ * Filters the query object to only include interactive ones
+ *
+ * @param {components['schemas']['FieldDefinition'][]} fields
+ * @param {ParsedQs} query
+ * @return {*}
+ */
+export const getInteractiveQueryStringRequest = (
+  fields: components['schemas']['FieldDefinition'][],
+  query: Record<string, string | string[]>,
+) => {
+  const interactiveFilterKeys = new Set(getFieldsWithInteractiveFilters(fields).map(field => `filters.${field.name}`))
+  const interactiveQueryObject = Object.fromEntries(
+    Object.entries(query).filter(([key]) =>
+      [...interactiveFilterKeys].some(filterKey => key === filterKey || key.startsWith(`${filterKey}.`)),
+    ),
+  )
+  return queryObjectToQs(interactiveQueryObject)
 }

@@ -1,5 +1,6 @@
 import {
   checkA11y,
+  checkChartDetails,
   executeDashboardStubs,
   requestReportByNameAndDescription,
 } from '../../../../../../../cypress-tests/cypressUtils'
@@ -83,6 +84,11 @@ context('Dashboard visualisation: bar chart', () => {
         cy.findAllByRole('heading', { level: 3 }).should('have.length', 4)
 
         cy.findByLabelText(/MetricOne values/).within(() => {
+          checkChartDetails(
+            ['Data source', 'Owner', 'Author', 'Values for'],
+            ['Gotham Gazette', 'Bruce Wayne', 'Alfred Pennyworth', 'Jan 25'],
+          )
+
           cy.findByRole('tab', { name: /Table/ }).click()
           cy.findByLabelText(/Table.*/i).within(() => {
             cy.findByRole('table').within(() => {

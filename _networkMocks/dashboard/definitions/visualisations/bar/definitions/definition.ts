@@ -10,6 +10,7 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   metadata: {
     author: 'Alfred Pennyworth',
     owner: 'Bruce Wayne',
+    datasource: 'Gotham Gazette',
   },
   sections: [
     {

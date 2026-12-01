@@ -12,11 +12,17 @@ import { components } from 'src/dpr/types/api'
 import ReportQuery from 'src/dpr/types/ReportQuery'
 import { Services } from 'src/dpr/types/Services'
 import { getDashboardFields, getFields } from 'src/dpr/utils/definitionUtils'
-import { formBodyToQueryObject, getInteractiveQueryStringRequest, qsToQueryObject } from 'src/dpr/utils/queryMappers'
+import {
+  formBodyToQueryObject,
+  getInteractiveQueryStringRequest,
+  getPrerequestQueryRequest,
+  qsToQueryObject,
+} from 'src/dpr/utils/queryMappers'
 import { setActiveJourneySortSearch, getActiveJourneyValue } from 'src/dpr/utils/sessionHelper'
 import { ChildReportExecutionData, ExecutionData } from 'src/dpr/types/ExecutionData'
 import { QuerySummaryItem } from 'src/dpr/components/_async/request-details/types'
 import { RequestedReportBuilder } from '../my-reports/requested-reports/builder'
+import { joinQueryStrings } from 'src/dpr/utils/urlHelper'
 
 export const cancelRequest = async ({ req, res, services }: AsyncReportUtilsParams) => {
   const { token, dprUser } = LocalsHelper.getValues(res)
@@ -112,13 +118,17 @@ const getReportRequestDataFromRequestQuery = async (req: Request, token: string,
   const variantSummary = definitionSummary.variants.find(v => v.id === id)
 
   const fields = getFields(definition)
+  const interactiveQueryStrings = getInteractiveQueryStringRequest(fields, query as Record<string, string | string[]>)
 
-  const interactiveQueryString = getInteractiveQueryStringRequest(fields, query as Record<string, string | string[]>)
-  const queryParams = query
+  const preRequestParams = getPrerequestQueryRequest(fields, query as Record<string, string | string[]>)
+  const defaultFiltersQs = getActiveJourneyValue(req, { reportId, id }, 'defaultFiltersSearch')
+  const defaultSortQueryString = getActiveJourneyValue(req, { reportId, id }, 'defaultSortQueryString')
+  const queryParams = mergePrerequestDefaults(preRequestParams, defaultFiltersQs, defaultSortQueryString)
 
-  const sortData = buildSortData(query)
-  const querySummary = buildQuerySummary(query, fields)
-  const filterData = buildFilterData(query)
+  // TODO: check this against the defaults: if no params - use defaults
+  const sortData = buildSortData(queryParams)
+  const querySummary = buildQuerySummary(queryParams, fields)
+  const filterData = buildFilterData(queryParams)
   const schedule = variantSummary?.schedule
 
   return {
@@ -132,7 +142,7 @@ const getReportRequestDataFromRequestQuery = async (req: Request, token: string,
     definition,
     schedule,
     internalRequestId,
-    interactiveQueryString,
+    interactiveQueryStrings,
   }
 }
 
@@ -161,20 +171,23 @@ const getDashboardRequestDataFromRequestBody = async (req: Request, token: strin
 }
 
 const getDashboardRequestDataFromRequestQuery = async (req: Request, token: string, services: Services) => {
-  const { reportId, id, internalRequestId } = req.body as { reportId: string; id: string; internalRequestId: string }
+  const { reportId, id, internalRequestId } = req.params as { reportId: string; id: string; internalRequestId: string }
   const { query } = req
 
   const definition = await services.dashboardService.getDefinition(token, reportId, id)
 
   const fields = getDashboardFields(definition)
-  const interactiveQueryString = getInteractiveQueryStringRequest(fields, query as Record<string, string | string[]>)
+  const interactiveQueryStrings = getInteractiveQueryStringRequest(fields, query as Record<string, string | string[]>)
+
+  const preRequestParams = getPrerequestQueryRequest(fields, query as Record<string, string | string[]>)
+  const defaultFiltersQs = getActiveJourneyValue(req, { reportId, id }, 'defaultFiltersSearch')
+  const defaultSortQueryString = getActiveJourneyValue(req, { reportId, id }, 'defaultSortQueryString')
+
+  const queryParams = mergePrerequestDefaults(preRequestParams, defaultFiltersQs, defaultSortQueryString)
 
   const childVariants = definition.childVariants ?? []
-  const queryParams = query
-  const querySummary = buildQuerySummary(query, fields)
-  const filterData = buildFilterData(query)
-
-  // TODO: sections from definition
+  const querySummary = buildQuerySummary(queryParams, fields)
+  const filterData = buildFilterData(queryParams)
 
   return {
     reportId,
@@ -186,7 +199,7 @@ const getDashboardRequestDataFromRequestQuery = async (req: Request, token: stri
     filterData,
     definition,
     internalRequestId,
-    interactiveQueryString,
+    interactiveQueryStrings,
   }
 }
 
@@ -316,7 +329,7 @@ const requestReport = async (
     definition,
     schedule,
     internalRequestId,
-    interactiveQueryString,
+    interactiveQueryStrings,
   }: {
     reportId: string
     id: string
@@ -328,7 +341,11 @@ const requestReport = async (
     definition: components['schemas']['SingleVariantReportDefinition']
     schedule: string | null | undefined
     internalRequestId?: string | undefined
-    interactiveQueryString?: string | undefined
+    interactiveQueryStrings?: {
+      filters?: string | undefined
+      pagination?: string | undefined
+      columns?: string | undefined
+    }
   },
   req: Request,
   token: string,
@@ -376,7 +393,7 @@ const requestReport = async (
     ...(sortData && { sortData }),
   }
 
-  const interactiveQueryData = getInteractiveQueryData(req, id, reportId, fields, interactiveQueryString)
+  const interactiveQueryData = getInteractiveQueryData(req, id, reportId, fields, interactiveQueryStrings)
 
   const childExecutionData = await requestChildVariants(
     childVariants,
@@ -465,20 +482,25 @@ const getInteractiveQueryData = (
   id: string,
   reportId: string,
   fields: components['schemas']['FieldDefinition'][],
-  interactiveQueryString?: string | undefined,
+  interactiveQueryStrings?: {
+    filters?: string | undefined
+    pagination?: string | undefined
+    columns?: string | undefined
+  },
 ) => {
-  const interactiveDefaultFiltersSearch = getActiveJourneyValue(
-    req,
-    { id, reportId },
-    'interactiveDefaultFiltersSearch',
-  )
+  const args = { id, reportId }
+  const interactiveDefaultFiltersSearch = getActiveJourneyValue(req, args, 'interactiveDefaultFiltersSearch')
+  const interactiveDefaultColumnsSearch = getActiveJourneyValue(req, args, 'defaultColumnsSearch')
 
-  const filtersSearch = interactiveQueryString || interactiveDefaultFiltersSearch
+  const filtersSearch = interactiveQueryStrings?.filters || interactiveDefaultFiltersSearch
+  const columnsSearch = interactiveQueryStrings?.columns || interactiveDefaultColumnsSearch
+
+  const newFiltersSearch = joinQueryStrings(filtersSearch, columnsSearch, interactiveQueryStrings?.pagination)
 
   let interactiveQueryData: QueryData | undefined
 
-  if (filtersSearch) {
-    const interactiveQueryObject = qsToQueryObject(filtersSearch)
+  if (newFiltersSearch) {
+    const interactiveQueryObject = qsToQueryObject(newFiltersSearch)
     const interactiveQuerySummary = buildQuerySummary(interactiveQueryObject, fields)
 
     interactiveQueryData = {
@@ -488,6 +510,25 @@ const getInteractiveQueryData = (
   }
 
   return interactiveQueryData
+}
+
+export const mergePrerequestDefaults = (
+  preRequestParams: Record<string, string | string[]>,
+  defaultFiltersQs?: string,
+  defaultSortQs?: string,
+) => {
+  const defaultFilters = defaultFiltersQs ? qsToQueryObject(defaultFiltersQs) : {}
+  const defaultSort = defaultSortQs ? qsToQueryObject(defaultSortQs) : {}
+
+  const hasFilters = Object.keys(preRequestParams).some(key => key.startsWith('filters.'))
+
+  const hasSorting = 'sortColumn' in preRequestParams || 'sortedAsc' in preRequestParams
+
+  return {
+    ...(hasFilters ? {} : defaultFilters),
+    ...(hasSorting ? {} : defaultSort),
+    ...preRequestParams,
+  }
 }
 
 /**
@@ -510,7 +551,7 @@ const requestDashboard = async (
     filterData,
     definition,
     internalRequestId,
-    interactiveQueryString,
+    interactiveQueryStrings,
   }: {
     reportId: string
     id: string
@@ -521,7 +562,11 @@ const requestDashboard = async (
     filterData: Record<string, string>
     definition: components['schemas']['DashboardDefinition']
     internalRequestId?: string | undefined
-    interactiveQueryString?: string | undefined
+    interactiveQueryStrings?: {
+      filters?: string | undefined
+      pagination?: string | undefined
+      columns?: string | undefined
+    }
   },
   req: Request,
   token: string,
@@ -563,7 +608,7 @@ const requestDashboard = async (
     query,
   }
 
-  const interactiveQueryData = getInteractiveQueryData(req, id, reportId, fields, interactiveQueryString)
+  const interactiveQueryData = getInteractiveQueryData(req, id, reportId, fields, interactiveQueryStrings)
 
   const childExecutionData = await requestChildVariants(
     childVariants,

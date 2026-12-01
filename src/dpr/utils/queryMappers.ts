@@ -1,6 +1,6 @@
 import { components } from '../types/api'
 import { uiDateToApi } from './dateHelper'
-import { getFieldsWithInteractiveFilters } from './definitionUtils'
+import { getFieldsWithInteractiveFilters, getFieldsWithPrerequestFilters } from './definitionUtils'
 
 // ------------------------------------------
 // Normalization
@@ -73,6 +73,9 @@ export const qsToQueryObject = (qs: string, prefix?: string): Record<string, str
       return acc
     }, {})
 }
+
+export const queryObjectToQsByPrefix = (query: Record<string, string | string[]>, prefix: string): string =>
+  queryObjectToQs(Object.fromEntries(Object.entries(query).filter(([key]) => key.startsWith(prefix))))
 
 /**
  * Converts a query obect back to a querystring
@@ -243,10 +246,52 @@ export const getInteractiveQueryStringRequest = (
   query: Record<string, string | string[]>,
 ) => {
   const interactiveFilterKeys = new Set(getFieldsWithInteractiveFilters(fields).map(field => `filters.${field.name}`))
+
   const interactiveQueryObject = Object.fromEntries(
-    Object.entries(query).filter(([key]) =>
-      [...interactiveFilterKeys].some(filterKey => key === filterKey || key.startsWith(`${filterKey}.`)),
+    Object.entries(query).filter(
+      ([key]) =>
+        key === 'columns' ||
+        key === 'selectedPage' ||
+        key === 'pageSize' ||
+        [...interactiveFilterKeys].some(filterKey => key === filterKey || key.startsWith(`${filterKey}.`)),
     ),
   )
-  return queryObjectToQs(interactiveQueryObject)
+
+  return {
+    filters: queryObjectToQsByPrefix(interactiveQueryObject, 'filters.'),
+    columns: queryObjectToQsByPrefix(interactiveQueryObject, 'columns'),
+    pagination: getPagingQs(interactiveQueryObject),
+  }
 }
+
+/**
+ * Filters the query object to only include pre-request filters
+ */
+export const getPrerequestQueryRequest = (
+  fields: components['schemas']['FieldDefinition'][],
+  query: Record<string, string | string[]>,
+) => {
+  const prerequestFilterKeys = new Set(getFieldsWithPrerequestFilters(fields).map(field => `filters.${field.name}`))
+
+  return Object.fromEntries(
+    Object.entries(query).filter(
+      ([key]) =>
+        key === 'sortColumn' ||
+        key === 'sortedAsc' ||
+        [...prerequestFilterKeys].some(filterKey => key === filterKey || key.startsWith(`${filterKey}.`)),
+    ),
+  )
+}
+
+export const getPagingQs = (query: Record<string, string | string[]>): string => {
+  const pagingQuery = Object.fromEntries(
+    Object.entries(query).filter(([key]) => key === 'selectedPage' || key === 'pageSize'),
+  )
+
+  return queryObjectToQs(pagingQuery)
+}
+
+export const getSortingQs = (query: Record<string, string | string[]>) =>
+  queryObjectToQs(
+    Object.fromEntries(Object.entries(query).filter(([key]) => key === 'sortColumn' || key === 'sortedAsc')),
+  )

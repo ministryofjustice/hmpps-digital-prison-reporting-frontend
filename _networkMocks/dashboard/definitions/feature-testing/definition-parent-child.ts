@@ -8,8 +8,8 @@ export const childDashboardOneDefinition = {
   name: 'Child one dashboard',
   description: 'Dashboard used for mocking child 1 dashboard',
   metadata: {
-    author: 'Alfred Pennyworth',
-    owner: 'Bruce Wayne',
+    author: '',
+    owner: '',
   },
   sections: [
     {
@@ -53,8 +53,9 @@ export const childDashboardTwoDefinition = {
   name: 'Child two dashboard',
   description: 'Dashboard used for mocking child 2 dashboard',
   metadata: {
-    author: 'Alfred Pennyworth',
-    owner: 'Bruce Wayne',
+    author: 'Clark Kent',
+    owner: 'Perry White',
+    datasource: 'Daily Planet',
   },
   sections: [
     {

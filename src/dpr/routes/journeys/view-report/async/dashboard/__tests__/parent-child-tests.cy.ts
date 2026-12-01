@@ -1,6 +1,7 @@
 import { resetFeatureFlags } from 'test-app/routes/integrationTests/appStateUtils'
 import {
   checkA11y,
+  checkChartDetails,
   executeDashboardStubs,
   startReportRequest,
 } from '../../../../../../../../cypress-tests/cypressUtils'
@@ -90,6 +91,14 @@ context('Viewing a parent-child dashboard', () => {
 
           cy.findByLabelText(/MetricOne values/).should('exist')
           cy.findByLabelText(/MetricThree values/).should('exist')
+
+          cy.findByLabelText(/MetricOne values/).within(() => {
+            checkChartDetails(['Owner', 'Author', 'Values for'], ['Bruce Wayne', 'Alfred Pennyworth', 'Jan 25'])
+          })
+
+          cy.findByLabelText(/MetricThree values/).within(() => {
+            checkChartDetails(['Values for'], ['Jan 25'])
+          })
         })
 
         cy.findAllByLabelText(/Parent - Section 2/).within(() => {
@@ -97,6 +106,13 @@ context('Viewing a parent-child dashboard', () => {
 
           cy.findByLabelText(/MetricTwo values/).should('exist')
           cy.findByLabelText(/MetricThree values/).should('exist')
+
+          cy.findByLabelText(/MetricThree values/).within(() => {
+            checkChartDetails(
+              ['Data source', 'Owner', 'Author', 'Values for'],
+              ['Daily Planet', 'Perry White', 'Clark Kent', 'Jan 25'],
+            )
+          })
         })
       })
     })

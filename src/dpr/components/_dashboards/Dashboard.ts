@@ -14,12 +14,12 @@ import { DashboardSection, MoJTableHead } from './dashboard-visualisation/types'
 import ReportQuery from '../../types/ReportQuery'
 
 // Helpers
+import { GroupedAuditSuggestions } from 'src/dpr/services/dashboardAuditService/types'
 import DefinitionUtils from '../../utils/definitionUtils'
 import ErrorHandler from '../../utils/ErrorHandler/ErrorHandler'
+import { createTableRows } from './dashboard-list/utils'
 import { createDashboardSections } from './dashboard-section/utils'
 import DataPresentation from './DataPresentation'
-import { GroupedAuditSuggestions } from 'src/dpr/services/dashboardAuditService/types'
-import { createTableRows } from './dashboard-list/utils'
 
 export default class Dashboard extends DataPresentation {
   sections!: DashboardSection[]
@@ -211,6 +211,7 @@ export default class Dashboard extends DataPresentation {
 
           return {
             id: childVariant.id,
+            metadata: childVariant.metadata,
             data: childDashboard.flat().filter(Boolean),
             notFound: false,
           }
@@ -221,6 +222,7 @@ export default class Dashboard extends DataPresentation {
 
           return {
             id: childVariant.id,
+            metadata: undefined,
             data: [],
             notFound,
           }

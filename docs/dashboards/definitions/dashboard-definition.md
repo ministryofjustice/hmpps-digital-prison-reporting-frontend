@@ -66,8 +66,9 @@ The dashboard definition is responsible for defining the structure and IA of a d
     'A dashboard is made up of multiple sections. Each section can have a title, description, and multiple visualisation types',
     metadata:
     {
-      author: 'Alfred Pennyworth',
-      owner: 'Bruce Wayne',
+      author: 'Author name',
+      owner: 'Owner name',
+      datasource: 'Some data source'
     },
   dataset: 'dataset-1',
   section: [
@@ -111,8 +112,8 @@ Assuming a DPD was created containing 3 dashboards - one parent (id: `dashboard-
     'A dashboard is made up of multiple sections. Each section can have a title, description, and multiple visualisation types',
   metadata:
   {
-    author: 'Alfred Pennyworth',
-    owner: 'Bruce Wayne',
+      author: 'Author name',
+      owner: 'Owner name',
   },
   dataset: 'dataset-1',
   section: [

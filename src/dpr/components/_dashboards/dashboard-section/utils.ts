@@ -144,7 +144,6 @@ export const addVariantIdToSection = (
  * @return {*}  {components['schemas']['DashboardSectionDefinition'][]}
  */
 export const buildMasterSections = (
-  // we build add the variant ids here, not from backend?
   definition: components['schemas']['DashboardDefinition'],
 ): components['schemas']['DashboardSectionDefinition'][] => {
   const parentSections = definition.sections.map(section => addVariantIdToSection(section, definition.id))

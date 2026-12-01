@@ -3,7 +3,7 @@ const barChartDataHasMetricOne = {
   details: {
     meta: [
       {
-        label: 'Values for:',
+        label: 'Values for',
         value: 'Jan 25',
       },
     ],
@@ -154,7 +154,7 @@ const barChartFromListDataHasMetricOne = {
   details: {
     meta: [
       {
-        label: 'Values for:',
+        label: 'Values for',
         value: 'Jan 25',
       },
     ],
@@ -305,7 +305,7 @@ const dataQualityTimeseriesLine = {
   details: {
     meta: [
       {
-        label: 'Values for:',
+        label: 'Values for',
         value: 'Jan 25',
       },
     ],
@@ -448,7 +448,7 @@ const chartFromList = {
   details: {
     meta: [
       {
-        label: 'Values for:',
+        label: 'Values for',
         value: 'Feb 25',
       },
     ],

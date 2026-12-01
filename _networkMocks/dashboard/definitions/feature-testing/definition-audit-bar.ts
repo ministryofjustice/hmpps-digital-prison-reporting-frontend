@@ -191,6 +191,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'dashboard-audit-testing-bar',
   name: 'Bar chart - Audit testing',
   description: 'Test Dashboard used for audit testing of bar charts',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-0',

@@ -38,6 +38,10 @@ export const childDefinition1: components['schemas']['DashboardDefinition'] = {
   id: 'dashboard-audit-testing-line-timeseries-incorrect-monthly',
   name: 'Line Timeseries chart - Audit testing - Incorrect Monthly data',
   description: 'Test Dashboard used for audit testing of Line Timeseries charts with monthly data',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-2',
@@ -59,6 +63,10 @@ export const childDefinition2: components['schemas']['DashboardDefinition'] = {
   id: 'dashboard-audit-testing-line-timeseries-incorrect-yearly',
   name: 'Line Timeseries chart - Audit testing - Incorrect yearly data',
   description: 'Test Dashboard used for audit testing of Line Timeseries charts with yearly data',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-2',
@@ -80,6 +88,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'dashboard-audit-testing-line-timeseries-daily',
   name: 'Line Timeseries chart - Audit testing - Incorrect date format data',
   description: 'Test Dashboard used for audit testing of Line Timeseries charts with daily data',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   childVariants: [childDefinition1, childDefinition2],
   sections: [
     {

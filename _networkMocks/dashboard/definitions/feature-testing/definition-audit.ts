@@ -68,6 +68,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'dashboard-audit-testing',
   name: 'Dashboard Audit testing',
   description: 'Test Dashboard used for audit testing',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     // Bad section - missing all meta and visuals
     {

@@ -1,5 +1,9 @@
 Below you can find the changes included in each release.
 
+## 9.17.0
+
+- Show dashboard metadata as part of chart details
+
 ## 9.16.0
 
 - Sticky headings in lists in reports and dashboards: If the tables height is larger than the viewport then the table becomes scrollable with sticky heading columns

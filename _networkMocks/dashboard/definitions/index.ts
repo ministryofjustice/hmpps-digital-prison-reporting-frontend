@@ -1,5 +1,4 @@
 import { components } from '../../../src/dpr/types/api'
-import { allVisualisationDefinitions } from './visualisations'
 import { allFeatureTestingDefinitions } from './feature-testing'
 import {
   expiredDashboard,
@@ -9,6 +8,7 @@ import {
   serverError,
   successfulExecution,
 } from './request-examples/definitions'
+import { allVisualisationDefinitions } from './visualisations'
 
 // Visualisations
 export const visualisations: components['schemas']['DashboardDefinition'][] = [

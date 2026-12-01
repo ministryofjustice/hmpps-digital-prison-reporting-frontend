@@ -12,15 +12,15 @@ import {
 } from '../_dashboards/dashboard-visualisation/types'
 import { PartialDate } from '../_filters/types'
 import { Granularity } from '../_inputs/granular-date-range/types'
+import { getChartDetails } from './chart-details/utils'
+import { createSnapshotTable, createTimeseriesTable } from './chart-table/utils'
 import BarTimeseriesChart from './chart/bar-timeseries/BarTimeseriesChart'
 import BarChart from './chart/bar/BarChart'
+import { BoxPlotChart } from './chart/box-plot/BoxPlotChart'
 import DoughnutChart from './chart/doughnut/DoughnutChart'
-import MatrixChart from './chart/matrix/MatrixChart'
 import LineTimeseriesChart from './chart/line-timeseries/LineTimeseriesChart'
 import LineChart from './chart/line/LineChart'
-import { createSnapshotTable, createTimeseriesTable } from './chart-table/utils'
-import { BoxPlotChart } from './chart/box-plot/BoxPlotChart'
-import { getChartDetails } from './chart-details/utils'
+import MatrixChart from './chart/matrix/MatrixChart'
 
 dayjs.extend(weekOfYear)
 
@@ -28,6 +28,7 @@ export const createChart = (
   chartDefinition: components['schemas']['DashboardVisualisationDefinition'],
   rawData: DashboardDataResponse[],
   type: components['schemas']['DashboardVisualisationDefinition']['type'],
+  dashboardMetadata: components['schemas']['DashboardDefinition']['metadata'],
 ): DashboardVisualisationConfig | undefined => {
   let chart: DashboardVisualisationData | undefined
   let details: ChartDetails | undefined
@@ -64,7 +65,7 @@ export const createChart = (
     const table = createSnapshotTable(chartDefinition, dataSetRows)
     tables.push(table)
 
-    details = getChartDetails(chartDefinition, dataSetRows)
+    details = getChartDetails(chartDefinition, dataSetRows, dashboardMetadata)
   }
 
   return {
@@ -81,6 +82,7 @@ export const createTimeseriesCharts = (
   chartDefinition: components['schemas']['DashboardVisualisationDefinition'],
   rawData: DashboardDataResponse[],
   type: components['schemas']['DashboardVisualisationDefinition']['type'],
+  dashboardMetadata: components['schemas']['DashboardDefinition']['metadata'],
   query: Record<string, string | string[]>,
   partialDate?: PartialDate,
 ): DashboardVisualisationConfig | undefined => {
@@ -128,7 +130,7 @@ export const createTimeseriesCharts = (
     const table = createTimeseriesTable(chartDefinition, dataset)
     tables.push(table)
 
-    details = getChartDetails(chartDefinition, latestData, true)
+    details = getChartDetails(chartDefinition, latestData, dashboardMetadata, true)
   }
 
   return {

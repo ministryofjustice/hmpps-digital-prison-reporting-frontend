@@ -383,3 +383,15 @@ export const updateDefaultsButton = () => {
 export const deleteDefaultsButton = () => {
   return cy.findByRole('button', { name: 'Delete defaults' })
 }
+
+export const checkChartDetails = (labels: string[], values: string[]) => {
+  cy.get('.chart-tabs-details__item--meta').within(() => {
+    cy.get('.dpr-chart-details-label')
+      .then($els => $els.map((_, el) => el.textContent?.trim()).get())
+      .should('deep.equal', labels)
+
+    cy.get('.govuk-body-s')
+      .then($els => $els.map((_, el) => el.textContent?.trim()).get())
+      .should('deep.equal', values)
+  })
+}

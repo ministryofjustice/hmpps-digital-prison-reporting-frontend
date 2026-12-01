@@ -10,6 +10,10 @@ import ScorecardGroupVisualisation from '../scorecard-group/ScorecardGroup'
 import ScorecardVisualisation from '../scorecard/Scorecard'
 import ScorecardsUtils from '../scorecard/utils'
 
+type DashboardMasterSectionDefinition = components['schemas']['DashboardVisualisationDefinition'] & {
+  variantId?: string
+}
+
 export const createDashboardSections = (
   dashboardDefinition: components['schemas']['DashboardDefinition'],
   dashboardData: DashboardDataResponse[],
@@ -19,17 +23,19 @@ export const createDashboardSections = (
   partialDate?: PartialDate,
 ): DashboardSection[] => {
   return dashboardDefinition.sections.map((section: components['schemas']['DashboardSectionDefinition']) => {
+    const { metadata } = dashboardDefinition
     const { id, display: title, description } = section
     const featureFlagVisTypeMap = getFeatureFlagVisTypeMap(dashboardFeatureFlags)
 
     let hasScorecard = false
     const visualisations: DashboardVisualisation[] = section.visualisations.map(
-      (visDefinition: components['schemas']['DashboardVisualisationDefinition']) => {
+      (visDefinition: DashboardMasterSectionDefinition) => {
         const { type, variantId, display, description: visDescription, id: visId } = visDefinition
         const isEnabled = featureFlagVisTypeMap[type]
 
         const parentChildDetails = parentChildData.find(data => data.id === variantId)
         const dashboardDataForVis = parentChildDetails?.data || dashboardData
+        const dashboardMetadataForVis = parentChildDetails?.metadata || metadata
 
         let chartData: DashboardVisualisation['data']
         let dataset: DashboardDataResponse[] = []
@@ -55,7 +61,12 @@ export const createDashboardSections = (
           case DashboardVisualisationType.BAR:
           case DashboardVisualisationType.LINE:
           case DashboardVisualisationType.DONUT: {
-            const chartConfig = ChartUtils.createChart(visDefinition, dashboardDataForVis, type)
+            const chartConfig = ChartUtils.createChart(
+              visDefinition,
+              dashboardDataForVis,
+              type,
+              dashboardMetadataForVis,
+            )
 
             chartData = chartConfig?.chartData
             dataset = chartConfig?.dataset ?? []
@@ -70,6 +81,7 @@ export const createDashboardSections = (
               visDefinition,
               dashboardDataForVis,
               type,
+              dashboardMetadataForVis,
               query,
               partialDate,
             )

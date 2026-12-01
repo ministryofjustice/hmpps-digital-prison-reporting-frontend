@@ -7,6 +7,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   name: 'Line-timeseries charts dashboard',
   description:
     'This dashboard represents example line-timeseries visualisations using the default dataset. The dashboard aims to show all the options available to display a line-timeseries using the default dataset.',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

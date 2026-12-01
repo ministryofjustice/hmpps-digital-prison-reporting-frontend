@@ -6,6 +6,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'scorecard-examples-bad-data',
   name: 'Scorecard - missing or bad data',
   description: 'Scorecard examples',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

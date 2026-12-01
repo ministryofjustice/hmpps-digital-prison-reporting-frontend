@@ -234,6 +234,12 @@ export const formBodyToQueryObject = (
 // Query to Field mappers
 // ------------------------------------------
 
+export interface InteractiveQueryStrings {
+  filters?: string | undefined
+  pagination?: string | undefined
+  columns?: string | undefined
+}
+
 /**
  * Filters the query object to only include interactive ones
  *
@@ -244,7 +250,7 @@ export const formBodyToQueryObject = (
 export const getInteractiveQueryStringRequest = (
   fields: components['schemas']['FieldDefinition'][],
   query: Record<string, string | string[]>,
-) => {
+): InteractiveQueryStrings => {
   const interactiveFilterKeys = new Set(getFieldsWithInteractiveFilters(fields).map(field => `filters.${field.name}`))
 
   const interactiveQueryObject = Object.fromEntries(

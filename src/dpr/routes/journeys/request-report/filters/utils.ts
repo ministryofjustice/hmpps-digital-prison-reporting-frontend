@@ -12,9 +12,12 @@ import type { RequestDataResult, RequestReportData } from '../../../../types/Asy
 
 import type { Services } from '../../../../types/Services'
 import { ReportType } from '../../../../types/UserReports'
-import { getFields } from '../../../../utils/definitionUtils'
+import { getDashboardFields, getFields } from '../../../../utils/definitionUtils'
 import { getActiveJourneyValue } from '../../../../utils/sessionHelper'
 import { joinQueryStrings } from '../../../../utils/urlHelper'
+import { buildSortData, buildFilterData } from 'src/dpr/components/_async/async-filters-form/utils'
+import { buildQuerySummary } from 'src/dpr/components/_async/request-details/utils'
+import { formBodyToQueryObject } from 'src/dpr/utils/queryMappers'
 
 // ----------------------------------------------------------------------
 // ERROR
@@ -235,6 +238,74 @@ export const setDefaultQueryString = (req: Request) => {
   }
 
   return effectiveQueryString
+}
+
+/**
+ * Extracts the relevant report meta from the body to make an report request
+ *
+ * @param {Request} req
+ * @param {string} token
+ * @param {Services} services
+ * @return {*}
+ */
+export const getReportRequestDataFromRequestBody = async (req: Request, token: string, services: Services) => {
+  const { reportId, id } = req.body as { reportId: string; id: string }
+  const { body } = req
+
+  const definition = await services.reportingService.getDefinition(token, reportId, id)
+  const definitionSummary = await services.reportingService.getDefinitionSummary(token, reportId)
+  const variantSummary = definitionSummary.variants.find(v => v.id === id)
+
+  const fields = getFields(definition)
+  const queryParams = formBodyToQueryObject(body)
+  const sortData = buildSortData(body)
+  const querySummary = buildQuerySummary(body, fields)
+  const filterData = buildFilterData(body)
+  const schedule = variantSummary?.schedule
+
+  return {
+    reportId,
+    id,
+    queryParams,
+    sortData,
+    querySummary,
+    filterData,
+    fields,
+    definition,
+    schedule,
+  }
+}
+
+/**
+ * Extracts the relevant dashboard meta from the body to make an report request
+ *
+ * @param {Request} req
+ * @param {string} token
+ * @param {Services} services
+ * @return {*}
+ */
+export const getDashboardRequestDataFromRequestBody = async (req: Request, token: string, services: Services) => {
+  const { reportId, id } = req.body as { reportId: string; id: string }
+  const definition = await services.dashboardService.getDefinition(token, reportId, id)
+
+  const fields = getDashboardFields(definition)
+  const childVariants = definition.childVariants ?? []
+  const queryParams = formBodyToQueryObject(req.body)
+  const querySummary = buildQuerySummary(req.body, fields)
+  const filterData = buildFilterData(req.body)
+
+  // TODO: sections from body
+
+  return {
+    reportId,
+    id,
+    fields,
+    childVariants,
+    queryParams,
+    querySummary,
+    filterData,
+    definition,
+  }
 }
 
 export default {

@@ -1,5 +1,11 @@
 Below you can find the changes included in each release.
 
+## 9.18.0
+
+### Feature: Request a report via a URL
+
+A new GET route has been enabled that automatically requests and views a report/dashboard, without having to manually fill in filters values and request via the filters page. This is the first part of the internal linking feature that will enable links to reports/dashboards to be embedded within datasets that will automatically load.
+
 ## 9.17.1
 
 - Bugfix: Dashboard audit rule throwing error when visualisation has no data

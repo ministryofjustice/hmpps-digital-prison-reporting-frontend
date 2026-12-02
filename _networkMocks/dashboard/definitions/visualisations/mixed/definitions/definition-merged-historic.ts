@@ -1,6 +1,6 @@
 import { components } from '../../../../../../src/dpr/types/api'
-import { fullDataset } from '../../list/vis-definitions/full-data'
 import * as LineTimeseriesCharts from '../../line-timeseries/vis-definitions/definitions-merged'
+import { fullDataset } from '../../list/vis-definitions/full-data'
 import * as ListChart from '../../list/vis-definitions/merged-historic'
 
 export const definition: components['schemas']['DashboardDefinition'] = {
@@ -8,6 +8,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   name: 'Mixed - Historic - Merged dataset',
   description:
     'This dashboard represents example mixed visualisations using a merged historic dataset. The dashboard aims to show all the options available to display a mixed using a merged historic dataset.',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

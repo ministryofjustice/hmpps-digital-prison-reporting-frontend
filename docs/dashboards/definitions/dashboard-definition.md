@@ -26,9 +26,18 @@ The dashboard definition is responsible for defining the structure and IA of a d
 | `id`          | string  | yes      | The dashboard ID                                                        |
 | `name`        | string  | yes      | The dashboard title                                                     |
 | `description` | string  | yes      | The dashboard description                                               |
+| `metadata`    | object  | yes      | The dashboard metadata                                                  |
 | `dataset`     | string  | yes      | The dashboard dataset                                                   |
 | `section`     | array   | yes      | The dashboard sections. See [Section](#section)                         |
-| `child`       | array   | no       | The dashboard's children. See [Child](#child)                             |
+| `child`       | array   | no       | The dashboard's children. See [Child](#child)                           |
+
+## Metadata
+
+| Name             | Type    | Required | Description                                                          |
+| -----------------| ------- | -------- | ---------------------------------------------------------------------|
+| `author`         | string  | yes      | The dashboard author                                                 |
+| `owner`          | string  | yes      | The dashboard owner                                                  |
+| `datasource`     | string  | no       | The dashboard data source                      |
 
 ## Section
 
@@ -55,6 +64,12 @@ The dashboard definition is responsible for defining the structure and IA of a d
   name: 'Dashboard Definition Example',
   description:
     'A dashboard is made up of multiple sections. Each section can have a title, description, and multiple visualisation types',
+    metadata:
+    {
+      author: 'Author name',
+      owner: 'Owner name',
+      datasource: 'Some data source'
+    },
   dataset: 'dataset-1',
   section: [
     {
@@ -95,6 +110,11 @@ Assuming a DPD was created containing 3 dashboards - one parent (id: `dashboard-
   name: 'Dashboard Parent Child Example',
   description:
     'A dashboard is made up of multiple sections. Each section can have a title, description, and multiple visualisation types',
+  metadata:
+  {
+      author: 'Author name',
+      owner: 'Owner name',
+  },
   dataset: 'dataset-1',
   section: [
     {

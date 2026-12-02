@@ -2,8 +2,8 @@ import { components } from '../../../types/api'
 import { ChartDetails, ChartMetaData } from '../../../types/Charts'
 import { DashboardDataResponse } from '../../../types/Metrics'
 import {
-  getTimestampColumn,
   getDateValue,
+  getTimestampColumn,
   getTimestampMeasure,
 } from '../../../utils/Dashboards/VisualisationDatasetHelper'
 import { DashboardVisualisationType } from '../../_dashboards/dashboard-visualisation/types'
@@ -11,11 +11,12 @@ import { DashboardVisualisationType } from '../../_dashboards/dashboard-visualis
 export const getChartDetails = (
   chartDefinition: components['schemas']['DashboardVisualisationDefinition'],
   data: DashboardDataResponse[],
+  dashboardMetadata: components['schemas']['DashboardDefinition']['metadata'],
   timeseries = false,
 ): ChartDetails => {
   const { columns } = chartDefinition
-  const meta: ChartMetaData[] = []
   const headlines: ChartMetaData[] = createHeadlines(chartDefinition, data, timeseries)
+  const meta: ChartMetaData[] = createMeta(dashboardMetadata)
 
   const dateColumn = getTimestampColumn(columns)
   const dateData = getDateValue(data, dateColumn)
@@ -23,7 +24,7 @@ export const getChartDetails = (
   if (dateData) {
     const { value } = dateData
     meta.push({
-      label: 'Values for:',
+      label: 'Values for',
       value,
     })
   }
@@ -110,4 +111,22 @@ export const createHeadlines = (
   if (headline) headlines.push(headline)
 
   return headlines
+}
+
+const createMeta = (metadata: components['schemas']['DashboardDefinition']['metadata']): ChartMetaData[] => {
+  const meta: ChartMetaData[] = []
+
+  if (metadata.datasource) {
+    meta.push({ label: 'Data source', value: metadata.datasource })
+  }
+
+  if (metadata.owner) {
+    meta.push({ label: 'Owner', value: metadata.owner })
+  }
+
+  if (metadata.author) {
+    meta.push({ label: 'Author', value: metadata.author })
+  }
+
+  return meta
 }

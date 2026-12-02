@@ -6,6 +6,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'box-plot-chart-examples-dashboard',
   name: 'Boxplot charts dashboard',
   description: 'A set of box plot chart examples',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

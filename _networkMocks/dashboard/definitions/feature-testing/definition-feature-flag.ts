@@ -9,6 +9,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'test-dashboard-8',
   name: 'Test Dashboard',
   description: 'Test Dashboard used for testing',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

@@ -5,6 +5,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'doughnut-visualisations_invalid',
   name: 'Doughnut - Invalid visualisation definitions',
   description: 'This dashboard represents example invalid doughnut visualisations.',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

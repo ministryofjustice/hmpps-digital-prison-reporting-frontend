@@ -5,6 +5,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'scorecard-group-example-invalid',
   name: 'Scorecard Group - invalid',
   description: 'Scorecard group invalid examples',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

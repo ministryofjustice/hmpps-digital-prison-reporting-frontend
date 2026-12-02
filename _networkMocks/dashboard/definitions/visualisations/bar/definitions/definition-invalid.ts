@@ -5,6 +5,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'bar-visualisations_invalid-vis-def',
   name: 'Bar - Invalid visualisation',
   description: 'This dashboard represents example of invlaid bar visualisation definition using a merged dataset.',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

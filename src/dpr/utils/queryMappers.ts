@@ -74,6 +74,13 @@ export const qsToQueryObject = (qs: string, prefix?: string): Record<string, str
     }, {})
 }
 
+/**
+ * Creates a query string of specified prefixes from a query object
+ *
+ * @param {(Record<string, string | string[]>)} query
+ * @param {string} prefix
+ * @return {*}  {string}
+ */
 export const queryObjectToQsByPrefix = (query: Record<string, string | string[]>, prefix: string): string =>
   queryObjectToQs(Object.fromEntries(Object.entries(query).filter(([key]) => key.startsWith(prefix))))
 
@@ -272,6 +279,10 @@ export const getInteractiveQueryStringRequest = (
 
 /**
  * Filters the query object to only include pre-request filters
+ *
+ * @param {components['schemas']['FieldDefinition'][]} fields
+ * @param {(Record<string, string | string[]>)} query
+ * @return {*}
  */
 export const getPrerequestQueryRequest = (
   fields: components['schemas']['FieldDefinition'][],
@@ -289,6 +300,11 @@ export const getPrerequestQueryRequest = (
   )
 }
 
+/**
+ * Given a query object, will return a query string of only the pagination options
+ *
+ * @param {(Record<string, string | string[]>)} query
+ */
 export const getPagingQs = (query: Record<string, string | string[]>): string => {
   const pagingQuery = Object.fromEntries(
     Object.entries(query).filter(([key]) => key === 'selectedPage' || key === 'pageSize'),
@@ -297,6 +313,11 @@ export const getPagingQs = (query: Record<string, string | string[]>): string =>
   return queryObjectToQs(pagingQuery)
 }
 
+/**
+ * Given a query object, will return a query string of only the sort options
+ *
+ * @param {(Record<string, string | string[]>)} query
+ */
 export const getSortingQs = (query: Record<string, string | string[]>) =>
   queryObjectToQs(
     Object.fromEntries(Object.entries(query).filter(([key]) => key === 'sortColumn' || key === 'sortedAsc')),

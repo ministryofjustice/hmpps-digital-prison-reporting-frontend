@@ -11,7 +11,7 @@ export interface ReportData {
   description: string
   id: string
   name: string
-  schedule?: string | undefined
+  schedule?: string | null | undefined
 }
 
 export class StoreItemBuilder {

@@ -1,5 +1,4 @@
-import { Request, Response } from 'express'
-import type { ParsedQs } from 'qs'
+import { Request } from 'express'
 
 import { ReportType, RequestStatus } from '../../../types/UserReports'
 import { DashboardService, ReportingService } from '../../../services'
@@ -12,12 +11,19 @@ import ReportQuery from 'src/dpr/types/ReportQuery'
 import { Services } from 'src/dpr/types/Services'
 import { InteractiveQueryStrings, qsToQueryObject } from 'src/dpr/utils/queryMappers'
 import { setActiveJourneySortSearch, getActiveJourneyValue } from 'src/dpr/utils/sessionHelper'
-import { ChildReportExecutionData, ExecutionData } from 'src/dpr/types/ExecutionData'
-import { QuerySummaryItem } from 'src/dpr/components/_async/request-details/types'
+import { ChildReportExecutionData } from 'src/dpr/types/ExecutionData'
 import { RequestedReportBuilder } from '../my-reports/requested-reports/builder'
 import { joinQueryStrings } from 'src/dpr/utils/urlHelper'
 import { getDashboardRequestDataFromRequestQuery, getReportRequestDataFromRequestQuery } from './internal/utils'
 import { getDashboardRequestDataFromRequestBody, getReportRequestDataFromRequestBody } from './filters/utils'
+import {
+  RequestDashboardParams,
+  RequestProductParams,
+  RequestProductResult,
+  RequestReportParams,
+  UpdateStoreParams,
+} from './types'
+import { ReportData } from '../my-reports/builder'
 
 export const cancelRequest = async ({ req, res, services }: AsyncReportUtilsParams) => {
   const { token, dprUser } = LocalsHelper.getValues(res)
@@ -40,17 +46,7 @@ export const cancelRequest = async ({ req, res, services }: AsyncReportUtilsPara
  * @param {AsyncReportUtilsParams} { req, res, services }
  * @return {*}
  */
-export const request = async ({
-  req,
-  res,
-  services,
-  internal = false,
-}: {
-  req: Request
-  res: Response
-  services: Services
-  internal?: boolean | undefined
-}) => {
+export const request = async ({ req, res, services, internal = false }: AsyncReportUtilsParams) => {
   const { token } = LocalsHelper.getValues(res)
   const requestArgs = { req, token }
 
@@ -76,32 +72,23 @@ export const request = async ({
   return executionData
 }
 
-export const requestProduct = async ({
+/**
+ * Request the product by type
+ *
+ * @param {RequestProductParams} {
+ *   req,
+ *   token,
+ *   services,
+ *   internal = false,
+ * }
+ * @return {*}  {Promise<RequestProductResult>}
+ */
+const requestProduct = async ({
   req,
   token,
   services,
   internal = false,
-}: {
-  req: Request
-  token: string
-  services: Services
-  internal?: boolean | undefined
-}): Promise<{
-  executionData: ExecutionData
-  childExecutionData: Array<ChildReportExecutionData>
-  queryData?: SetQueryFromFiltersResult | undefined
-  interactiveQueryData?: QueryData | undefined
-  reportMeta: {
-    name: string
-    reportName: string
-    description: string
-    reportId: string
-    id: string
-    type: ReportType
-    schedule?: string | null | undefined
-  }
-  internalRequestId?: string | undefined
-}> => {
+}: RequestProductParams): Promise<RequestProductResult> => {
   const type = internal ? (req.params as { type: ReportType }).type : (req.body as { type: ReportType }).type
 
   switch (type) {
@@ -123,14 +110,20 @@ export const requestProduct = async ({
 /**
  * Updates the store with the request details
  *
- * @param {Request} req
- * @param {Response} res
- * @param {Services} services
- * @param {SetQueryFromFiltersResult} querySummaryData
- * @param {string} executionData
- * @return {*}  {Promise<string>}
+ * @param {UpdateStoreParams} {
+ *   req,
+ *   res,
+ *   services,
+ *   queryData,
+ *   interactiveQueryData,
+ *   executionData,
+ *   childExecutionData,
+ *   reportMeta,
+ *   internalRequestId,
+ * }
+ * @return {*}  {Promise<void>}
  */
-export const updateStore = async ({
+const updateStore = async ({
   req,
   res,
   services,
@@ -140,17 +133,7 @@ export const updateStore = async ({
   childExecutionData,
   reportMeta,
   internalRequestId,
-}: {
-  req: Request
-  res: Response
-  services: Services
-  queryData?: SetQueryFromFiltersResult | undefined
-  interactiveQueryData?: QueryData | undefined
-  executionData: ExecutionData
-  childExecutionData: Array<ChildReportExecutionData>
-  reportMeta: { reportId: string; id: string; name: string; reportName: string; description: string; type: ReportType }
-  internalRequestId?: string | undefined
-}): Promise<void> => {
+}: UpdateStoreParams): Promise<void> => {
   const { dprUser } = LocalsHelper.getValues(res)
 
   const requestedReportDataBuilder = new RequestedReportBuilder(req, res)
@@ -184,11 +167,23 @@ export const updateStore = async ({
 /**
  * Request the report - get the execution data
  *
+ * @param {RequestReportParams} {
+ *     reportId,
+ *     id,
+ *     queryParams,
+ *     sortData,
+ *     querySummary,
+ *     filterData,
+ *     fields,
+ *     definition,
+ *     schedule,
+ *     internalRequestId,
+ *     interactiveQueryStrings,
+ *   }
  * @param {Request} req
- * @param {Response} res
  * @param {string} token
  * @param {Services} services
- * @return {*}
+ * @return {*}  {Promise<RequestProductResult>}
  */
 const requestReport = async (
   {
@@ -203,24 +198,12 @@ const requestReport = async (
     schedule,
     internalRequestId,
     interactiveQueryStrings,
-  }: {
-    reportId: string
-    id: string
-    queryParams: Record<string, string> | ParsedQs
-    sortData: Record<string, string> | undefined
-    querySummary: QuerySummaryItem[]
-    filterData: Record<string, string>
-    fields: components['schemas']['FieldDefinition'][]
-    definition: components['schemas']['SingleVariantReportDefinition']
-    schedule: string | null | undefined
-    internalRequestId?: string | undefined
-    interactiveQueryStrings?: InteractiveQueryStrings
-  },
+  }: RequestReportParams,
   req: Request,
   token: string,
   services: Services,
-) => {
-  const reportMeta = {
+): Promise<RequestProductResult> => {
+  const reportMeta: ReportData = {
     type: ReportType.REPORT,
     reportId,
     id,
@@ -393,11 +376,22 @@ const getInteractiveQueryData = (
 /**
  * Request the dashboard - get the execution data
  *
+ * @param {RequestDashboardParams} {
+ *     reportId,
+ *     id,
+ *     fields,
+ *     childVariants,
+ *     queryParams,
+ *     querySummary,
+ *     filterData,
+ *     definition,
+ *     internalRequestId,
+ *     interactiveQueryStrings,
+ *   }
  * @param {Request} req
- * @param {Response} res
  * @param {string} token
  * @param {Services} services
- * @return {*}
+ * @return {*}  {Promise<RequestProductResult>}
  */
 const requestDashboard = async (
   {
@@ -411,23 +405,12 @@ const requestDashboard = async (
     definition,
     internalRequestId,
     interactiveQueryStrings,
-  }: {
-    reportId: string
-    id: string
-    fields: components['schemas']['FieldDefinition'][]
-    childVariants: components['schemas']['DashboardDefinition'][]
-    queryParams: Record<string, string> | ParsedQs
-    querySummary: QuerySummaryItem[]
-    filterData: Record<string, string>
-    definition: components['schemas']['DashboardDefinition']
-    internalRequestId?: string | undefined
-    interactiveQueryStrings?: InteractiveQueryStrings
-  },
+  }: RequestDashboardParams,
   req: Request,
   token: string,
   services: Services,
-) => {
-  const reportMeta = {
+): Promise<RequestProductResult> => {
+  const reportMeta: ReportData = {
     type: ReportType.DASHBOARD,
     reportId,
     id,

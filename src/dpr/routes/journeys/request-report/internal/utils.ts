@@ -10,6 +10,7 @@ import {
 import { getActiveJourneyValue } from 'src/dpr/utils/sessionHelper'
 import { buildFilterData, buildSortData } from 'src/dpr/components/_async/async-filters-form/utils'
 import { buildQuerySummary } from 'src/dpr/components/_async/request-details/utils'
+import { components } from 'src/dpr/types/api'
 
 /**
  * Checks whether an internal request exists in state for the current internal request
@@ -50,21 +51,21 @@ export const getReportRequestDataFromRequestQuery = async (req: Request, token: 
   const { query } = req
 
   const definition = await services.reportingService.getDefinition(token, reportId, id)
+  const fields = getFields(definition)
+
   const definitionSummary = await services.reportingService.getDefinitionSummary(token, reportId)
   const variantSummary = definitionSummary.variants.find(v => v.id === id)
+  const schedule = variantSummary?.schedule
 
-  const fields = getFields(definition)
+  // Pre-filters params
+  const queryParams = getQueryParamsForRequest(req, reportId, id, fields, query as Record<string, string | string[]>)
+
+  // Interactive params
   const interactiveQueryStrings = getInteractiveQueryStringRequest(fields, query as Record<string, string | string[]>)
-
-  const preRequestParams = getPrerequestQueryRequest(fields, query as Record<string, string | string[]>)
-  const defaultFiltersQs = getActiveJourneyValue(req, { reportId, id }, 'defaultFiltersSearch')
-  const defaultSortQueryString = getActiveJourneyValue(req, { reportId, id }, 'defaultSortQueryString')
-  const queryParams = mergePrerequestDefaults(preRequestParams, defaultFiltersQs, defaultSortQueryString)
 
   const sortData = buildSortData(queryParams)
   const querySummary = buildQuerySummary(queryParams, fields)
   const filterData = buildFilterData(queryParams)
-  const schedule = variantSummary?.schedule
 
   return {
     reportId,
@@ -94,17 +95,15 @@ export const getDashboardRequestDataFromRequestQuery = async (req: Request, toke
   const { query } = req
 
   const definition = await services.dashboardService.getDefinition(token, reportId, id)
-
+  const childVariants = definition.childVariants ?? []
   const fields = getDashboardFields(definition)
+
+  // Pre filters params
+  const queryParams = getQueryParamsForRequest(req, reportId, id, fields, query as Record<string, string | string[]>)
+
+  // Interactive params
   const interactiveQueryStrings = getInteractiveQueryStringRequest(fields, query as Record<string, string | string[]>)
 
-  const preRequestParams = getPrerequestQueryRequest(fields, query as Record<string, string | string[]>)
-  const defaultFiltersQs = getActiveJourneyValue(req, { reportId, id }, 'defaultFiltersSearch')
-  const defaultSortQueryString = getActiveJourneyValue(req, { reportId, id }, 'defaultSortQueryString')
-
-  const queryParams = mergePrerequestDefaults(preRequestParams, defaultFiltersQs, defaultSortQueryString)
-
-  const childVariants = definition.childVariants ?? []
   const querySummary = buildQuerySummary(queryParams, fields)
   const filterData = buildFilterData(queryParams)
 
@@ -122,8 +121,22 @@ export const getDashboardRequestDataFromRequestQuery = async (req: Request, toke
   }
 }
 
+const getQueryParamsForRequest = (
+  req: Request,
+  reportId: string,
+  id: string,
+  fields: components['schemas']['FieldDefinition'][],
+  query: Record<string, string | string[]>,
+) => {
+  const preRequestParams = getPrerequestQueryRequest(fields, query as Record<string, string | string[]>)
+  const defaultFiltersQs = getActiveJourneyValue(req, { reportId, id }, 'defaultFiltersSearch')
+  const defaultSortQueryString = getActiveJourneyValue(req, { reportId, id }, 'defaultSortQueryString')
+
+  return mergePrerequestDefaults(preRequestParams, defaultFiltersQs, defaultSortQueryString)
+}
+
 /**
- * Merges the default pr-efilters query with the incoming pre-filters request
+ * Merges the default pre-filters query with the incoming pre-filters request
  * - incoming request takes precendence
  *
  * @param {(Record<string, string | string[]>)} preRequestParams

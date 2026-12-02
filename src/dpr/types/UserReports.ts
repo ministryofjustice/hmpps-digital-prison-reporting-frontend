@@ -14,7 +14,7 @@ export interface StoredReportData {
   variantName?: string | undefined
   name: string
   description: string
-  schedule?: string | undefined
+  schedule?: string | undefined | null
   status?: RequestStatus | undefined
   timestamp: AsyncReportsTimestamp
   query?: AsyncReportQueryData | undefined

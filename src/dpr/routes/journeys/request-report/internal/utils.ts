@@ -20,21 +20,18 @@ import { components } from 'src/dpr/types/api'
  * @param {Services} services
  * @return {*}
  */
-export const checkStore = async (req: Request, res: Response, services: Services) => {
+export const checkStoreForValidInternalRequestState = async (req: Request, res: Response, services: Services) => {
   const userId = res.locals['dprUser'].id
   const { internalRequestId } = req.params as { internalRequestId: string }
 
-  // 1. check if report exists in recently viewed reports - if not return undefined
+  // check if report exists in recently viewed reports
   const existingReport = await services.recentlyViewedService.getReportByInternalRequestId(internalRequestId, userId)
+
   if (!existingReport) return undefined
 
-  // Report exists in state
-  // 1. check its status is not expired - otherwise return undefined
-  const { status } = existingReport
+  // Report exists in state - check its status is not expired - otherwise return undefined
+  if (existingReport.status !== RequestStatus.READY) return undefined
 
-  if (status !== RequestStatus.READY) return undefined
-
-  // 2. return data needed for viewing report
   return existingReport
 }
 

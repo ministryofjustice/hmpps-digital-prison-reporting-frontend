@@ -1,7 +1,8 @@
 import { RequestHandler } from 'express'
 import { Services } from '../../../../types/Services'
 import { request } from '../utils'
-import { checkStore } from './utils'
+import { checkStoreForValidInternalRequestState } from './utils'
+import ErrorHandler from 'src/dpr/utils/ErrorHandler/ErrorHandler'
 
 class RequestReportController {
   layoutPath: string
@@ -16,7 +17,7 @@ class RequestReportController {
   GET: RequestHandler = async (req, res, next) => {
     try {
       // Check if report has already been run and is not expired
-      const existingReport = await checkStore(req, res, this.services)
+      const existingReport = await checkStoreForValidInternalRequestState(req, res, this.services)
 
       if (existingReport && existingReport.url?.report?.fullUrl) {
         res.redirect(existingReport.url?.report?.fullUrl)
@@ -40,8 +41,12 @@ class RequestReportController {
         }
       }
     } catch (error) {
-      // TODO: Handle error
-      next(error)
+      req.body ??= {}
+      req.body.title = 'Request failed'
+      req.body.errorDescription = `Your ${req.params['type']} has failed to generate.`
+      req.body.error = new ErrorHandler(error).formatError()
+
+      next(req.body.error)
     }
   }
 }

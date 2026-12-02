@@ -8,7 +8,7 @@
             {% for filter in filters %}
               <button
                 type="button"
-                aria-label="Remove {{ filter.displayName }} filter"
+                aria-label="{{ filter.displayName }}: {{ filter.displayValue }} - Remove filter"
                 class="dpr-clear-button-styles govuk-body dpr-selected-filter"
                 data-reset="{{ filter.reset | dump }}"
               >

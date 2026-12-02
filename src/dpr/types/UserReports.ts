@@ -14,7 +14,7 @@ export interface StoredReportData {
   variantName?: string | undefined
   name: string
   description: string
-  schedule?: string | undefined
+  schedule?: string | undefined | null
   status?: RequestStatus | undefined
   timestamp: AsyncReportsTimestamp
   query?: AsyncReportQueryData | undefined
@@ -23,6 +23,7 @@ export interface StoredReportData {
   type: ReportType
   loadType?: LoadType | undefined
   childExecutionData?: Array<ChildReportExecutionData> | undefined
+  internalRequestId?: string | undefined
 }
 
 export interface RequestedReport extends StoredReportData {

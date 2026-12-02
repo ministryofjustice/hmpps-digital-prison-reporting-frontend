@@ -2,371 +2,22 @@ import { NextFunction, Request, Response } from 'express'
 
 // Utils
 import { setupSubscriptionConfig } from '../../../../components/subscription/utils'
-import { buildFilterData, buildSortData } from '../../../../components/_async/async-filters-form/utils'
 import { buildMasterSections } from '../../../../components/_dashboards/dashboard-section/utils'
 import { getRequestFilters } from '../../../../components/_filters/utils'
 import LocalsHelper from '../../../../utils/localsHelper'
 
 // Types
-import type { QueryData, SetQueryFromFiltersResult } from '../../../../components/_async/async-filters-form/types'
-import { buildQuerySummary } from '../../../../components/_async/request-details/utils'
 import type { components } from '../../../../types/api'
-import type { AsyncReportUtilsParams, RequestDataResult, RequestReportData } from '../../../../types/AsyncReportUtils'
-import type { ChildReportExecutionData, ExecutionData } from '../../../../types/ExecutionData'
-import ReportQuery from '../../../../types/ReportQuery'
+import type { RequestDataResult, RequestReportData } from '../../../../types/AsyncReportUtils'
+
 import type { Services } from '../../../../types/Services'
 import { ReportType } from '../../../../types/UserReports'
 import { getDashboardFields, getFields } from '../../../../utils/definitionUtils'
-import { formBodyToQueryObject, qsToQueryObject } from '../../../../utils/queryMappers'
-import { getActiveJourneyValue, setActiveJourneySortSearch } from '../../../../utils/sessionHelper'
+import { getActiveJourneyValue } from '../../../../utils/sessionHelper'
 import { joinQueryStrings } from '../../../../utils/urlHelper'
-import { RequestedReportBuilder } from '../../my-reports/requested-reports/builder'
-
-// ----------------------------------------------------------------------
-// POST
-// ----------------------------------------------------------------------
-
-/**
- * Sends the request for the async report
- *
- * @param {AsyncReportUtilsParams} { req, res, services }
- * @return {*}
- */
-export const request = async ({ req, res, services }: AsyncReportUtilsParams) => {
-  const { token } = LocalsHelper.getValues(res)
-  const requestArgs = { req, token }
-
-  const { executionData, queryData, childExecutionData, interactiveQueryData } = await requestProduct({
-    ...requestArgs,
-    services,
-  })
-
-  if (executionData.executionId && executionData.tableId) {
-    await updateStore({
-      req,
-      res,
-      services,
-      queryData,
-      interactiveQueryData,
-      executionData,
-      childExecutionData,
-    })
-  } else {
-    throw new Error('No execution data returned')
-  }
-
-  return executionData
-}
-
-/**
- * Updates the store with the request details
- *
- * @param {Request} req
- * @param {Response} res
- * @param {Services} services
- * @param {SetQueryFromFiltersResult} querySummaryData
- * @param {string} executionData
- * @return {*}  {Promise<string>}
- */
-export const updateStore = async ({
-  req,
-  res,
-  services,
-  queryData,
-  interactiveQueryData,
-  executionData,
-  childExecutionData,
-}: {
-  req: Request
-  res: Response
-  services: Services
-  queryData?: SetQueryFromFiltersResult | undefined
-  interactiveQueryData?: QueryData | undefined
-  executionData: ExecutionData
-  childExecutionData: Array<ChildReportExecutionData>
-}): Promise<void> => {
-  const { dprUser } = LocalsHelper.getValues(res)
-
-  const requestedReportData = new RequestedReportBuilder(req, res)
-    .withExecutionData(executionData)
-    .withChildExecutionData(childExecutionData)
-    .withQueryData(queryData)
-    .withInteractiveQuery(interactiveQueryData)
-    .build()
-
-  if (!requestedReportData) {
-    return
-  }
-
-  await services.requestedReportService.addReport(dprUser.id, requestedReportData)
-
-  const removedExecutionIds = await services.requestedReportService.removeDuplicateRequestedReports(dprUser.id)
-
-  if (!removedExecutionIds.length) {
-    return
-  }
-
-  await services.recentlyViewedService.removeSupersededViewedReports(removedExecutionIds, dprUser.id)
-}
-
-/**
- * Request the child variants
- *
- * @param {(Array<components['schemas']['ChildVariantDefinition']>
- *     | Array<components['schemas']['DashboardDefinition']>)} childVariants
- * @param {Services} services
- * @param {ReportType} reportType
- * @param {string} token
- * @param {string} reportId
- * @param {SetQueryFromFiltersResult} [queryData]
- * @return {*}  {Promise<Array<ChildReportExecutionData>>}
- */
-const requestChildVariants = async (
-  childVariants:
-    Array<components['schemas']['ChildVariantDefinition']> | Array<components['schemas']['DashboardDefinition']>,
-  services: Services,
-  reportType: ReportType,
-  token: string,
-  reportId: string,
-  queryData?: SetQueryFromFiltersResult,
-): Promise<Array<ChildReportExecutionData>> => {
-  const query = queryData
-    ? Object.fromEntries(Object.entries(queryData.query).filter(([key]) => key !== 'sortColumn' && key !== 'sortedAsc'))
-    : {}
-
-  const results: Array<ChildReportExecutionData | null> = await Promise.all(
-    childVariants.map(async childVariant => {
-      const response =
-        reportType === ReportType.DASHBOARD
-          ? await services.dashboardService.requestAsyncDashboard(
-              token,
-              reportId,
-              childVariant.id,
-              <Record<string, string | number | boolean>>query,
-            )
-          : await services.reportingService.requestAsyncReport(
-              token,
-              reportId,
-              childVariant.id,
-              <Record<string, string | number | boolean>>query,
-            )
-
-      const { executionId, tableId } = response
-
-      if (!executionId || !tableId) {
-        if (reportType === ReportType.DASHBOARD) {
-          return null
-        }
-
-        throw new Error('requestChildVariants: No executionId or tableId in response')
-      }
-
-      return {
-        executionId,
-        tableId,
-        variantId: childVariant.id,
-      }
-    }),
-  )
-
-  return results.filter((result): result is ChildReportExecutionData => result !== null)
-}
-
-/**
- * Request the dashboard - get the execution data
- *
- * @param {Request} req
- * @param {Response} res
- * @param {string} token
- * @param {Services} services
- * @return {*}
- */
-const requestDashboard = async (req: Request, token: string, services: Services) => {
-  const { reportId, id } = req.body as { reportId: string; id: string }
-
-  const definition = await services.dashboardService.getDefinition(token, reportId, id)
-
-  const childVariants = definition.childVariants ?? []
-
-  const fields = getDashboardFields(definition)
-
-  const query = new ReportQuery({
-    fields,
-    queryParams: formBodyToQueryObject(req.body),
-    reportType: ReportType.DASHBOARD,
-  }).toRecordWithFilterPrefix(true) as Record<string, string>
-
-  const requestResponse = await services.dashboardService.requestAsyncDashboard(token, reportId, id, {
-    ...query,
-  })
-
-  const { executionId, tableId } = requestResponse
-
-  if (!executionId || !tableId) {
-    throw new Error('Execution of report request failed - no execution data returned')
-  }
-
-  const executionData = {
-    executionId,
-    tableId,
-  }
-
-  const querySummary = buildQuerySummary(req.body, fields)
-  const filterData = buildFilterData(req.body)
-
-  const queryData = {
-    querySummary,
-    filterData,
-    query,
-  }
-
-  const interactiveDefaultFiltersSearch = getActiveJourneyValue(
-    req,
-    { id, reportId },
-    'interactiveDefaultFiltersSearch',
-  )
-
-  let interactiveQueryData: QueryData | undefined
-  if (interactiveDefaultFiltersSearch) {
-    const interactiveQueryObject = qsToQueryObject(interactiveDefaultFiltersSearch)
-    const interactiveQuerySummary = buildQuerySummary(interactiveQueryObject, fields)
-
-    interactiveQueryData = {
-      query: interactiveQueryObject,
-      querySummary: interactiveQuerySummary,
-    }
-  }
-
-  const childExecutionData = await requestChildVariants(
-    childVariants,
-    services,
-    ReportType.DASHBOARD,
-    token,
-    reportId,
-    queryData,
-  )
-
-  return {
-    executionData,
-    childExecutionData,
-    queryData,
-    interactiveQueryData,
-  }
-}
-
-/**
- * Request the report - get the execution data
- *
- * @param {Request} req
- * @param {Response} res
- * @param {string} token
- * @param {Services} services
- * @return {*}
- */
-const requestReport = async (req: Request, token: string, services: Services) => {
-  const { reportId, id } = req.body as { reportId: string; id: string }
-
-  const definition = await services.reportingService.getDefinition(token, reportId, id)
-
-  const childVariants = (<components['schemas']['SingleVariantReportDefinition']>definition).variant.childVariants ?? []
-
-  const fields = getFields(definition)
-
-  const query = new ReportQuery({
-    fields,
-    queryParams: formBodyToQueryObject(req.body),
-    reportType: ReportType.REPORT,
-  }).toRecordWithFilterPrefix(true) as Record<string, string>
-
-  const requestResponse = await services.reportingService.requestAsyncReport(token, reportId, id, {
-    ...query,
-  })
-
-  const { executionId, tableId } = requestResponse
-
-  if (!executionId || !tableId) {
-    throw new Error('Execution of report request failed - no execution data returned')
-  }
-
-  const executionData = {
-    executionId,
-    tableId,
-  }
-
-  const sortData = buildSortData(req.body)
-  setActiveJourneySortSearch(req, { reportId, id, tableId }, sortData)
-
-  const querySummary = buildQuerySummary(req.body, fields)
-  const filterData = buildFilterData(req.body)
-
-  const queryData = {
-    querySummary,
-    filterData,
-    query,
-    ...(sortData && { sortData }),
-  }
-
-  const interactiveDefaultFiltersSearch = getActiveJourneyValue(
-    req,
-    { id, reportId },
-    'interactiveDefaultFiltersSearch',
-  )
-
-  let interactiveQueryData: QueryData | undefined
-  if (interactiveDefaultFiltersSearch) {
-    const interactiveQueryObject = qsToQueryObject(interactiveDefaultFiltersSearch)
-    const interactiveQuerySummary = buildQuerySummary(interactiveQueryObject, fields)
-
-    interactiveQueryData = {
-      query: interactiveQueryObject,
-      querySummary: interactiveQuerySummary,
-    }
-  }
-
-  const childExecutionData = await requestChildVariants(
-    childVariants,
-    services,
-    ReportType.REPORT,
-    token,
-    reportId,
-    queryData,
-  )
-
-  return {
-    executionData,
-    childExecutionData,
-    queryData,
-    interactiveQueryData,
-  }
-}
-
-const requestProduct = async ({
-  req,
-  token,
-  services,
-}: {
-  req: Request
-  token: string
-  services: Services
-}): Promise<{
-  executionData: ExecutionData
-  childExecutionData: Array<ChildReportExecutionData>
-  queryData?: SetQueryFromFiltersResult | undefined
-  interactiveQueryData?: QueryData | undefined
-}> => {
-  const { type } = req.body as { type: ReportType }
-
-  switch (type) {
-    case ReportType.REPORT:
-      return requestReport(req, token, services)
-
-    case ReportType.DASHBOARD:
-      return requestDashboard(req, token, services)
-
-    default:
-      throw new Error(`Unsupported report type: ${type}`)
-  }
-}
+import { buildSortData, buildFilterData } from 'src/dpr/components/_async/async-filters-form/utils'
+import { buildQuerySummary } from 'src/dpr/components/_async/request-details/utils'
+import { formBodyToQueryObject } from 'src/dpr/utils/queryMappers'
 
 // ----------------------------------------------------------------------
 // ERROR
@@ -589,8 +240,75 @@ export const setDefaultQueryString = (req: Request) => {
   return effectiveQueryString
 }
 
+/**
+ * Extracts the relevant report meta from the body to make an report request
+ *
+ * @param {Request} req
+ * @param {string} token
+ * @param {Services} services
+ * @return {*}
+ */
+export const getReportRequestDataFromRequestBody = async (req: Request, token: string, services: Services) => {
+  const { reportId, id } = req.body as { reportId: string; id: string }
+  const { body } = req
+
+  const definition = await services.reportingService.getDefinition(token, reportId, id)
+  const definitionSummary = await services.reportingService.getDefinitionSummary(token, reportId)
+  const variantSummary = definitionSummary.variants.find(v => v.id === id)
+
+  const fields = getFields(definition)
+  const queryParams = formBodyToQueryObject(body)
+  const sortData = buildSortData(body)
+  const querySummary = buildQuerySummary(body, fields)
+  const filterData = buildFilterData(body)
+  const schedule = variantSummary?.schedule
+
+  return {
+    reportId,
+    id,
+    queryParams,
+    sortData,
+    querySummary,
+    filterData,
+    fields,
+    definition,
+    schedule,
+  }
+}
+
+/**
+ * Extracts the relevant dashboard meta from the body to make an report request
+ *
+ * @param {Request} req
+ * @param {string} token
+ * @param {Services} services
+ * @return {*}
+ */
+export const getDashboardRequestDataFromRequestBody = async (req: Request, token: string, services: Services) => {
+  const { reportId, id } = req.body as { reportId: string; id: string }
+  const definition = await services.dashboardService.getDefinition(token, reportId, id)
+
+  const fields = getDashboardFields(definition)
+  const childVariants = definition.childVariants ?? []
+  const queryParams = formBodyToQueryObject(req.body)
+  const querySummary = buildQuerySummary(req.body, fields)
+  const filterData = buildFilterData(req.body)
+
+  // TODO: sections from body
+
+  return {
+    reportId,
+    id,
+    fields,
+    childVariants,
+    queryParams,
+    querySummary,
+    filterData,
+    definition,
+  }
+}
+
 export default {
-  request,
   renderRequest,
   getFiltersFromReqBody,
 }

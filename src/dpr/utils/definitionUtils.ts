@@ -243,6 +243,30 @@ export const getFieldsWithFilters = (fields: components['schemas']['FieldDefinit
 }
 
 /**
+ * Gets only the fields that have interactive filters, from fields
+ *
+ * @param {components['schemas']['FieldDefinition'][]} fields
+ * @return {*}  {FieldWithFilter[]}
+ */
+export const getFieldsWithInteractiveFilters = (
+  fields: components['schemas']['FieldDefinition'][],
+): FieldWithFilter[] => {
+  return getFieldsWithFilters(fields).filter(field => field.filter.interactive)
+}
+
+/**
+ * Gets only the fields that have request filters, from fields
+ *
+ * @param {components['schemas']['FieldDefinition'][]} fields
+ * @return {*}  {FieldWithFilter[]}
+ */
+export const getFieldsWithPrerequestFilters = (
+  fields: components['schemas']['FieldDefinition'][],
+): FieldWithFilter[] => {
+  return getFieldsWithFilters(fields).filter(field => !field.filter.interactive)
+}
+
+/**
  * Gets the template type
  *
  * @param {components['schemas']['SingleVariantReportDefinition']} definition
@@ -260,9 +284,12 @@ export const getTemplate = (definition: components['schemas']['SingleVariantRepo
  */
 export const getFilters = (
   fields: components['schemas']['FieldDefinition'][],
+  interactive: boolean = false,
 ): components['schemas']['FilterDefinition'][] => {
   const filters: components['schemas']['FilterDefinition'][] = fields
-    .filter((field: components['schemas']['FieldDefinition']) => field.filter)
+    .filter((field: components['schemas']['FieldDefinition']) => {
+      return interactive ? field.filter : field.filter && field.filter.interactive
+    })
     .map((field: components['schemas']['FieldDefinition']) => <components['schemas']['FilterDefinition']>field.filter)
 
   return filters.length ? filters : []

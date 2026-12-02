@@ -1,5 +1,9 @@
 Below you can find the changes included in each release.
 
+## 9.17.1
+
+- Bugfix: Dashboard audit rule throwing error when visualisation has no data
+
 ## 9.17.0
 
 - Show dashboard metadata as part of chart details

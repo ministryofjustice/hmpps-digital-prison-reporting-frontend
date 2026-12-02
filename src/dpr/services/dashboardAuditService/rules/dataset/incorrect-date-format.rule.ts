@@ -12,7 +12,7 @@ export const incorrectDateFormatRule: DatasetRule = {
     const dateFieldId = getTimestampMeasure(context.definition.columns.measures)?.id
 
     if (dateFieldId) {
-      const dateValue = context.dataset[0][dateFieldId]?.raw
+      const dateValue = context.dataset[0]?.[dateFieldId]?.raw
 
       if (dateValue) {
         const DATE_REGEX = /^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12][0-9]|3[01]))?)?$/

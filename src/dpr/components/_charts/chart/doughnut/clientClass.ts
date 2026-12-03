@@ -56,34 +56,28 @@ class DoughnutChartVisualisation extends ChartVisualisation {
       // Put the total in the center of the donut
       id: 'text',
       beforeDraw(chart: Chart) {
-        const { width, height, ctx } = chart
+        const { ctx } = chart
 
-        ctx.textBaseline = 'middle'
-        let fontSize = 2.5
-        ctx.font = `100 ${fontSize}em GDS Transport`
-        ctx.fillStyle = '	#505a5f'
+        const meta = chart.getDatasetMeta(0)
+        const arc = meta.data[0]
 
-        // Accumulated total
+        if (!arc) return
+
+        const { x, y } = arc.getProps(['x', 'y'], true)
         const total = chart.data.datasets[0].data.reduce<number>((a, c) => a + Number(c), 0)
         const text: string = total?.toString() || ''
-        const textX = Math.round((width - ctx.measureText(text).width) / 2)
-        const textY = height / 2
 
-        ctx.fillText(text, textX, textY)
-        ctx.save()
-
+        ctx.textAlign = 'center'
         ctx.textBaseline = 'middle'
-        fontSize = 1
-        ctx.font = `100 ${fontSize}em GDS Transport`
-        ctx.fillStyle = '	#505a5f'
 
-        // Chart title
-        const title = 'Total'
-        const titleX = Math.round((width - ctx.measureText(title).width) / 2)
-        const titleY = textY + 30
+        // Total value
+        ctx.font = '100 2.5em GDS Transport'
+        ctx.fillStyle = '#505a5f'
+        ctx.fillText(text, x, y)
 
-        ctx.fillText(title, titleX, titleY)
-        ctx.save()
+        // Total label
+        ctx.font = '100 1em GDS Transport'
+        ctx.fillText('Total', x, y + 30)
       },
     }
   }

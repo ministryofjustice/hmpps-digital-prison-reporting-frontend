@@ -1,5 +1,9 @@
 Below you can find the changes included in each release.
 
+## 9.18.1
+
+- Show doughnut total centrally within ring
+
 ## 9.18.0
 
 ### Feature: Request a report via a URL

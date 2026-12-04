@@ -12,6 +12,7 @@ import { maxLinesRule } from './visual/max-lines.rule'
 import { maxPointsRule } from './visual/max-points.rule'
 import { bucketsColourVisualMetaRule } from './visual/buckets-colour-rule'
 import { bucketsDataVisualMetaRule } from './visual/buckets-data-rule'
+import { bucketsDefinedVisualMetaRule } from './visual/buckets-defined-rule'
 
 // Rules specific to visualisations
 const visualisationRules = [
@@ -31,6 +32,7 @@ const visualisationRules = [
   // Buckets
   bucketsColourVisualMetaRule,
   bucketsDataVisualMetaRule,
+  bucketsDefinedVisualMetaRule,
 ]
 
 // Rules for dashboard as a whole

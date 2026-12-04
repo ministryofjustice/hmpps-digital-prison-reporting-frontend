@@ -7,7 +7,7 @@ export const scorcardGroupChartAudit0: components['schemas']['DashboardVisualisa
   display: 'Scorecard group buckets',
   description: 'Scorecard group',
   options: {
-    useRagColour: true,
+    useRagColour: false,
     buckets: [
       { hexColour: '#ddd6ec', max: 200 },
       { hexColour: '#28a197', min: 201, max: 500 },

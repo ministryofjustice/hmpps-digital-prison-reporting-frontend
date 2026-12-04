@@ -40,8 +40,61 @@ context('Dashboard audit - Matrix charts', () => {
       cy.visit(viewDashboarUrl)
     })
 
-    it('Should load the report...', () => {
-      cy.findByRole('heading', { level: 1, name: /Matrix chart - Audit testing/ }).should('be.visible')
+    it('should show the dashboard audit master list', () => {
+      cy.findByLabelText(/Dashboard audit.*/i).within(() => {
+        cy.findByRole('region', { name: /Errors/i }).within(() => {
+          cy.findByRole('list').findAllByRole('listitem').should('have.length', 2)
+        })
+
+        cy.findByRole('region', { name: /Warnings/i }).within(() => {
+          cy.findByRole('list').findAllByRole('listitem').should('have.length', 1)
+        })
+
+        cy.findByRole('region', { name: /Info/i }).within(() => {
+          cy.findByRole('list').findAllByRole('listitem').should('have.length', 2)
+        })
+      })
+    })
+
+    it('should show the dashboard audit next to the relevant chart', () => {
+      cy.visit(viewDashboarUrl)
+
+      cy.findByRole('region', { name: /Audit for chart "Matrix chart with daily data - buckets"/i }).within(() => {
+        cy.findByRole('region', { name: /Errors/i }).within(() => {
+          cy.findByRole('list').findAllByRole('listitem').should('have.length', 2)
+          cy.findByRole('list').within(() => {
+            cy.findByRole('heading', { name: 'Overlapping buckets detected' })
+            cy.findByRole('heading', { name: 'Invalid range in buckets' })
+          })
+        })
+
+        cy.findByRole('region', { name: /Warnings/i }).within(() => {
+          cy.findByRole('list').findAllByRole('listitem').should('have.length', 1)
+          cy.findByRole('list').within(() => {
+            cy.findByRole('heading', { name: 'Gaps detected in bucket definition' })
+          })
+        })
+
+        cy.findByRole('region', { name: /Info/i }).within(() => {
+          cy.findByRole('list')
+            .findAllByRole('listitem')
+            .should('have.length', 1)
+            .within(() => {
+              cy.findByRole('heading', { name: 'Accessible colours' })
+            })
+        })
+      })
+
+      cy.findByRole('region', { name: /Matrix chart with daily data - no buckets/i }).within(() => {
+        cy.findByRole('region', { name: /Info/i }).within(() => {
+          cy.findByRole('list')
+            .findAllByRole('listitem')
+            .should('have.length', 1)
+            .within(() => {
+              cy.findByRole('heading', { name: 'No buckets defined' })
+            })
+        })
+      })
     })
   })
 })

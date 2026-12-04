@@ -19,6 +19,9 @@ export const incorrectDateFormatRule: DatasetRule = {
         const isValidDate = (value: string): boolean => DATE_REGEX.test(value)
 
         if (!isValidDate(<string>dateValue)) {
+          const ruleTitle = 'Incorrect date format in dataset'
+          const title = context.renderedAsGroup ? `${context.name} - ${ruleTitle}` : ruleTitle
+
           const description = `<p>Your dataset includes timestamp data in an incorrect format</p>
               <p>Please use the following formats when writing timestamp data</p>
                 <p><strong>"YYYY-MM-DD"</strong> for daily data</br>
@@ -29,11 +32,12 @@ export const incorrectDateFormatRule: DatasetRule = {
           auditSuggestions.push({
             code: 'INCORRECT_DATE_FORMAT',
             severity: DashboardAuditSeverity.ERROR,
-            title: 'Incorrect date format in dataset',
+            title,
             description,
             visualId: context.id,
             visualTitle: context.name,
-            visualAuditKey: context.auditKey,
+            visualAuditKey: context.renderedAuditKey,
+            renderedAsGroup: context.renderedAsGroup,
           })
         }
       }

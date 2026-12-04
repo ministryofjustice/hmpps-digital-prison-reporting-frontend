@@ -35,7 +35,8 @@ export const maxStackedBarsRule: VisualRule = {
         description,
         visualId: context.id,
         visualTitle: context.name,
-        visualAuditKey: context.auditKey,
+        visualAuditKey: context.renderedAuditKey,
+        renderedAsGroup: context.renderedAsGroup,
       })
     }
 

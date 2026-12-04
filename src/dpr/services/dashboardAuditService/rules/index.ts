@@ -10,10 +10,13 @@ import { missingColumnIdsRule } from './dataset/missing-column-id.rule'
 import { incorrectDateFormatRule } from './dataset/incorrect-date-format.rule'
 import { maxLinesRule } from './visual/max-lines.rule'
 import { maxPointsRule } from './visual/max-points.rule'
+import { bucketsColourVisualMetaRule } from './visual/buckets-colour-rule'
+import { bucketsDataVisualMetaRule } from './visual/buckets-data-rule'
 
 // Rules specific to visualisations
 const visualisationRules = [
   missingVisualMetaRule,
+
   // Doughnuts
   maxRingsAndSegmentsRule,
 
@@ -24,6 +27,10 @@ const visualisationRules = [
   // Lines
   maxLinesRule,
   maxPointsRule,
+
+  // Buckets
+  bucketsColourVisualMetaRule,
+  bucketsDataVisualMetaRule,
 ]
 
 // Rules for dashboard as a whole

@@ -4,11 +4,17 @@ import { components } from 'src/dpr/types/api'
 export const scorcardGroupChartAudit0: components['schemas']['DashboardVisualisationDefinition'] = {
   id: 'data-quality-MetricOne',
   type: DashboardVisualisationType.SCORECARD_GROUP,
-  display: 'MetricOne score',
-  description: '',
+  display: 'Scorecard group buckets',
+  description: 'Scorecard group',
   options: {
     useRagColour: true,
-    buckets: [{ min: 0, max: 500 }, { min: 501, max: 700 }, { min: 701 }],
+    buckets: [
+      { hexColour: '#ddd6ec', max: 200 },
+      { hexColour: '#28a197', min: 201, max: 500 },
+      { hexColour: '#f47738', min: 502, max: 700 },
+      { hexColour: '#0f7a52', min: 702, max: 500 },
+      { hexColour: '#ffdd00', min: 701 },
+    ],
   },
   columns: {
     keys: [
@@ -46,7 +52,7 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   sections: [
     {
       id: 'section-0',
-      display: '',
+      display: 'Scorecard group audit',
       description: 'Audit example of scorecard-group charts with...',
       visualisations: [scorcardGroupChartAudit0],
     },

@@ -21,7 +21,8 @@ export const missingVisualMetaRule: VisualRule = {
         description: ruleDescription,
         visualId: context.id,
         visualTitle: context.name,
-        visualAuditKey: context.auditKey,
+        visualAuditKey: context.renderedAuditKey,
+        renderedAsGroup: context.renderedAsGroup,
       })
     }
 
@@ -36,7 +37,8 @@ export const missingVisualMetaRule: VisualRule = {
         description: displayRuleDescription,
         visualId: context.id,
         visualTitle: context.name,
-        visualAuditKey: context.auditKey,
+        visualAuditKey: context.renderedAuditKey,
+        renderedAsGroup: context.renderedAsGroup,
       })
     }
 

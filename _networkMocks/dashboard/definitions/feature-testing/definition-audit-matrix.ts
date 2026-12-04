@@ -46,7 +46,7 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   sections: [
     {
       id: 'section-0',
-      display: '',
+      display: 'Matrix chart',
       description: 'Audit example of matrix charts with...',
       visualisations: [matrixChartAudit0],
     },

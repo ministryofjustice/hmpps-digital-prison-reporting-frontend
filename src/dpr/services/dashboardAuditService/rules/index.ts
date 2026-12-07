@@ -13,6 +13,7 @@ import { maxPointsRule } from './visual/max-points.rule'
 import { bucketsColourVisualMetaRule } from './visual/buckets-colour-rule'
 import { bucketsDataVisualMetaRule } from './visual/buckets-data-rule'
 import { bucketsDefinedVisualMetaRule } from './visual/buckets-defined-rule'
+import { columnsCountVisualMetaRule } from './visual/column-count-rule'
 
 // Rules specific to visualisations
 const visualisationRules = [
@@ -29,7 +30,10 @@ const visualisationRules = [
   maxLinesRule,
   maxPointsRule,
 
-  // Buckets
+  // List
+  columnsCountVisualMetaRule,
+
+  // Buckets (scorecard & matrix)
   bucketsColourVisualMetaRule,
   bucketsDataVisualMetaRule,
   bucketsDefinedVisualMetaRule,

@@ -2,7 +2,7 @@ Below you can find the changes included in each release.
 
 ## 9.19.0
 
-- Dashboards auditing rules for scorecards, scorecard groups and matrix charts
+- Dashboard auditing rules for scorecards, scorecard groups and matrix charts
 
 ## 9.18.1
 

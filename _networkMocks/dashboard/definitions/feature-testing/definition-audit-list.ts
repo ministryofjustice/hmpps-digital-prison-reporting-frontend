@@ -75,6 +75,38 @@ const listAudit1: components['schemas']['DashboardVisualisationDefinition'] = {
         id: 'metric_one_is_missing',
         display: 'No MetricOne',
       },
+      {
+        id: 'has_metric_three',
+        display: 'Has MetricThree',
+      },
+      {
+        id: 'metric_three_is_missing',
+        display: 'No MetricThree',
+      },
+      {
+        id: 'has_metric_two',
+        display: 'Has MetricTwo',
+      },
+      {
+        id: 'metric_two_is_missing',
+        display: 'No MetricTwo',
+      },
+      {
+        id: 'has_metric_four',
+        display: 'Has MetricFour',
+      },
+      {
+        id: 'metric_four_is_missing',
+        display: 'No MetricFour',
+      },
+      {
+        id: 'has_metric_five',
+        display: 'Has MetricFive',
+      },
+      {
+        id: 'metric_five_is_missing',
+        display: 'No MetricFive',
+      },
     ],
     expectNulls: false,
   },

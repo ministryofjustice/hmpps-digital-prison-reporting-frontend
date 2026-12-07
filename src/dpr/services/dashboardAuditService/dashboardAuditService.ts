@@ -17,6 +17,7 @@ import {
   DashboardVisualisationType,
 } from 'src/dpr/components/_dashboards/dashboard-visualisation/types'
 import { DashboardDataResponse } from 'src/dpr/types/Metrics'
+import { ScorecardGroup } from 'src/dpr/components/_dashboards/scorecard/types'
 
 export default class DashboardAuditService {
   enabled: boolean
@@ -101,13 +102,21 @@ export default class DashboardAuditService {
           })) ?? [],
       ) ?? []
 
+    const renderedVisualLookup = this.buildRenderedVisualLookup(sections)
+
     const visuals: VisualAuditContext[] = definition.sections.flatMap((section, sectionIndex) =>
       section.visualisations.map((vis, visIndex) => {
         const datasetConfig = datasets.find(dataset => dataset.id === vis.id)
         const dataset = datasetConfig?.dataset ?? []
 
+        const renderedVisual = renderedVisualLookup.get(vis.id)
+        const renderedAuditKey = renderedVisual?.renderedAuditKey ?? `visual-audit-${sectionIndex}-${visIndex}`
+        const renderedAsGroup = renderedVisual?.renderedAsGroup ?? false
+
         return {
           auditKey: `visual-audit-${sectionIndex}-${visIndex}`,
+          renderedAuditKey,
+          renderedAsGroup,
           id: vis.id,
           name: vis.display,
           type: vis.type as DashboardVisualisationType,
@@ -171,16 +180,24 @@ export default class DashboardAuditService {
     auditSuggestions: Array<AuditSuggestion | VisualAuditSuggestion | SectionAuditSuggestion>,
     visuals: VisualAuditContext[],
   ): Record<string, AuditGroup> {
-    return visuals.reduce<Record<string, AuditGroup>>((acc, visual) => {
+    const uniqueRenderedVisuals = Object.values(
+      visuals.reduce<Record<string, VisualAuditContext>>((acc, visual) => {
+        acc[visual.renderedAuditKey] ??= visual
+
+        return acc
+      }, {}),
+    )
+
+    return uniqueRenderedVisuals.reduce<Record<string, AuditGroup>>((acc, visual) => {
       const visualAudit = auditSuggestions.filter(
         (suggestion): suggestion is VisualAuditSuggestion =>
-          'visualAuditKey' in suggestion && suggestion.visualAuditKey === visual.auditKey,
+          'visualAuditKey' in suggestion && suggestion.visualAuditKey === visual.renderedAuditKey,
       )
 
-      acc[visual.auditKey] = {
+      acc[visual.renderedAuditKey] = {
         id: visual.id,
-        name: visual.definition.display,
-        auditKey: visual.auditKey,
+        name: visual.renderedAsGroup ? 'Scorecard Group' : visual.definition.display,
+        auditKey: visual.renderedAuditKey,
 
         ...this.groupBySeverity(visualAudit),
       }
@@ -236,7 +253,12 @@ export default class DashboardAuditService {
 
     const suggestions = audit.filter(suggestion => suggestion.severity === DashboardAuditSeverity.SUGGESTION)
 
-    const info = audit.filter(suggestion => suggestion.severity === DashboardAuditSeverity.INFO)
+    const info = audit
+      .filter(suggestion => suggestion.severity === DashboardAuditSeverity.INFO)
+      .filter(
+        (suggestion, index, all) =>
+          !suggestion.dedupe || all.findIndex(other => other.code === suggestion.code) === index,
+      )
 
     return {
       errors,
@@ -251,5 +273,45 @@ export default class DashboardAuditService {
 
       totalCount: audit.length,
     }
+  }
+
+  private buildRenderedVisualLookup(sections: DashboardSection[] | undefined): Map<
+    string,
+    {
+      renderedAuditKey: string
+      renderedAsGroup: boolean
+    }
+  > {
+    const lookup = new Map()
+
+    sections?.forEach((section, sectionIndex) => {
+      section.visualisations?.forEach((visual, visualIndex) => {
+        const renderedAuditKey = `visual-audit-${sectionIndex}-${visualIndex}`
+
+        if (visual.type === 'scorecard-group' && this.isScorecardGroupArray(visual.data) && visual.mergedGroup) {
+          visual.data.forEach(group =>
+            group.scorecards.forEach(scorecard =>
+              lookup.set(scorecard.id, {
+                renderedAuditKey,
+                renderedAsGroup: true,
+              }),
+            ),
+          )
+
+          return
+        }
+
+        lookup.set(visual.id, {
+          renderedAuditKey,
+          renderedAsGroup: false,
+        })
+      })
+    })
+
+    return lookup
+  }
+
+  isScorecardGroupArray = (data: unknown): data is ScorecardGroup[] => {
+    return Array.isArray(data) && data.every(item => 'scorecards' in item)
   }
 }

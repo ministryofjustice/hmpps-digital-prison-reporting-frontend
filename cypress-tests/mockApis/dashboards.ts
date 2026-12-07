@@ -29,6 +29,10 @@ import {
   dashboardAuditLineTimeseriesMock,
   dashboardAuditLineTimeseriesChild1Mock,
   dashboardAuditLineTimeseriesChild2Mock,
+  dashboardAuditMatrixMock,
+  dashboardAuditScorecardMock,
+  dashboardAuditScorecardGroupMock,
+  dashboardAuditListMock,
 } from '@networkMocks/dashboard/definitions/feature-testing/mocks'
 
 import {
@@ -164,6 +168,10 @@ const definitionStubs = {
   stubTestDashboardDefinitionAudit: () => stubFor(dashboardAuditMock),
   stubTestDashboardDefinitionAuditBar: () => stubFor(dashboardAuditBarMock),
   stubTestDashboardDefinitionAuditDoughnut: () => stubFor(dashboardAuditDoughnutMock),
+  stubTestDashboardDefinitionAuditMatrix: () => stubFor(dashboardAuditMatrixMock),
+  stubTestDashboardDefinitionAuditScorecard: () => stubFor(dashboardAuditScorecardMock),
+  stubTestDashboardDefinitionAuditScorecardGroup: () => stubFor(dashboardAuditScorecardGroupMock),
+  stubTestDashboardDefinitionAuditList: () => stubFor(dashboardAuditListMock),
   stubTestDashboardDefinitionAuditLine: () => stubFor(dashboardAuditLineMock),
   stubTestDashboardDefinitionAuditLineTimeseries: () => stubFor(dashboardAuditLineTimeseriesMock),
   stubTestDashboardDefinitionAuditLineTimeseriesChild1: () => stubFor(dashboardAuditLineTimeseriesChild1Mock),

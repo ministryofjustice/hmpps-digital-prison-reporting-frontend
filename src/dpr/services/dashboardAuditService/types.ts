@@ -10,6 +10,8 @@ export interface AuditContext {
 
 export interface VisualAuditContext {
   auditKey: string
+  renderedAuditKey: string
+  renderedAsGroup: boolean
   id: string
   name: string
   type: DashboardVisualisationType
@@ -31,12 +33,15 @@ export interface AuditSuggestion {
   severity: DashboardAuditSeverity
   title: string
   description: string
+  dedupe?: boolean
 }
 
 export interface VisualAuditSuggestion extends AuditSuggestion {
   visualAuditKey: string
   visualId: string
   visualTitle: string
+  visualType?: DashboardVisualisationType
+  renderedAsGroup?: boolean
 }
 
 export interface SectionAuditSuggestion extends AuditSuggestion {

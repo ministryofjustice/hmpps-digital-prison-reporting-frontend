@@ -10,6 +10,10 @@ import { definition as definitionAudit } from './definition-audit'
 import { definition as definitionAuditBar } from './definition-audit-bar'
 import { definition as definitionAuditDoughnut } from './definition-audit-doughnut'
 import { definition as definitionAuditLine } from './definition-audit-line'
+import { definition as definitionAuditMatrix } from './definition-audit-matrix'
+import { definition as definitionAuditList } from './definition-audit-list'
+import { definition as definitionAuditScorecard } from './definition-audit-scorecard'
+import { definition as definitionAuditScorecardGroup } from './definition-audit-scorecard-group'
 import {
   definition as definitionAuditLineTimeseries,
   childDefinition1 as definitionAuditLineTimeseriesChild1,
@@ -26,6 +30,10 @@ export const allFeatureTestingDefinitions = {
   definitionAudit,
   definitionAuditBar,
   definitionAuditDoughnut,
+  definitionAuditMatrix,
+  definitionAuditList,
+  definitionAuditScorecard,
+  definitionAuditScorecardGroup,
   definitionAuditLine,
   definitionAuditLineTimeseries,
   definitionAuditLineTimeseriesChild1,

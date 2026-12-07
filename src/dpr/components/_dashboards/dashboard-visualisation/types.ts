@@ -26,6 +26,7 @@ export interface DashboardVisualisation {
   title?: string | undefined
   description?: string | undefined
   isEnabled: boolean
+  mergedGroup?: boolean
   dataset?: DashboardDataResponse[] | undefined
   data:
     | Scorecard

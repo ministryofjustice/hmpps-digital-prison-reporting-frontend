@@ -122,11 +122,11 @@ In this dataset we have 4 unique values for `est_id`, therefore we will have 4 s
     measure: [
       {
         id: 'establishment_id',       // defines the value to use as the scorecard title
-        display: ''                   // optional prefix display value
+        display: ''                   // optional prefix display value e.g. 'Establishment ID:'
       },
       {
         id: 'has_metric_one',
-        displayValue: true,           // defines the number value to display, that that this is a group from a list
+        displayValue: true,           // instructs that this column is to be used as the numeric value
       },
     ],
   },

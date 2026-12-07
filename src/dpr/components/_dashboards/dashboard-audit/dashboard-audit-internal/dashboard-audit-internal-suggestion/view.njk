@@ -1,0 +1,23 @@
+{% macro dprDashboardInternalAuditSuggestion(title, suggestions, type, ariaId) %}
+  <div
+    role="region"
+    aria-labelledby="{{ ariaId }}--{{ type }}">
+
+    <ul class="govuk-list">
+      <h2 id="{{ ariaId }}--{{ type }}" class="dpr-dashboard-audit-severity-title govuk-heading-s">{{ title }}</h2>
+
+      {% for suggestion in suggestions %}
+        {% if suggestion.renderedAsGroup and type !== 'info' %}
+          {% set suggestionTitle = suggestion.visualTitle + ' - ' + suggestion.title %}
+        {% else %}
+          {% set suggestionTitle = suggestion.title %}
+        {% endif %}
+
+        <li>
+          <h3 class="govuk-heading-s">{{ suggestionTitle }}</h3>
+          <p class="dpr-audit-description">{{ suggestion.description | dpr.safe }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endmacro %}

@@ -16,28 +16,32 @@ export const mergeScorecardsIntoGroup = (visualisations: DashboardVisualisation[
       return r
     }, [])
 
-  groupedScorecardIndexes.reverse().forEach((group: number[]) => {
-    const spliceAtIndex = group[0]
-    const scorecardGroup: Scorecard[] = group
-      .map((scIndex: number) => {
-        return visualisations[scIndex].data as Scorecard
-      })
-      .filter((scorecard: Scorecard) => !!scorecard)
+  groupedScorecardIndexes
+    .filter(group => group.length > 1)
+    .reverse()
+    .forEach((group: number[]) => {
+      const spliceAtIndex = group[0]
 
-    while (group.length) {
-      const i = group.pop()
-      if (i !== undefined) visualisations.splice(i, 1)
-    }
+      const scorecardGroup: Scorecard[] = group
+        .map(scIndex => visualisations[scIndex].data as Scorecard)
+        .filter(Boolean)
 
-    if (scorecardGroup.length) {
+      while (group.length) {
+        const i = group.pop()
+
+        if (i !== undefined) {
+          visualisations.splice(i, 1)
+        }
+      }
+
       visualisations.splice(spliceAtIndex, 0, {
         id: `${spliceAtIndex}`,
         type: DashboardVisualisationType.SCORECARD_GROUP,
         data: [{ scorecards: scorecardGroup }],
+        mergedGroup: true,
         isEnabled,
       })
-    }
-  })
+    })
 
   return visualisations
 }

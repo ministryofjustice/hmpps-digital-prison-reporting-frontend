@@ -16,6 +16,11 @@ import {
   childDefinition1 as definitionAuditLineTimeseriesChild1,
   childDefinition2 as definitionAuditLineTimeseriesChild2,
 } from './definition-audit-line-timeseries'
+import {
+  definition as definitionParentFilters,
+  childDefinition1 as definitionChild1Filters,
+  childDefinition2 as definitionChild2Filters,
+} from './definition-parent-child-filters'
 
 import {
   childDashboardOneDefinition,
@@ -93,8 +98,23 @@ export const dashboardAuditLineTimeseriesChild1Mock = setupSimpleMock(
 )
 
 export const dashboardAuditLineTimeseriesChild2Mock = setupSimpleMock(
-  `/definitions/${productId}/dashboards/${definitionAuditLineTimeseriesChild1.id}`,
+  `/definitions/${productId}/dashboards/${definitionAuditLineTimeseriesChild2.id}`,
   definitionAuditLineTimeseriesChild2,
+)
+
+export const dashboardParentFiltersMock = setupSimpleMock(
+  `/definitions/${productId}/dashboards/${definitionParentFilters.id}`,
+  definitionParentFilters,
+)
+
+export const dashboardChild1FiltersMock = setupSimpleMock(
+  `/definitions/${productId}/dashboards/${definitionChild1Filters.id}`,
+  definitionChild1Filters,
+)
+
+export const dashboardChild2FiltersMock = setupSimpleMock(
+  `/definitions/${productId}/dashboards/${definitionChild2Filters.id}`,
+  definitionChild2Filters,
 )
 
 // PARENT CHILD DASHBOARDS

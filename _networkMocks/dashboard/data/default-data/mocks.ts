@@ -56,6 +56,7 @@ const dailyDatasetDefinitionIds = [
   vds.lineTimeseriesDashboardDefinitionDaily,
   fts.definitionAuditLine,
   fts.definitionAuditLineTimeseries,
+  fts.definitionParentFilters,
 ].map(def => def.id)
 
 // ----------------------------------------------------------------------
@@ -67,6 +68,7 @@ const monthlyDatasetVisDefinitionIds = [
   vds.matrixChartDashboardDefinitionAutoBucketed,
   vds.matrixChartDashboardDefinitionBucketed,
   vds.lineTimeseriesDashboardDefinitionMonthly,
+  fts.definitionChild1Filters,
 ].map(def => def.id)
 
 // ----------------------------------------------------------------------
@@ -76,6 +78,7 @@ const monthlyDatasetVisDefinitionIds = [
 const yearlyDatasetVisDefinitionIds = [
   vds.matrixChartDashboardDefinitionAnnually,
   vds.lineTimeseriesDashboardDefinitionAnnually,
+  fts.definitionChild2Filters,
 ].map(def => def.id)
 
 // ----------------------------------------------------------------------

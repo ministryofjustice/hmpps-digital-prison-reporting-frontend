@@ -42,6 +42,7 @@ export interface RequestDashboardParams {
   reportId: string
   id: string
   queryParams: Record<string, string> | ParsedQs
+  childQueryParams?: { variantId: string; query: Record<string, string> | ParsedQs }[] | undefined
   fields: components['schemas']['FieldDefinition'][]
   querySummary: QuerySummaryItem[]
   childVariants: components['schemas']['DashboardDefinition'][]

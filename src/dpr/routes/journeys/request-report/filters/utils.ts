@@ -12,12 +12,13 @@ import type { RequestDataResult, RequestReportData } from '../../../../types/Asy
 
 import type { Services } from '../../../../types/Services'
 import { ReportType } from '../../../../types/UserReports'
-import { getDashboardFields, getFields } from '../../../../utils/definitionUtils'
+import { getDefinitionByType, getFields } from '../../../../utils/definitionUtils'
 import { getActiveJourneyValue } from '../../../../utils/sessionHelper'
 import { joinQueryStrings } from '../../../../utils/urlHelper'
 import { buildSortData, buildFilterData } from 'src/dpr/components/_async/async-filters-form/utils'
 import { buildQuerySummary } from 'src/dpr/components/_async/request-details/utils'
 import { formBodyToQueryObject } from 'src/dpr/utils/queryMappers'
+import { FilterFieldWithVariant } from 'src/dpr/components/_dashboards/dashboard-filters/utils'
 
 // ----------------------------------------------------------------------
 // ERROR
@@ -286,23 +287,43 @@ export const getReportRequestDataFromRequestBody = async (req: Request, token: s
  */
 export const getDashboardRequestDataFromRequestBody = async (req: Request, token: string, services: Services) => {
   const { reportId, id } = req.body as { reportId: string; id: string }
-  const definition = await services.dashboardService.getDefinition(token, reportId, id)
 
-  const fields = getDashboardFields(definition)
+  const defData = await getDefinitionByType(ReportType.DASHBOARD, services, token, reportId, id)
+  const definition = defData.definition as components['schemas']['DashboardDefinition']
+  const fields = defData.fields as FilterFieldWithVariant[]
   const childVariants = definition.childVariants ?? []
+
   const queryParams = formBodyToQueryObject(req.body)
   const querySummary = buildQuerySummary(req.body, fields)
   const filterData = buildFilterData(req.body)
 
-  // TODO: sections from body
+  const getFilterName = (key: string) => key.replace(/^filters\./, '').replace(/\.[^.]+$/, '')
+
+  const parentFilterIds = new Set(
+    fields.filter(field => field.variantId == null || field.variantId === definition.id).map(field => field.name),
+  )
+
+  const parentQueryParams = Object.fromEntries(
+    Object.entries(queryParams).filter(([key]) => parentFilterIds.has(getFilterName(key))),
+  )
+
+  const childQueryParams = (childVariants ?? []).map(child => {
+    const childFilterIds = new Set(fields.filter(field => field.variantId === child.id).map(field => field.name))
+
+    return {
+      variantId: child.id,
+      query: Object.fromEntries(Object.entries(queryParams).filter(([key]) => childFilterIds.has(getFilterName(key)))),
+    }
+  })
 
   return {
     reportId,
     id,
     fields,
     childVariants,
-    queryParams,
+    queryParams: parentQueryParams,
     querySummary,
+    childQueryParams,
     filterData,
     definition,
   }

@@ -52,7 +52,7 @@ class ReportQuery implements FilteredListRequest {
 
     this.filtersPrefix = filtersPrefix
 
-    this.columns = this.setColumns(queryParams, fields)
+    this.columns = reportType === ReportType.REPORT ? this.setColumns(queryParams, fields) : []
 
     this.filters = {}
 

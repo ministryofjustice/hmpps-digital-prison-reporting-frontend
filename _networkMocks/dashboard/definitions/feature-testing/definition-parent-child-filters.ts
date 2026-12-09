@@ -70,18 +70,22 @@ export const childDefinition1 = {
     {
       ...establishmentIdFilter,
       name: 'establishment_id_interactive_child_1',
+      display: 'Est ID child 1',
     },
     {
       ...establishmentIdFilterInteractiveFalse,
       name: 'establishment_id_pre_child_1',
+      display: 'Est ID child 1',
     },
     {
       ...dateRangeFilter,
       name: 'data_interactive_child_1',
+      display: 'Daterange child 1',
     },
     {
       ...dateRangeFilterInteractiveFalse,
       name: 'data_interactive_child_1',
+      display: 'Daterange child 1',
     },
   ],
 }
@@ -109,18 +113,22 @@ export const childDefinition2 = {
     {
       ...establishmentIdFilter,
       name: 'establishment_id_interactive_child_2',
+      display: 'Est ID child 2',
     },
     {
       ...establishmentIdFilterInteractiveFalse,
       name: 'establishment_id_pre_child_2',
+      display: 'Est ID child 2',
     },
     {
       ...dateRangeFilter,
       name: 'data_interactive_child_2',
+      display: 'Daterange child 2',
     },
     {
       ...dateRangeFilterInteractiveFalse,
       name: 'data_interactive_child_2',
+      display: 'Daterange child 2',
     },
   ],
 }

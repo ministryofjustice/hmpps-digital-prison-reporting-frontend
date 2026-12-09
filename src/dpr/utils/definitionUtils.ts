@@ -1,6 +1,7 @@
 import { Response } from 'express'
 import { FilterType } from '../components/_filters/filter-input/enum'
 import { appendDateRangeValue, resolveDateRangeDefaults } from '../components/_inputs/date-range/utils'
+import { getParentChildFilters } from '../components/_dashboards/dashboard-filters/utils'
 import {
   appendGranularDateRangeValue,
   resolveGranularDateRangeDefaults,
@@ -46,6 +47,9 @@ export const getDefinitionByType = async (
     fields = getFields(definition)
   } else {
     definition = await services.dashboardService.getDefinition(token, reportId, id, queryData)
+    if ('childVariants' in definition && definition.childVariants?.length) {
+      definition.filterFields = getParentChildFilters(definition)
+    }
     fields = getDashboardFields(definition)
   }
 

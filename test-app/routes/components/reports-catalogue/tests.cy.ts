@@ -136,9 +136,9 @@ describe('Reports Catalogue', () => {
 
     describe('Type', () => {
       it('should show both dashboards and reports when all is ticked', () => {
-        const catalogueTotal = 106
+        const catalogueTotal = 109
         const productTotal = 6
-        const expectedVariantCount = 36
+        const expectedVariantCount = 39
 
         cy.findByRole('radio', { name: 'All' }).check()
 
@@ -151,9 +151,9 @@ describe('Reports Catalogue', () => {
       })
 
       it('should show just dashboards when "Dashboards" is ticked', () => {
-        const catalogueTotal = 62
+        const catalogueTotal = 65
         const productTotal = 3
-        const expectedVariantCount = 17
+        const expectedVariantCount = 20
 
         cy.findByRole('radio', { name: 'Dashboard' }).check()
 
@@ -195,10 +195,10 @@ describe('Reports Catalogue', () => {
 
     describe('Hide missing', () => {
       it('should show the missing rows when unchecked', () => {
-        const catalogueTotal = 104
+        const catalogueTotal = 107
         const productTotal = 6
-        const expectedCurrentCount = 36
-        const expectedVariantCount = 34
+        const expectedCurrentCount = 39
+        const expectedVariantCount = 37
 
         validateProductCount(productTotal)
         getProductRow('Feature testing').contains(`(${expectedCurrentCount} reports)`)

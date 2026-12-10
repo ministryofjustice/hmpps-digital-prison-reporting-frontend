@@ -17,7 +17,7 @@ import { getActiveJourneyValue } from '../../../../utils/sessionHelper'
 import { joinQueryStrings } from '../../../../utils/urlHelper'
 import { buildSortData, buildFilterData } from 'src/dpr/components/_async/async-filters-form/utils'
 import { buildQuerySummary } from 'src/dpr/components/_async/request-details/utils'
-import { formBodyToQueryObject } from 'src/dpr/utils/queryMappers'
+import { formBodyToQueryObject, getChildQueryParams, getParentParams } from 'src/dpr/utils/queryMappers'
 import { FilterFieldWithVariant } from 'src/dpr/components/_dashboards/dashboard-filters/utils'
 
 // ----------------------------------------------------------------------
@@ -297,24 +297,8 @@ export const getDashboardRequestDataFromRequestBody = async (req: Request, token
   const querySummary = buildQuerySummary(req.body, fields)
   const filterData = buildFilterData(req.body)
 
-  const getFilterName = (key: string) => key.replace(/^filters\./, '').replace(/\.[^.]+$/, '')
-
-  const parentFilterIds = new Set(
-    fields.filter(field => field.variantId == null || field.variantId === definition.id).map(field => field.name),
-  )
-
-  const parentQueryParams = Object.fromEntries(
-    Object.entries(queryParams).filter(([key]) => parentFilterIds.has(getFilterName(key))),
-  )
-
-  const childQueryParams = (childVariants ?? []).map(child => {
-    const childFilterIds = new Set(fields.filter(field => field.variantId === child.id).map(field => field.name))
-
-    return {
-      variantId: child.id,
-      query: Object.fromEntries(Object.entries(queryParams).filter(([key]) => childFilterIds.has(getFilterName(key)))),
-    }
-  })
+  const parentQueryParams = getParentParams(definition, fields, queryParams)
+  const childQueryParams = getChildQueryParams(childVariants, fields, queryParams)
 
   return {
     reportId,

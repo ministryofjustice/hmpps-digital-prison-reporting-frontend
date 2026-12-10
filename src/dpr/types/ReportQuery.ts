@@ -25,6 +25,8 @@ class ReportQuery implements FilteredListRequest {
 
   filtersPrefix: string
 
+  reportType: ReportType | undefined
+
   constructor({
     fields,
     template,
@@ -38,6 +40,7 @@ class ReportQuery implements FilteredListRequest {
     filtersPrefix?: string
     reportType?: ReportType
   }) {
+    this.reportType = reportType
     this.selectedPage = queryParams['selectedPage'] ? Number(queryParams['selectedPage']) : 1
     this.pageSize = this.getPageSize(queryParams, template, reportType)
 
@@ -338,12 +341,17 @@ class ReportQuery implements FilteredListRequest {
   }
 
   toRecordWithFilterPrefix(removeClearedFilters = false): Record<string, string | Array<string>> {
-    const record: Record<string, string | Array<string>> = {
-      selectedPage: this.selectedPage.toString(),
-      ...(this.pageSize && { pageSize: this.pageSize.toString() }),
-      ...(this.sortColumn && { sortColumn: this.sortColumn }),
-      sortedAsc: this.sortedAsc.toString(),
-      columns: this.columns,
+    let record: Record<string, string | Array<string>>
+    if (this.reportType === ReportType.DASHBOARD) {
+      record = {}
+    } else {
+      record = {
+        selectedPage: this.selectedPage.toString(),
+        ...(this.pageSize && { pageSize: this.pageSize.toString() }),
+        ...(this.sortColumn && { sortColumn: this.sortColumn }),
+        sortedAsc: this.sortedAsc.toString(),
+        columns: this.columns,
+      }
     }
 
     Object.keys(this.filters).forEach(filterName => {

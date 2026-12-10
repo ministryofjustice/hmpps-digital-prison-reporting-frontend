@@ -48,13 +48,10 @@ export const renderDashboard = async ({ req, res, services }: AsyncReportUtilsPa
 
   if (childVariants?.length) {
     masterDefinition.sections = buildMasterSections(definition)
-    // masterDefinition.filterFields = getParentChildFilters(definition)
   }
 
   // validate visualisations
   await validateDashboardVisualisations(masterDefinition)
-
-  // console.log(JSON.stringify(masterDefinition, null, 2))
 
   // Create the report config
   const reportConfig = await new Dashboard(

@@ -84,7 +84,7 @@ export const childDefinition1 = {
     },
     {
       ...dateRangeFilterInteractiveFalse,
-      name: 'data_interactive_child_1',
+      name: 'data_pre_child_1',
       display: 'Daterange child 1',
     },
   ],
@@ -112,22 +112,22 @@ export const childDefinition2 = {
   filterFields: [
     {
       ...establishmentIdFilter,
-      name: 'establishment_id_interactive_child_2',
+      name: 'establishmentIdInteractiveChild2',
       display: 'Est ID child 2',
     },
     {
       ...establishmentIdFilterInteractiveFalse,
-      name: 'establishment_id_pre_child_2',
+      name: 'establishmentIdPreChild2',
       display: 'Est ID child 2',
     },
     {
       ...dateRangeFilter,
-      name: 'data_interactive_child_2',
+      name: 'dataInteractiveChild2',
       display: 'Daterange child 2',
     },
     {
       ...dateRangeFilterInteractiveFalse,
-      name: 'data_interactive_child_2',
+      name: 'dataPreChild2',
       display: 'Daterange child 2',
     },
   ],

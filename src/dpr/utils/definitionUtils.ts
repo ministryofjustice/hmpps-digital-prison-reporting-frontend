@@ -479,7 +479,7 @@ const appendFilterDefaults = (params: URLSearchParams, field: FieldWithFilter) =
  * @param {components['schemas']['FieldDefinition'][]} fields
  * @return {*}
  */
-export const getDefaultColumnsQueryString = (fields: components['schemas']['FieldDefinition'][]) => {
+export const getDefaultColumnsQueryString = (fields: components['schemas']['FieldDefinition'][]): string => {
   const visibleCols = visibleColumns(fields)
   const mandatoryCols = mandatoryColumns(fields)
   const defaultColumns = Array.from(new Set([...mandatoryCols, ...visibleCols]))

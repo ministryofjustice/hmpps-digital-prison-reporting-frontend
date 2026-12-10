@@ -263,7 +263,7 @@ const resetColumnsQueryString = (
  * Creates the default query string
  *
  * @param {Request} req
- * @return {*}  {(string | undefined)}
+ * @return {*} {(string | undefined)}
  */
 const createDefaultQueryString = (req: Request): string | undefined => {
   const { id, reportId, tableId } = req.params as {
@@ -285,33 +285,32 @@ const createDefaultQueryString = (req: Request): string | undefined => {
   const requestedSort = getActiveJourneyValue(req, { id, reportId, tableId }, 'requestedSortSearch')
 
   /**
-   * A report will always have default columns.
-   * Redirect when the request has no query params,
-   * applying default columns and optional filters.
+   * Redirect only when the request has no query params.
+   * Apply any available default columns, filters and sort.
    */
   const hasIncomingQueryParams = Object.keys(req.query).length > 0
-  if (hasIncomingQueryParams || !defaultColumnsSearch) {
+
+  if (hasIncomingQueryParams) {
     return undefined
   }
 
   // Filters: saved defaults override interactive default
-  const filtersToApply =
-    savedInteractiveDefaultsSearch && savedInteractiveDefaultsSearch.length
-      ? savedInteractiveDefaultsSearch
-      : defaultFiltersSearch
+  const filtersToApply = savedInteractiveDefaultsSearch?.length ? savedInteractiveDefaultsSearch : defaultFiltersSearch
 
   // Sort precedence: requested > default > none
   const sortToApply = requestedSort ?? defaultSort
 
-  // Build the query string progressively
   let query = defaultColumnsSearch
+
   if (filtersToApply) {
-    query = joinQueryStrings(query, filtersToApply)
+    query = query ? joinQueryStrings(query, filtersToApply) : filtersToApply
   }
+
   if (sortToApply) {
-    query = joinQueryStrings(query, sortToApply)
+    query = query ? joinQueryStrings(query, sortToApply) : sortToApply
   }
-  return query
+
+  return query || undefined
 }
 
 /**

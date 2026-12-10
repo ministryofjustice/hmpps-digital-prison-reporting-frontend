@@ -26,6 +26,11 @@ import {
   childDefinition2 as definitionChild2Filters,
 } from './definition-parent-child-filters'
 
+import {
+  definition as definitionParentGlobalFilters,
+  childDefinition1 as definitionChildGlobalFilters,
+} from './definition-parent-child-filters-global'
+
 export const allFeatureTestingDefinitions = {
   definitionSync,
   definitionFeatureFlag,
@@ -47,6 +52,8 @@ export const allFeatureTestingDefinitions = {
   definitionParentFilters,
   definitionChild1Filters,
   definitionChild2Filters,
+  definitionParentGlobalFilters,
+  definitionChildGlobalFilters,
 }
 
 export const featureTestingIds = [...Object.values(allFeatureTestingDefinitions)].map(feature => feature.id)

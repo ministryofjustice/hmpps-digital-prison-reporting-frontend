@@ -15,17 +15,31 @@ type DashboardDefinition = components['schemas']['DashboardDefinition']
  * @return {*}  {FilterFieldWithVariant[]}
  */
 export const getParentChildFilters = (dashboard: DashboardDefinition): FilterFieldWithVariant[] => {
-  const parentFilters = (dashboard.filterFields ?? []).map(filter => ({
-    ...filter,
-    variantId: dashboard.id,
-  }))
-
-  const childFilters = (dashboard.childVariants ?? []).flatMap(child =>
-    (child.filterFields ?? []).map(filter => ({
-      ...filter,
-      variantId: child.id,
+  const fields: FilterFieldWithVariant[] = [
+    ...(dashboard.filterFields ?? []).map(field => ({
+      ...field,
+      variantId: dashboard.id,
     })),
-  )
+    ...(dashboard.childVariants ?? []).flatMap(child =>
+      (child.filterFields ?? []).map(field => ({
+        ...field,
+        variantId: child.id,
+      })),
+    ),
+  ]
 
-  return [...parentFilters, ...childFilters]
+  return fields.reduce<FilterFieldWithVariant[]>((mergedFields, field) => {
+    const matchingField = mergedFields.find(
+      mergedField => mergedField.name === field.name && mergedField.filter?.interactive === field.filter?.interactive,
+    )
+
+    if (matchingField) {
+      matchingField.variantId = undefined
+      return mergedFields
+    }
+
+    mergedFields.push(field)
+
+    return mergedFields
+  }, [])
 }

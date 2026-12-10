@@ -330,13 +330,13 @@ export const getParentParams = (
   queryParams: Record<string, string>,
 ) => {
   const parentFilterIds = new Set(
-    fields.filter(field => 'variantId' in field && field.variantId === definition.id).map(field => field.name),
+    fields
+      .filter(field => !('variantId' in field) || field.variantId == null || field.variantId === definition.id)
+      .map(field => field.name),
   )
 
   return Object.fromEntries(Object.entries(queryParams).filter(([key]) => parentFilterIds.has(getFilterName(key))))
 }
-
-const getFilterName = (key: string) => key.replace(/^filters\./, '').replace(/\.[^.]+$/, '')
 
 export const getChildQueryParams = (
   childVariants: components['schemas']['DashboardDefinition'][],
@@ -344,7 +344,9 @@ export const getChildQueryParams = (
   queryParams: Record<string, string>,
 ) => {
   return (childVariants ?? []).map(child => {
-    const childFilterIds = new Set(fields.filter(field => field.variantId === child.id).map(field => field.name))
+    const childFilterIds = new Set(
+      fields.filter(field => field.variantId == null || field.variantId === child.id).map(field => field.name),
+    )
 
     return {
       variantId: child.id,
@@ -352,3 +354,5 @@ export const getChildQueryParams = (
     }
   })
 }
+
+const getFilterName = (key: string) => key.replace(/^filters\./, '').replace(/\.[^.]+$/, '')

@@ -21,6 +21,10 @@ import {
   childDefinition1 as definitionChild1Filters,
   childDefinition2 as definitionChild2Filters,
 } from './definition-parent-child-filters'
+import {
+  definition as definitionParentGlobalFilters,
+  childDefinition1 as definitionChildGlobalFilters,
+} from './definition-parent-child-filters-global'
 
 import {
   childDashboardOneDefinition,
@@ -115,6 +119,16 @@ export const dashboardChild1FiltersMock = setupSimpleMock(
 export const dashboardChild2FiltersMock = setupSimpleMock(
   `/definitions/${productId}/dashboards/${definitionChild2Filters.id}`,
   definitionChild2Filters,
+)
+
+export const dashboardParentGlobalFiltersMock = setupSimpleMock(
+  `/definitions/${productId}/dashboards/${definitionParentGlobalFilters.id}`,
+  definitionParentGlobalFilters,
+)
+
+export const dashboardChildGlobalFiltersMock = setupSimpleMock(
+  `/definitions/${productId}/dashboards/${definitionChildGlobalFilters.id}`,
+  definitionChildGlobalFilters,
 )
 
 // PARENT CHILD DASHBOARDS

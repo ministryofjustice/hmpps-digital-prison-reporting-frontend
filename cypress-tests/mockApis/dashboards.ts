@@ -36,6 +36,8 @@ import {
   dashboardParentFiltersMock,
   dashboardChild1FiltersMock,
   dashboardChild2FiltersMock,
+  dashboardParentGlobalFiltersMock,
+  dashboardChildGlobalFiltersMock,
 } from '@networkMocks/dashboard/definitions/feature-testing/mocks'
 
 import {
@@ -182,6 +184,8 @@ const definitionStubs = {
   stubTestDashboardDefinitionFiltersParent: () => stubFor(dashboardParentFiltersMock),
   stubTestDashboardDefinitionFiltersChild1: () => stubFor(dashboardChild1FiltersMock),
   stubTestDashboardDefinitionFiltersChild2: () => stubFor(dashboardChild2FiltersMock),
+  stubTestDashboardDefinitionGlobalFiltersParent: () => stubFor(dashboardParentGlobalFiltersMock),
+  stubTestDashboardDefinitionGlobalFiltersChild: () => stubFor(dashboardChildGlobalFiltersMock),
   stubTestDashboardDefinitionWithParentChild: () => stubFor(dashboardWithParentChildMock),
   stubTestDashboardDefinitionWithChildOne: () => stubFor(dashboardWithChildOneMock),
   stubTestDashboardDefinitionWithChildTwo: () => stubFor(dashboardWithChildTwoMock),

@@ -29,6 +29,7 @@ export const establishmentIdFilter: FilterField = {
     ],
     dynamicOptions: {},
     interactive: true,
+    defaultValue: 'ABC',
   },
   sortable: false,
   defaultsort: false,

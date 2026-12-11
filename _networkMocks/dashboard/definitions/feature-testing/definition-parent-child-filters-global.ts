@@ -4,6 +4,7 @@ import {
   establishmentIdFilter,
   establishmentIdFilterInteractiveFalse,
   dateRangeFilter,
+  dateRangeFilterInteractiveFalse,
 } from '@networkMocks/dashboard/filter-definitions'
 import { DashboardVisualisationType } from 'src/dpr/components/_dashboards/dashboard-visualisation/types'
 
@@ -70,10 +71,105 @@ export const childDefinition1 = {
     establishmentIdFilterInteractiveFalse,
     {
       ...dateRangeFilter,
-      name: 'dataInteractiveChild',
-      display: 'Daterange child',
+      name: 'daterangeInteractiveChild',
+      display: 'Daterange child 1',
+      filter: {
+        ...dateRangeFilter.filter,
+        defaultValue: '2004-04-20 - 2005-05-21',
+      },
+    },
+    {
+      ...dateRangeFilterInteractiveFalse,
+      name: 'daterangeChild',
+      display: 'Daterange child 1',
+      filter: {
+        ...dateRangeFilterInteractiveFalse.filter,
+        defaultValue: '2004-04-20 - 2005-05-21',
+      },
+    },
+  ] as components['schemas']['FieldDefinition'][],
+}
+
+export const childDefinition2 = {
+  id: 'test-child-filters-dashboard-2',
+  name: 'Child two dashboard',
+  description: 'Dashboard used for mocking child 2 dashboard',
+  metadata,
+  sections: [
+    {
+      id: 'child-two-section-1',
+      display: 'Child two - Section 1',
+      description: 'Child two - Section 1 description',
+      visualisations: [
+        {
+          ...lineTimeseriesChartAudit0,
+          id: 'mockMetricOneLineChartTimeseries2',
+          display: 'Line-timeseries chart with monthly data',
+        },
+      ],
     },
   ],
+  filterFields: [
+    establishmentIdFilterInteractiveFalse,
+    establishmentIdFilter,
+    {
+      ...dateRangeFilter,
+      filter: {
+        ...dateRangeFilter.filter,
+        min: '2003-02-01',
+        max: '2007-05-04',
+      },
+    },
+    {
+      ...dateRangeFilterInteractiveFalse,
+      filter: {
+        ...dateRangeFilterInteractiveFalse.filter,
+        min: '2003-02-01',
+        max: '2007-05-04',
+      },
+    },
+  ] as components['schemas']['FieldDefinition'][],
+}
+
+export const childDefinition3 = {
+  id: 'test-child-filters-dashboard-3',
+  name: 'Child three dashboard',
+  description: 'Dashboard used for mocking child 3 dashboard',
+  metadata,
+  sections: [
+    {
+      id: 'child-three-section-1',
+      display: 'Child three - Section 1',
+      description: 'Child three - Section 1 description',
+      visualisations: [
+        {
+          ...lineTimeseriesChartAudit0,
+          id: 'mockMetricOneLineChartTimeseries2',
+          display: 'Line-timeseries chart with monthly data',
+        },
+      ],
+    },
+  ],
+  filterFields: [
+    establishmentIdFilterInteractiveFalse,
+    establishmentIdFilter,
+    {
+      ...dateRangeFilter,
+      filter: {
+        ...dateRangeFilter.filter,
+        min: '2004-02-01',
+        max: '2007-03-24',
+      },
+    },
+    {
+      ...dateRangeFilterInteractiveFalse,
+      filter: {
+        ...dateRangeFilterInteractiveFalse.filter,
+        min: '2004-02-01',
+        max: '2007-03-24',
+      },
+    },
+  ] as components['schemas']['FieldDefinition'][],
 }
 
 export const definition: components['schemas']['DashboardDefinition'] = {
@@ -81,7 +177,7 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   name: 'Parent Child Global Filters Dashboard',
   description: 'Dashboard used for mocking parent-child dashboards with global filters',
   metadata,
-  childVariants: [childDefinition1],
+  childVariants: [childDefinition1, childDefinition2, childDefinition3],
   sections: [
     {
       id: 'parent-section-1',
@@ -90,5 +186,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
       visualisations: [lineTimeseriesChartAudit0],
     },
   ],
-  filterFields: [establishmentIdFilter, establishmentIdFilterInteractiveFalse, dateRangeFilter],
+  filterFields: [
+    establishmentIdFilter,
+    establishmentIdFilterInteractiveFalse,
+    dateRangeFilter,
+    dateRangeFilterInteractiveFalse,
+  ],
 }

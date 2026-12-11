@@ -70,7 +70,9 @@ const monthlyDatasetVisDefinitionIds = [
   vds.matrixChartDashboardDefinitionBucketed,
   vds.lineTimeseriesDashboardDefinitionMonthly,
   fts.definitionChild1Filters,
-  fts.definitionChildGlobalFilters,
+  fts.definitionChild1GlobalFilters,
+  fts.definitionChild2GlobalFilters,
+  fts.definitionChild3GlobalFilters,
 ].map(def => def.id)
 
 // ----------------------------------------------------------------------

@@ -28,7 +28,9 @@ import {
 
 import {
   definition as definitionParentGlobalFilters,
-  childDefinition1 as definitionChildGlobalFilters,
+  childDefinition1 as definitionChild1GlobalFilters,
+  childDefinition2 as definitionChild2GlobalFilters,
+  childDefinition3 as definitionChild3GlobalFilters,
 } from './definition-parent-child-filters-global'
 
 export const allFeatureTestingDefinitions = {
@@ -53,7 +55,9 @@ export const allFeatureTestingDefinitions = {
   definitionChild1Filters,
   definitionChild2Filters,
   definitionParentGlobalFilters,
-  definitionChildGlobalFilters,
+  definitionChild1GlobalFilters,
+  definitionChild2GlobalFilters,
+  definitionChild3GlobalFilters,
 }
 
 export const featureTestingIds = [...Object.values(allFeatureTestingDefinitions)].map(feature => feature.id)

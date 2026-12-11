@@ -47,7 +47,7 @@ const lineTimeseriesChartAudit0: components['schemas']['DashboardVisualisationDe
   },
 }
 
-export const childDefinition1 = {
+export const childDefinition1: components['schemas']['DashboardDefinition'] = {
   id: 'test-child-filters-dashboard-1',
   name: 'Child one dashboard',
   description: 'Dashboard used for mocking child 1 dashboard',
@@ -71,26 +71,42 @@ export const childDefinition1 = {
       ...establishmentIdFilter,
       name: 'establishment_id_interactive_child_1',
       display: 'Est ID child 1',
+      filter: {
+        ...establishmentIdFilter.filter,
+        defaultValue: 'DEF',
+      },
     },
     {
       ...establishmentIdFilterInteractiveFalse,
       name: 'establishment_id_pre_child_1',
       display: 'Est ID child 1',
+      filter: {
+        ...establishmentIdFilterInteractiveFalse.filter,
+        defaultValue: 'DEF',
+      },
     },
     {
       ...dateRangeFilter,
       name: 'data_interactive_child_1',
       display: 'Daterange child 1',
+      filter: {
+        ...dateRangeFilter.filter,
+        defaultValue: '2004-03-02 - 2005-04-03',
+      },
     },
     {
       ...dateRangeFilterInteractiveFalse,
       name: 'data_pre_child_1',
       display: 'Daterange child 1',
+      filter: {
+        ...dateRangeFilterInteractiveFalse.filter,
+        defaultValue: '2004-03-02 - 2005-04-03',
+      },
     },
-  ],
+  ] as components['schemas']['FieldDefinition'][],
 }
 
-export const childDefinition2 = {
+export const childDefinition2: components['schemas']['DashboardDefinition'] = {
   id: 'test-child-filters-dashboard-2',
   name: 'Child two dashboard',
   description: 'Dashboard used for mocking child 2 dashboard',
@@ -114,23 +130,39 @@ export const childDefinition2 = {
       ...establishmentIdFilter,
       name: 'establishmentIdInteractiveChild2',
       display: 'Est ID child 2',
+      filter: {
+        ...establishmentIdFilter.filter,
+        defaultValue: 'GHI',
+      },
     },
     {
       ...establishmentIdFilterInteractiveFalse,
       name: 'establishmentIdPreChild2',
       display: 'Est ID child 2',
+      filter: {
+        ...establishmentIdFilterInteractiveFalse.filter,
+        defaultValue: 'GHI',
+      },
     },
     {
       ...dateRangeFilter,
       name: 'dataInteractiveChild2',
       display: 'Daterange child 2',
+      filter: {
+        ...dateRangeFilter.filter,
+        defaultValue: '2004-04-20 - 2005-05-21',
+      },
     },
     {
       ...dateRangeFilterInteractiveFalse,
       name: 'dataPreChild2',
       display: 'Daterange child 2',
+      filter: {
+        ...dateRangeFilterInteractiveFalse.filter,
+        defaultValue: '2004-04-20 - 2005-05-21',
+      },
     },
-  ],
+  ] as components['schemas']['FieldDefinition'][],
 }
 
 export const definition: components['schemas']['DashboardDefinition'] = {

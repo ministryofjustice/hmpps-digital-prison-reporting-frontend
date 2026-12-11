@@ -1,3 +1,5 @@
+# Parent Child Dashboard filters
+
 ## Author Guidance
 
 Parent child dashboards allow filter definitions from multiple dashboard variants to be rendered in a single filter panel.

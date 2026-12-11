@@ -14,37 +14,65 @@ Authors should carefully consider filter ids, default values and date range cons
 
 Use different ids when filters should be rendered independently.
 
-```ts
-Parent:
-dateParent
+```json
+// Parent dataset:
+{
+  "name": "parentDaterange",
+  "display": "Parent Daterange",
+  "type": "daterange",
+  "filter": {
+    "type": "daterange",
+  }
+},
 
-Child:
-dateChild
+// Child dataset:
+{
+  "name": "childDaterange",
+  "display": "Child Daterange",
+  "type": "daterange",
+  "filter": {
+    "type": "daterange",
+  }
+},
 ```
 
-Produces:
+Produces both filters:
 
 ```txt
-Date Parent
-Date Child
+Parent Daterange
+Child Daterange
 ```
 
 ### Shared Filters
 
 Use the same id when filters should be merged.
 
-```ts
-Parent:
-date
+```json
+// Parent dataset:
+{
+  "name": "sharedDaterange",
+  "display": "Shared Daterange",
+  "type": "daterange",
+  "filter": {
+    "type": "daterange",
+  }
+},
 
-Child:
-date
+// Child dataset:
+{
+  "name": "sharedDaterange",
+  "display": "Shared Daterange",
+  "type": "daterange",
+  "filter": {
+    "type": "daterange",
+  }
+},
 ```
 
 Produces:
 
 ```txt
-Date
+Shared Daterange
 ```
 
 The resulting filter will be applied to all datasets that define that filter.
@@ -57,30 +85,36 @@ The following configurations will be merged:
 
 #### No defaults
 
-```ts
-Parent:
+```json
+// Parent dataset:
 {
-  name: 'date'
+  "name": "date"
 }
 
-Child:
+// Child dataset:
 {
-  name: 'date'
+  "name": "date"
 }
 ```
 
 #### One default
 
-```ts
-Parent:
+```JSON
+// Parent dataset:
 {
-  name: 'date',
-  defaultValue: '2025-03-02 - 2026-03-01'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "defaultValue": "2025-03-02 - 2026-03-01"
+  }
 }
 
-Child:
+// Child dataset:
 {
-  name: 'date'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+  }
 }
 ```
 
@@ -92,18 +126,25 @@ defaultValue: '2025-03-02 - 2026-03-01'
 
 #### Matching defaults
 
-```ts
-Parent:
+```json
+// Parent dataset:
 {
-  name: 'date',
-  defaultValue: '2025-03-02 - 2026-03-02'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "defaultValue": "2025-03-02 - 2026-03-02"
+  }
 }
 
-Child:
+// Child dataset:
 {
-  name: 'date',
-  defaultValue: '2025-03-02 - 2026-03-02'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "defaultValue": "2025-03-02 - 2026-03-02"
+  }
 }
+
 ```
 
 The filters will be merged and the default value preserved.
@@ -114,17 +155,23 @@ Filters will **not** be merged when the same filter id is configured with differ
 
 Example:
 
-```ts
-Parent:
+```json
+// Parent dataset:
 {
-  name: 'date',
-  defaultValue: '2025-03-02 - 2026-03-02'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "defaultValue": "2025-03-02 - 2026-03-02"
+  }
 }
 
-Child:
+// Child dataset:
 {
-  name: 'date',
-  defaultValue: '2024-03-02 - 2025-03-02'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "defaultValue": "2024-03-02 - 2025-03-02"
+  }
 }
 ```
 
@@ -143,19 +190,25 @@ To achieve this, the merged filter uses the intersection of all configured range
 
 #### Matching Ranges
 
-```ts
-Parent:
+```json
+// Parent:
 {
-  name: 'date',
-  min: '2020-01-01',
-  max: '2025-12-31'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "min": "2020-01-01",
+    "max": "2025-12-31"
+  }
 }
 
-Child:
+// Child:
 {
-  name: 'date',
-  min: '2020-01-01',
-  max: '2025-12-31'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "min": "2020-01-01",
+    "max": "2025-12-31"
+  }
 }
 ```
 
@@ -171,29 +224,38 @@ Produces:
 
 #### Different Ranges
 
-```ts
-Parent:
+```json
+// Parent:
 {
-  name: 'date',
-  min: '2020-01-01',
-  max: '2025-12-31'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "min": "2020-01-01",
+    "max": "2025-12-31"
+  }
 }
 
-Child:
+// Child:
 {
-  name: 'date',
-  min: '2022-01-01',
-  max: '2024-12-31'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "min": "2022-01-01",
+    "max": "2024-12-31"
+  }
 }
 ```
 
 Produces:
 
-```ts
+```json
 {
-  name: 'date',
-  min: '2022-01-01',
-  max: '2024-12-31'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "min": "2022-01-01",
+    "max": "2024-12-31"
+  }
 }
 ```
 
@@ -208,49 +270,67 @@ This ensures users can only select dates that are valid for every dataset that s
 
 Date range filters do not need to define both bounds.
 
-```ts
-Parent:
+```json
+// Parent:
 {
-  name: 'date',
-  min: '2020-01-01'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "min": "2020-01-01",
+  }
 }
 
 Child:
 {
-  name: 'date'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+  }
 }
 ```
 
 Produces:
 
-```ts
+```json
 {
-  name: 'date',
-  min: '2020-01-01'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "min": "2020-01-01",
+  }
 }
 ```
 
 Likewise:
 
-```ts
-Parent:
+```json
+// Parent:
 {
-  name: 'date'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+  }
 }
 
-Child:
+// Child:
 {
-  name: 'date',
-  max: '2025-12-31'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "max": "2025-12-31",
+  }
 }
 ```
 
 Produces:
 
-```ts
+```json
 {
-  name: 'date',
-  max: '2025-12-31'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "max": "2025-12-31",
+  }
 }
 ```
 
@@ -260,29 +340,38 @@ When a date range default value is present, it will be constrained to fit within
 
 Example:
 
-```ts
-Parent:
+```json
+// Parent:
 {
-  name: 'date',
-  defaultValue: '2003-02-01 - 2006-05-04'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "defaultValue": "2003-02-01 - 2006-05-04"
+  }
 }
 
-Child:
+// Child:
 {
-  name: 'date',
-  min: '2004-02-01',
-  max: '2007-05-04'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "min": "2004-02-01",
+    "max": "2007-05-04"
+  }
 }
 ```
 
 Produces:
 
-```ts
+```json
 {
-  name: 'date',
-  defaultValue: '2004-02-01 - 2006-05-04',
-  min: '2004-02-01',
-  max: '2007-05-04'
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+    "defaultValue": "2004-02-01 - 2006-05-04",
+    "min": "2004-02-01",
+    "max": "2007-05-04"
+  }
 }
 ```
 

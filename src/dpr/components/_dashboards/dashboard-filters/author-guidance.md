@@ -2,7 +2,11 @@
 
 Parent child dashboards allow filter definitions from multiple dashboard variants to be rendered in a single filter panel.
 
-Whether filters are rendered separately or merged into a shared filter is determined by the filter configuration. Authors should carefully consider filter ids, default values and date range constraints when defining filters across dashboard variants.
+Although filters may be displayed together, each filter only affects the dataset that defined it. When filters are submitted, they are automatically routed to the appropriate dashboard variants before report execution.
+
+Shared filters are the exception to this rule. When multiple dashboard variants define the same filter, the filter may be merged into a single shared filter. In this case, the filter value is applied to every dataset that participates in the merged filter.
+
+Authors should carefully consider filter ids, default values and date range constraints when defining filters across dashboard variants.
 
 ### Separate Filters
 

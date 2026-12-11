@@ -1,5 +1,9 @@
 Below you can find the changes included in each release.
 
+## 9.20.2
+
+- Add blacklist for sentry errors
+
 ## 9.20.1
 
 - Hide labels for bar/doughnut charts if not enough space available

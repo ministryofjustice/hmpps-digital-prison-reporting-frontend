@@ -98,7 +98,7 @@ const buildDataConfiguration = async (req: Request, res: Response, services: Ser
   const fields =
     res.locals['fields'] ?? (await getDefinitionByType(reportType, services, token, reportId, id)).fields ?? []
 
-  const definitionDefaults = await setUpDefaultsFromDefinition(fields)
+  const definitionDefaults = await setUpDefaultsFromDefinition(fields, reportType)
 
   // -------------- Fetch Dynamic Values -------------------
   // values that are subject to change during the journey
@@ -227,10 +227,14 @@ const setUpReportUrls = (req: Request) => {
  * @param {ReportingService} service
  * @return {*}
  */
-const setUpDefaultsFromDefinition = async (fields: components['schemas']['FieldDefinition'][]) => {
+const setUpDefaultsFromDefinition = async (
+  fields: components['schemas']['FieldDefinition'][],
+  reportType: ReportType,
+) => {
   const filtersQueryStrings = getDefaultFiltersQueryString(fields)
-  const defaultColumnsSearch = getDefaultColumnsQueryString(fields)
-  const defaultSortQueryString = getDefaultSortQueryString(fields)
+
+  const defaultColumnsSearch = reportType === ReportType.DASHBOARD ? '' : getDefaultColumnsQueryString(fields)
+  const defaultSortQueryString = reportType === ReportType.DASHBOARD ? '' : getDefaultSortQueryString(fields)
 
   return {
     ...filtersQueryStrings,

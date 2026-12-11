@@ -1,10 +1,11 @@
 import { Request } from 'express'
 
+import type { ParsedQs } from 'qs'
 import { ReportType, RequestStatus } from '../../../types/UserReports'
 import { DashboardService, ReportingService } from '../../../services'
 import { AsyncReportUtilsParams } from '../../../types/AsyncReportUtils'
 import LocalsHelper from '../../../utils/localsHelper'
-import { QueryData, SetQueryFromFiltersResult } from 'src/dpr/components/_async/async-filters-form/types'
+import { QueryData } from 'src/dpr/components/_async/async-filters-form/types'
 import { buildQuerySummary } from 'src/dpr/components/_async/request-details/utils'
 import { components } from 'src/dpr/types/api'
 import ReportQuery from 'src/dpr/types/ReportQuery'
@@ -253,7 +254,7 @@ const requestReport = async (
     ReportType.REPORT,
     token,
     reportId,
-    queryData,
+    queryData.query,
   )
 
   return {
@@ -285,28 +286,31 @@ const requestChildVariants = async (
   reportType: ReportType,
   token: string,
   reportId: string,
-  queryData?: SetQueryFromFiltersResult,
+  childQueryParams:
+    { variantId: string; query: Record<string, string> | ParsedQs }[] | Record<string, string> | undefined,
 ): Promise<Array<ChildReportExecutionData>> => {
-  const query = queryData
-    ? Object.fromEntries(Object.entries(queryData.query).filter(([key]) => key !== 'sortColumn' && key !== 'sortedAsc'))
-    : {}
-
   const results: Array<ChildReportExecutionData | null> = await Promise.all(
     childVariants.map(async childVariant => {
+      const queryParams = Array.isArray(childQueryParams)
+        ? ((childQueryParams.find(params => params.variantId === childVariant.id)?.query as Record<string, string>) ??
+          {})
+        : (childQueryParams ?? {})
+
+      const fields: components['schemas']['FieldDefinition'][] =
+        reportType === ReportType.DASHBOARD
+          ? ((<components['schemas']['DashboardDefinition']>childVariant).filterFields ?? [])
+          : ((<components['schemas']['ChildVariantDefinition']>childVariant).specification?.fields ?? [])
+
+      const query = new ReportQuery({
+        fields,
+        queryParams,
+        reportType,
+      }).toRecordWithFilterPrefix(true) as Record<string, string>
+
       const response =
         reportType === ReportType.DASHBOARD
-          ? await services.dashboardService.requestAsyncDashboard(
-              token,
-              reportId,
-              childVariant.id,
-              <Record<string, string | number | boolean>>query,
-            )
-          : await services.reportingService.requestAsyncReport(
-              token,
-              reportId,
-              childVariant.id,
-              <Record<string, string | number | boolean>>query,
-            )
+          ? await services.dashboardService.requestAsyncDashboard(token, reportId, childVariant.id, query)
+          : await services.reportingService.requestAsyncReport(token, reportId, childVariant.id, query)
 
       const { executionId, tableId } = response
 
@@ -401,6 +405,7 @@ const requestDashboard = async (
     childVariants,
     queryParams,
     querySummary,
+    childQueryParams,
     filterData,
     definition,
     internalRequestId,
@@ -419,6 +424,7 @@ const requestDashboard = async (
     reportName: definition.name,
   }
 
+  // Main query / parent query
   const query = new ReportQuery({
     fields,
     queryParams,
@@ -454,7 +460,7 @@ const requestDashboard = async (
     ReportType.DASHBOARD,
     token,
     reportId,
-    queryData,
+    childQueryParams,
   )
 
   return {

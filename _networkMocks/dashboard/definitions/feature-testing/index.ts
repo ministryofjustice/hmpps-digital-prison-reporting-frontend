@@ -20,6 +20,19 @@ import {
   childDefinition2 as definitionAuditLineTimeseriesChild2,
 } from './definition-audit-line-timeseries'
 
+import {
+  definition as definitionParentFilters,
+  childDefinition1 as definitionChild1Filters,
+  childDefinition2 as definitionChild2Filters,
+} from './definition-parent-child-filters'
+
+import {
+  definition as definitionParentGlobalFilters,
+  childDefinition1 as definitionChild1GlobalFilters,
+  childDefinition2 as definitionChild2GlobalFilters,
+  childDefinition3 as definitionChild3GlobalFilters,
+} from './definition-parent-child-filters-global'
+
 export const allFeatureTestingDefinitions = {
   definitionSync,
   definitionFeatureFlag,
@@ -38,6 +51,13 @@ export const allFeatureTestingDefinitions = {
   definitionAuditLineTimeseries,
   definitionAuditLineTimeseriesChild1,
   definitionAuditLineTimeseriesChild2,
+  definitionParentFilters,
+  definitionChild1Filters,
+  definitionChild2Filters,
+  definitionParentGlobalFilters,
+  definitionChild1GlobalFilters,
+  definitionChild2GlobalFilters,
+  definitionChild3GlobalFilters,
 }
 
 export const featureTestingIds = [...Object.values(allFeatureTestingDefinitions)].map(feature => feature.id)

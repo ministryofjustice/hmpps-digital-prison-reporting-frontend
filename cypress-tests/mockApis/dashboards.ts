@@ -33,6 +33,13 @@ import {
   dashboardAuditScorecardMock,
   dashboardAuditScorecardGroupMock,
   dashboardAuditListMock,
+  dashboardParentFiltersMock,
+  dashboardChild1FiltersMock,
+  dashboardChild2FiltersMock,
+  dashboardParentGlobalFiltersMock,
+  dashboardChild1GlobalFiltersMock,
+  dashboardChild2GlobalFiltersMock,
+  dashboardChild3GlobalFiltersMock,
 } from '@networkMocks/dashboard/definitions/feature-testing/mocks'
 
 import {
@@ -176,6 +183,13 @@ const definitionStubs = {
   stubTestDashboardDefinitionAuditLineTimeseries: () => stubFor(dashboardAuditLineTimeseriesMock),
   stubTestDashboardDefinitionAuditLineTimeseriesChild1: () => stubFor(dashboardAuditLineTimeseriesChild1Mock),
   stubTestDashboardDefinitionAuditLineTimeseriesChild2: () => stubFor(dashboardAuditLineTimeseriesChild2Mock),
+  stubTestDashboardDefinitionFiltersParent: () => stubFor(dashboardParentFiltersMock),
+  stubTestDashboardDefinitionFiltersChild1: () => stubFor(dashboardChild1FiltersMock),
+  stubTestDashboardDefinitionFiltersChild2: () => stubFor(dashboardChild2FiltersMock),
+  stubTestDashboardDefinitionGlobalFiltersParent: () => stubFor(dashboardParentGlobalFiltersMock),
+  stubTestDashboardDefinitionGlobalFiltersChild1: () => stubFor(dashboardChild1GlobalFiltersMock),
+  stubTestDashboardDefinitionGlobalFiltersChild2: () => stubFor(dashboardChild2GlobalFiltersMock),
+  stubTestDashboardDefinitionGlobalFiltersChild3: () => stubFor(dashboardChild3GlobalFiltersMock),
   stubTestDashboardDefinitionWithParentChild: () => stubFor(dashboardWithParentChildMock),
   stubTestDashboardDefinitionWithChildOne: () => stubFor(dashboardWithChildOneMock),
   stubTestDashboardDefinitionWithChildTwo: () => stubFor(dashboardWithChildTwoMock),

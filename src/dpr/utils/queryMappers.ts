@@ -1,3 +1,4 @@
+import { FilterFieldWithVariant } from '../components/_dashboards/dashboard-filters/utils'
 import { components } from '../types/api'
 import { uiDateToApi } from './dateHelper'
 import { getFieldsWithInteractiveFilters, getFieldsWithPrerequestFilters } from './definitionUtils'
@@ -322,3 +323,36 @@ export const getSortingQs = (query: Record<string, string | string[]>) =>
   queryObjectToQs(
     Object.fromEntries(Object.entries(query).filter(([key]) => key === 'sortColumn' || key === 'sortedAsc')),
   )
+
+export const getParentParams = (
+  definition: components['schemas']['DashboardDefinition'],
+  fields: components['schemas']['FieldDefinition'][] | FilterFieldWithVariant[],
+  queryParams: Record<string, string>,
+) => {
+  const parentFilterIds = new Set(
+    fields
+      .filter(field => !('variantId' in field) || field.variantId == null || field.variantId === definition.id)
+      .map(field => field.name),
+  )
+
+  return Object.fromEntries(Object.entries(queryParams).filter(([key]) => parentFilterIds.has(getFilterName(key))))
+}
+
+export const getChildQueryParams = (
+  childVariants: components['schemas']['DashboardDefinition'][],
+  fields: FilterFieldWithVariant[],
+  queryParams: Record<string, string>,
+) => {
+  return (childVariants ?? []).map(child => {
+    const childFilterIds = new Set(
+      fields.filter(field => field.variantId == null || field.variantId === child.id).map(field => field.name),
+    )
+
+    return {
+      variantId: child.id,
+      query: Object.fromEntries(Object.entries(queryParams).filter(([key]) => childFilterIds.has(getFilterName(key)))),
+    }
+  })
+}
+
+const getFilterName = (key: string) => key.replace(/^filters\./, '').replace(/\.[^.]+$/, '')

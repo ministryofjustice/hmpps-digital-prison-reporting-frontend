@@ -69,7 +69,7 @@ Child:
 Parent:
 {
   name: 'date',
-  defaultValue: '2025-03-02 - 2026-03-02'
+  defaultValue: '2025-03-02 - 2026-03-01'
 }
 
 Child:
@@ -81,7 +81,7 @@ Child:
 The merged filter will use:
 
 ```ts
-defaultValue: '2025-03-02 - 2026-03-02'
+defaultValue: '2025-03-02 - 2026-03-01'
 ```
 
 #### Matching defaults

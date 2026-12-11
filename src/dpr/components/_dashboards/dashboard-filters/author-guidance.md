@@ -88,12 +88,18 @@ The following configurations will be merged:
 ```json
 // Parent dataset:
 {
-  "name": "date"
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+  }
 }
 
 // Child dataset:
 {
-  "name": "date"
+  "name": "date",
+  "filter": {
+    "type": "daterange",
+  }
 }
 ```
 

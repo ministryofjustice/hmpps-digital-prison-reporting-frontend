@@ -8,6 +8,14 @@ export enum LoggerErrorType {
   WARN = 'warn',
 }
 
+const ignoredSentryErrorPatterns = [/read ECONNRESET/, /Cannot pipe to a closed or destroyed stream/]
+
+const shouldIgnoreSentryError = (error: unknown): boolean => {
+  const message = error instanceof Error ? error.message : String(error)
+
+  return ignoredSentryErrorPatterns.some(pattern => new RegExp(pattern, 'im').test(message))
+}
+
 export const captureDprError = (
   error: unknown,
   message?: string | undefined,
@@ -18,6 +26,10 @@ export const captureDprError = (
 
   // Log the error to our logs
   logger[type]([message, stringMeta].filter(Boolean).join(' '), error)
+
+  if (shouldIgnoreSentryError(error)) {
+    return
+  }
 
   if (type === LoggerErrorType.ERROR) {
     const extras = message ? { message, ...meta } : meta

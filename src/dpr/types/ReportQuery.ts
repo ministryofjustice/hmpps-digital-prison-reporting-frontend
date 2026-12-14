@@ -10,6 +10,8 @@ import logger from '../utils/logger'
 
 export const DEFAULT_FILTERS_PREFIX = 'filters.'
 
+export type QueryParamsObject = Record<string, string>
+
 class ReportQuery implements FilteredListRequest {
   selectedPage: number
 

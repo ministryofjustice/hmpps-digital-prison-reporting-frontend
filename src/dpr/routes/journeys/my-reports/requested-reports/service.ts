@@ -102,10 +102,10 @@ class RequestedReportService extends ReportStoreService {
     await this.saveExpiredState(userConfig, index, userId)
   }
 
-  async setToExpiredByTableId(id: string, userId: string) {
+  async setToExpiredByTableId(id: string | undefined, userId: string) {
     const userConfig = await this.getState(userId)
 
-    const index = this.findIndexByTableId(id, userConfig.requestedReports)
+    const index = id ? this.findIndexByTableId(id, userConfig.requestedReports) : -1
     if (index !== -1) {
       await this.saveExpiredState(userConfig, index, userId)
     } else {

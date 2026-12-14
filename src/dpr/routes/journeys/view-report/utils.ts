@@ -20,6 +20,7 @@ import { joinQueryStrings } from '../../../utils/urlHelper'
 import { ReportData } from '../my-reports/builder'
 import { ViewedReportBuilder } from '../my-reports/recently-viewed/builder'
 import { getMyReport } from '../my-reports/utils'
+import { ViewReportRouteParams } from './types'
 
 /**
  * Apply interactive query to a REPORT
@@ -195,7 +196,11 @@ const applyFilters = (
  * @param {Request} req
  * @param {Response} res
  */
-const resetFilters = (req: Request, res: Response, sessionKey: { id: string; reportId: string; tableId?: string }) => {
+const resetFilters = (
+  req: Request,
+  res: Response,
+  sessionKey: { id: string; reportId: string; tableId?: string | undefined },
+) => {
   // Create the reset querystring
   const finalQuery = resetFiltersQueryString(req, sessionKey)
 
@@ -214,7 +219,7 @@ const resetFilters = (req: Request, res: Response, sessionKey: { id: string; rep
  */
 const resetFiltersQueryString = (
   req: Request,
-  sessionKey: { id: string; reportId: string; tableId?: string },
+  sessionKey: { id: string; reportId: string; tableId?: string | undefined },
 ): string => {
   const defaultSessionKey = { id: sessionKey.id, reportId: sessionKey.reportId }
   const defaultFiltersSearch = getActiveJourneyValue(req, defaultSessionKey, 'interactiveDefaultFiltersSearch')
@@ -244,7 +249,7 @@ const resetFiltersQueryString = (
  */
 const resetColumnsQueryString = (
   req: Request,
-  sessionKey: { id: string; reportId: string; tableId?: string },
+  sessionKey: { id: string; reportId: string; tableId?: string | undefined },
 ): string => {
   // get the default DPD filters
   const defaultSessionKey = { id: sessionKey.id, reportId: sessionKey.reportId }
@@ -338,7 +343,7 @@ export const redirectWithDefaults = (res: Response, req: Request) => {
  * @param {Services} services
  */
 export const updateStateToExpiredAndRedirect = async (req: Request, res: Response, services: Services) => {
-  const { tableId } = req.params as { tableId: string }
+  const { tableId } = req.params as ViewReportRouteParams
   const { dprUser } = LocalsHelper.getValues(res)
 
   // set the report to expired

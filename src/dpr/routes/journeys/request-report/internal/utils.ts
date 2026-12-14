@@ -14,6 +14,7 @@ import { buildFilterData, buildSortData } from 'src/dpr/components/_async/async-
 import { buildQuerySummary } from 'src/dpr/components/_async/request-details/utils'
 import { components } from 'src/dpr/types/api'
 import { FilterFieldWithVariant } from 'src/dpr/components/_dashboards/dashboard-filters/utils'
+import { RequestReportRouteParam } from '../types'
 
 /**
  * Checks whether an internal request exists in state for the current internal request
@@ -47,7 +48,7 @@ export const checkStoreForValidInternalRequestState = async (req: Request, res: 
  * @return {*}
  */
 export const getReportRequestDataFromRequestQuery = async (req: Request, token: string, services: Services) => {
-  const { reportId, id, internalRequestId } = req.params as { reportId: string; id: string; internalRequestId: string }
+  const { reportId, id, internalRequestId } = req.params as RequestReportRouteParam
   const { query } = req
 
   const definition = await services.reportingService.getDefinition(token, reportId, id)
@@ -91,7 +92,7 @@ export const getReportRequestDataFromRequestQuery = async (req: Request, token: 
  * @return {*}
  */
 export const getDashboardRequestDataFromRequestQuery = async (req: Request, token: string, services: Services) => {
-  const { reportId, id, internalRequestId } = req.params as { reportId: string; id: string; internalRequestId: string }
+  const { reportId, id, internalRequestId } = req.params as RequestReportRouteParam
   const { query } = req
 
   const defData = await getDefinitionByType(ReportType.DASHBOARD, services, token, reportId, id)
@@ -108,8 +109,8 @@ export const getDashboardRequestDataFromRequestQuery = async (req: Request, toke
   const querySummary = buildQuerySummary(queryParams, fields)
   const filterData = buildFilterData(queryParams)
 
-  const parentQueryParams = getParentParams(definition, fields, queryParams as Record<string, string>)
-  const childQueryParams = getChildQueryParams(childVariants, fields, queryParams as Record<string, string>)
+  const parentQueryParams = getParentParams(definition, fields, queryParams)
+  const childQueryParams = getChildQueryParams(childVariants, fields, queryParams)
 
   return {
     reportId,

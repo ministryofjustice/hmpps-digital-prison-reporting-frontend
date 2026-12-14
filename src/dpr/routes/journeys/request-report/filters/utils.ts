@@ -19,6 +19,7 @@ import { buildSortData, buildFilterData } from 'src/dpr/components/_async/async-
 import { buildQuerySummary } from 'src/dpr/components/_async/request-details/utils'
 import { formBodyToQueryObject, getChildQueryParams, getParentParams } from 'src/dpr/utils/queryMappers'
 import { FilterFieldWithVariant } from 'src/dpr/components/_dashboards/dashboard-filters/utils'
+import { RequestReportRouteParam } from '../types'
 
 // ----------------------------------------------------------------------
 // ERROR
@@ -55,7 +56,7 @@ export const renderRequest = async ({
   services: Services
 }): Promise<RequestDataResult | boolean> => {
   try {
-    const { reportId, type, id } = req.params as { reportId: string; type: ReportType; id: string }
+    const { reportId, type, id } = req.params as RequestReportRouteParam
     const { token, csrfToken, dprUser, saveDefaultsEnabled } = LocalsHelper.getValues(res)
 
     const definition = res.locals['definition'] as
@@ -250,7 +251,7 @@ export const setDefaultQueryString = (req: Request) => {
  * @return {*}
  */
 export const getReportRequestDataFromRequestBody = async (req: Request, token: string, services: Services) => {
-  const { reportId, id } = req.body as { reportId: string; id: string }
+  const { reportId, id } = req.body as RequestReportRouteParam
   const { body } = req
 
   const definition = await services.reportingService.getDefinition(token, reportId, id)
@@ -286,7 +287,7 @@ export const getReportRequestDataFromRequestBody = async (req: Request, token: s
  * @return {*}
  */
 export const getDashboardRequestDataFromRequestBody = async (req: Request, token: string, services: Services) => {
-  const { reportId, id } = req.body as { reportId: string; id: string }
+  const { reportId, id } = req.body as RequestReportRouteParam
 
   const defData = await getDefinitionByType(ReportType.DASHBOARD, services, token, reportId, id)
   const definition = defData.definition as components['schemas']['DashboardDefinition']

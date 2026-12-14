@@ -18,6 +18,7 @@ import { createQsFromSavedDefaults } from '../utils/Personalisation/personalisat
 import { components } from '../types/api'
 import SubscriptionStoreService from '../routes/journeys/my-reports/subscriptions/service'
 import { buildReportPageAction } from '../components/my-reports/my-reports-list-item/my-reports-list-item-actions/utils'
+import { RequestReportRouteParam } from '../routes/journeys/request-report/types'
 
 interface ActiveSessionArgs {
   services: Services
@@ -154,7 +155,7 @@ const buildDataConfiguration = async (req: Request, res: Response, services: Ser
  * @return {*}
  */
 export const buildKeyVariants = (req: Request) => {
-  const { id, reportId } = req.params as Record<string, string>
+  const { id, reportId } = req.params as RequestReportRouteParam
   const { executionId, tableId } = req.params as Record<string, string | undefined>
 
   const baseKey = buildJourneyKey({ reportId, id })

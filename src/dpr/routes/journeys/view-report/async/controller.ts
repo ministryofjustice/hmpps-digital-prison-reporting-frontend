@@ -7,6 +7,7 @@ import PersonalisationUtils from '../../../../utils/Personalisation/personalisat
 import ViewReportUtils, { redirectWithDefaults, updateStateToExpiredAndRedirect } from '../utils'
 import { renderReport } from './report/utils'
 import { renderDashboard } from './dashboard/utils'
+import { ViewReportRouteParams } from '../types'
 
 type RenderFunction<T = Record<string, unknown>> = (args: {
   req: Request
@@ -103,7 +104,7 @@ export class ViewAsyncController {
 
   resetFilters: RequestHandler = async (req, res, next) => {
     try {
-      const { id, reportId, tableId } = req.params as { id: string; reportId: string; tableId: string }
+      const { id, reportId, tableId } = req.params as ViewReportRouteParams
       const sessionKey = { id, reportId, tableId }
       await ViewReportUtils.resetFilters(req, res, sessionKey)
     } catch (error) {

@@ -7,6 +7,7 @@ import PersonalisationUtils from '../../../../utils/Personalisation/personalisat
 import { getActiveJourneyValue } from '../../../../utils/sessionHelper'
 import { redirectWithDefaults, setDefaultQueryString, renderRequest, getFiltersFromReqBody } from './utils'
 import { request } from '../utils'
+import { RequestReportRouteParam } from '../types'
 
 class RequestReportController {
   layoutPath: string
@@ -104,7 +105,7 @@ class RequestReportController {
 
   removeDefaultFilterValues: RequestHandler = async (req, res, next) => {
     try {
-      const { id, reportId } = req.params as { id: string; reportId: string }
+      const { id, reportId } = req.params as RequestReportRouteParam
       await PersonalisationUtils.removeDefaults(FiltersType.REQUEST, res, req, this.services)
 
       const defaultFiltersSearch = getActiveJourneyValue(req, { id, reportId }, 'defaultFiltersSearch')

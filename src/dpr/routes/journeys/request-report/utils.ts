@@ -220,7 +220,7 @@ const requestReport = async (
     fields,
     queryParams,
     reportType: ReportType.REPORT,
-  }).toRecordWithFilterPrefix(true) as Record<string, string>
+  }).toRecordWithFilterPrefix(true)
 
   const requestResponse = await services.reportingService.requestAsyncReport(token, reportId, id, {
     ...query,
@@ -286,14 +286,12 @@ const requestChildVariants = async (
   reportType: ReportType,
   token: string,
   reportId: string,
-  childQueryParams:
-    { variantId: string; query: Record<string, string> | ParsedQs }[] | Record<string, string> | undefined,
+  childQueryParams: { variantId: string; query: Record<string, string> | ParsedQs }[] | ParsedQs | undefined,
 ): Promise<Array<ChildReportExecutionData>> => {
   const results: Array<ChildReportExecutionData | null> = await Promise.all(
     childVariants.map(async childVariant => {
       const queryParams = Array.isArray(childQueryParams)
-        ? ((childQueryParams.find(params => params.variantId === childVariant.id)?.query as Record<string, string>) ??
-          {})
+        ? (childQueryParams.find(params => params.variantId === childVariant.id)?.query ?? {})
         : (childQueryParams ?? {})
 
       const fields: components['schemas']['FieldDefinition'][] =
@@ -305,7 +303,7 @@ const requestChildVariants = async (
         fields,
         queryParams,
         reportType,
-      }).toRecordWithFilterPrefix(true) as Record<string, string>
+      }).toRecordWithFilterPrefix(true)
 
       const response =
         reportType === ReportType.DASHBOARD
@@ -429,7 +427,7 @@ const requestDashboard = async (
     fields,
     queryParams,
     reportType: ReportType.DASHBOARD,
-  }).toRecordWithFilterPrefix(true) as Record<string, string>
+  }).toRecordWithFilterPrefix(true)
 
   const requestResponse = await services.dashboardService.requestAsyncDashboard(token, reportId, id, {
     ...query,

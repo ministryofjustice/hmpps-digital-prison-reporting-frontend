@@ -190,11 +190,7 @@ export default class Dashboard extends DataPresentation {
     }
 
     const fields = this.fields ?? []
-    const childQueryParams = getChildQueryParams(
-      childVariants,
-      this.fields ?? [],
-      this.filtersQueryParams as Record<string, string>,
-    )
+    const childQueryParams = getChildQueryParams(childVariants, this.fields ?? [], this.filtersQueryParams)
 
     const allChildData = await Promise.all(
       childVariants.map(async childVariant => {
@@ -302,7 +298,7 @@ export default class Dashboard extends DataPresentation {
     const parentQueryParams = getParentParams(
       this.definition as components['schemas']['DashboardDefinition'],
       fields,
-      this.filtersQueryParams as Record<string, string>,
+      this.filtersQueryParams,
     )
 
     this.reportQuery = new ReportQuery({

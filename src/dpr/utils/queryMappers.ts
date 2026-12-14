@@ -1,3 +1,4 @@
+import type { ParsedQs } from 'qs'
 import { FilterFieldWithVariant } from '../components/_dashboards/dashboard-filters/utils'
 import { components } from '../types/api'
 import { uiDateToApi } from './dateHelper'
@@ -17,19 +18,22 @@ import { getFieldsWithInteractiveFilters, getFieldsWithPrerequestFilters } from 
  * @returns An array of strings representing the normalized parameter.
  */
 export const normalizeQueryStringArray = (
-  queryParamValue: string[] | string | Record<string, string> | undefined,
+  queryParamValue: string[] | string | ParsedQs | undefined,
 ): string[] | undefined => {
   if (queryParamValue == null) return undefined
 
   if (Array.isArray(queryParamValue)) return queryParamValue
 
   if (typeof queryParamValue === 'object') {
-    const obj = queryParamValue as Record<string, string>
+    const obj = queryParamValue
+
     const numericKeys = Object.keys(obj)
       .filter(k => /^\d+$/.test(k))
       .sort((a, b) => Number(a) - Number(b))
 
-    return numericKeys.length > 0 ? numericKeys.map(k => obj[k]) : undefined
+    const values = numericKeys.map(k => obj[k]).filter((value): value is string => typeof value === 'string')
+
+    return values.length > 0 ? values : undefined
   }
 
   return typeof queryParamValue === 'string' ? [queryParamValue] : undefined
@@ -218,8 +222,8 @@ export const formBodyToQs = (body: Record<string, unknown>, exclude: Set<string>
 export const formBodyToQueryObject = (
   body: Record<string, unknown>,
   exclude: Set<string> = DEFAULT_EXCLUDED_KEYS,
-): Record<string, string> => {
-  return Object.entries(body).reduce<Record<string, string>>((acc, [key, value]) => {
+): ParsedQs => {
+  return Object.entries(body).reduce<ParsedQs>((acc, [key, value]) => {
     if (exclude.has(key)) return acc
     if (value === undefined || value === null || value === '') return acc
 
@@ -327,7 +331,7 @@ export const getSortingQs = (query: Record<string, string | string[]>) =>
 export const getParentParams = (
   definition: components['schemas']['DashboardDefinition'],
   fields: components['schemas']['FieldDefinition'][] | FilterFieldWithVariant[],
-  queryParams: Record<string, string>,
+  queryParams: ParsedQs,
 ) => {
   const parentFilterIds = new Set(
     fields
@@ -341,7 +345,7 @@ export const getParentParams = (
 export const getChildQueryParams = (
   childVariants: components['schemas']['DashboardDefinition'][],
   fields: FilterFieldWithVariant[],
-  queryParams: Record<string, string>,
+  queryParams: ParsedQs,
 ) => {
   return (childVariants ?? []).map(child => {
     const childFilterIds = new Set(

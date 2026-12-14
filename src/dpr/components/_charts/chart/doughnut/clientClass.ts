@@ -125,11 +125,28 @@ class DoughnutChartVisualisation extends ChartVisualisation {
       textAlign: 'center',
       color: '#FFF',
       display: (context: ScriptableContext<'doughnut'>) => {
-        const { dataset, dataIndex } = context
+        const { dataset, dataIndex, chart } = context
         const value = dataset.data[dataIndex]
         const total = dataset.data.reduce((a, c) => a + c, 0)
         const percentage = (value / total) * 100
-        return percentage > 4
+
+        if (percentage <= 4) {
+          return false
+        }
+
+        const arc = context.chart.getDatasetMeta(context.datasetIndex).data[context.dataIndex]
+        const { innerRadius, outerRadius } = arc.getProps(['innerRadius', 'outerRadius'], true)
+        const ringThickness = outerRadius - innerRadius
+
+        const label = context.dataset.label ?? ''
+        const lines = [`${value}${this.suffix}`, label].filter(Boolean)
+
+        chart.ctx.save()
+        chart.ctx.font = 'bold 16px GDS Transport'
+        const widestLine = Math.max(...lines.map(line => chart.ctx.measureText(String(line)).width))
+        chart.ctx.restore()
+
+        return widestLine <= ringThickness
       },
       formatter: (value: string, context: ScriptableContext<'doughnut'>) => {
         const { dataset } = context

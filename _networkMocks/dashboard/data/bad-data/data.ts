@@ -50,7 +50,7 @@ export const badDataSet = [
         raw: '680',
       },
       metric_three_is_missing: {
-        raw: 799,
+        raw: 7999,
       },
       html_link: {
         raw: '<a href="#">Some link</a>',
@@ -78,7 +78,7 @@ export const badDataSet = [
         raw: '680',
       },
       metric_three_is_missing: {
-        raw: 799,
+        raw: 79900,
       },
       html_link: {
         raw: '<a href="#">Some link</a>',

@@ -188,4 +188,70 @@ context('Parent Child Dashboard Filters', () => {
       })
     })
   })
+
+  describe('Parent child pre filters global tests config error', () => {
+    before(() => {
+      executeDashboardStubs()
+
+      cy.task('stubTestDashboardDefinitionGlobalPreFiltersFailParent')
+      cy.task('stubTestDashboardDefinitionGlobalPreFiltersChild')
+
+      cy.task('stubDashboardResultDaily')
+      cy.task('stubDashboardResultMonthly')
+
+      cy.visit(path)
+
+      startReportRequest({
+        name: 'Parent Child Global Pre Filters Dashboard Config error',
+        description: 'Dashboard used for mocking parent-child dashboards with global filters',
+      })
+    })
+
+    it('should show configuration error when merge fails', () => {
+      const errors = [
+        "Filter 'establishment_id': static options do not match",
+        "Filter 'establishment_id': default values do not match",
+        "Filter 'date': default values do not match at getParentChildFilters",
+      ]
+      cy.findByRole('heading', { name: /Your report has failed to generate/ }).should('be.visible')
+      cy.findByRole('group').contains('Show full error').should('be.visible')
+
+      errors.forEach(error => {
+        cy.findByText(new RegExp(error)).should('be.visible')
+      })
+    })
+  })
+
+  describe('Parent child interactive filters global tests config error', () => {
+    before(() => {
+      executeDashboardStubs()
+
+      cy.task('stubTestDashboardDefinitionGlobalIntFiltersFailParent')
+      cy.task('stubTestDashboardDefinitionGlobalIntFiltersChild')
+
+      cy.task('stubDashboardResultDaily')
+      cy.task('stubDashboardResultMonthly')
+
+      cy.visit(path)
+
+      startReportRequest({
+        name: 'Parent Child Global Int Filters Dashboard Config error',
+        description: 'Dashboard used for mocking parent-child dashboards with global filters',
+      })
+    })
+
+    it('should show configuration error when merge fails', () => {
+      const errors = [
+        "Filter 'establishment_id_interactive': static options do not match",
+        "Filter 'establishment_id_interactive': default values do not match",
+        "Filter 'dateInteractive': default values do not match at getParentChildFilters",
+      ]
+      cy.findByRole('heading', { name: /Your report has failed to generate/ }).should('be.visible')
+      cy.findByRole('group').contains('Show full error').should('be.visible')
+
+      errors.forEach(error => {
+        cy.findByText(new RegExp(error)).should('be.visible')
+      })
+    })
+  })
 })

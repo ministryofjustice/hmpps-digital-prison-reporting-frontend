@@ -28,7 +28,7 @@ Authors should carefully consider filter ids, default values and date range cons
 
 Use different ids when filters should be rendered independently.
 
-```json
+```js
 // Parent dataset:
 {
   "name": "parentDaterange",
@@ -61,7 +61,7 @@ Child Daterange
 
 Use the same id when filters should be merged.
 
-```json
+```js
 // Parent dataset:
 {
   "name": "sharedDaterange",
@@ -99,7 +99,7 @@ The following configurations will be merged:
 
 #### No defaults
 
-```json
+```js
 // Parent dataset:
 {
   "name": "date",
@@ -119,7 +119,7 @@ The following configurations will be merged:
 
 #### One default
 
-```JSON
+```js
 // Parent dataset:
 {
   "name": "date",
@@ -140,13 +140,13 @@ The following configurations will be merged:
 
 The merged filter will use:
 
-```ts
+```js
 defaultValue: '2025-03-02 - 2026-03-01'
 ```
 
 #### Matching defaults
 
-```json
+```js
 // Parent dataset:
 {
   "name": "date",
@@ -175,7 +175,7 @@ Filters will **not** be merged when the same filter id is configured with differ
 
 Example:
 
-```json
+```js
 // Parent dataset:
 {
   "name": "date",
@@ -210,7 +210,7 @@ To achieve this, the merged filter uses the intersection of all configured range
 
 #### Matching Ranges
 
-```json
+```js
 // Parent:
 {
   "name": "date",
@@ -234,7 +234,7 @@ To achieve this, the merged filter uses the intersection of all configured range
 
 Produces:
 
-```ts
+```js
 {
   name: 'date',
   min: '2020-01-01',
@@ -244,7 +244,7 @@ Produces:
 
 #### Different Ranges
 
-```json
+```js
 // Parent:
 {
   "name": "date",
@@ -268,7 +268,7 @@ Produces:
 
 Produces:
 
-```json
+```js
 {
   "name": "date",
   "filter": {
@@ -290,7 +290,7 @@ This ensures users can only select dates that are valid for every dataset that s
 
 Date range filters do not need to define both bounds.
 
-```json
+```js
 // Parent:
 {
   "name": "date",
@@ -311,7 +311,7 @@ Child:
 
 Produces:
 
-```json
+```js
 {
   "name": "date",
   "filter": {
@@ -323,7 +323,7 @@ Produces:
 
 Likewise:
 
-```json
+```js
 // Parent:
 {
   "name": "date",
@@ -344,7 +344,7 @@ Likewise:
 
 Produces:
 
-```json
+```js
 {
   "name": "date",
   "filter": {
@@ -360,7 +360,7 @@ When a date range default value is present, it will be constrained to fit within
 
 Example:
 
-```json
+```js
 // Parent:
 {
   "name": "date",
@@ -383,7 +383,7 @@ Example:
 
 Produces:
 
-```json
+```js
 {
   "name": "date",
   "filter": {

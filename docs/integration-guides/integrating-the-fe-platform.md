@@ -15,7 +15,10 @@ They are <i>not</i> required if you are only consuming DPR’s embedded synchron
 
 ## Outcome
 
-By completing this guide, your service will have access to a set of predefined, fully‑integrated HMPPS Datahub routes for managing, viewing, and requesting reports.<br>
+By completing this guide, your service will have access to the HMPPS Datahub Library's predefined routes, allowing users to request, view and interact with reports and dashboards.
+
+The library handles the underlying reporting processes, so your service does not need to implement this functionality itself.
+
 For details of the available endpoints, see the [reporting routes](/get-started/routes) section.
 
 ## Pre-requisites

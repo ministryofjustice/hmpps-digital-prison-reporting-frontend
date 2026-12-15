@@ -5,7 +5,6 @@ import { Services } from '../../../../../types/Services'
 import { LoadType } from '../../../../../types/UserReports'
 import logger from '../../../../../utils/logger'
 import { getActiveJourneyValue } from '../../../../../utils/sessionHelper'
-import { ViewReportRouteParams } from '../../../view-report/types'
 
 class RequestDownloadController {
   layoutPath: string
@@ -19,16 +18,16 @@ class RequestDownloadController {
 
   GET: RequestHandler = async (req, res, next) => {
     const { token, csrfToken, dprUser } = LocalsHelper.getValues(res)
-    const { reportId, id, tableId } = req.params as ViewReportRouteParams
+    const { reportId, variantId, tableId } = req.params as Record<string, string>
 
     const loadType = tableId ? LoadType.ASYNC : LoadType.SYNC
-    const currentReportUrl = getActiveJourneyValue(req, { id, reportId, tableId }, 'currentReportUrl')
+    const currentReportUrl = getActiveJourneyValue(req, { id: variantId, reportId, tableId }, 'currentReportUrl')
 
     // Get the validation errors
     const validationErrors = res.locals['validationErrors'] || []
 
     const variantData: components['schemas']['SingleVariantReportDefinition'] =
-      await this.services.reportingService.getDefinition(token, reportId, id)
+      await this.services.reportingService.getDefinition(token, reportId as string, variantId as string)
 
     try {
       res.render(`dpr/routes/journeys/download-report/request-download/form/view`, {
@@ -41,7 +40,7 @@ class RequestDownloadController {
         report: {
           reportId,
           reportName: variantData.name,
-          variantId: id,
+          variantId,
           variantName: variantData.variant.name,
           loadType,
           time: new Date().toDateString(),

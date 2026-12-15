@@ -50,6 +50,9 @@ const validateMergeFields = (existingField: FilterFieldWithVariant, field: Filte
   switch (filter?.type?.toLowerCase()) {
     case FilterType.select.toLowerCase():
     case FilterType.radio.toLowerCase():
+    case FilterType.autocomplete.toLowerCase():
+    case FilterType.autocompleteMulti.toLowerCase():
+    case FilterType.multiselect.toLowerCase():
       errors.push(...validateStaticOptions(existingField, field))
       break
 
@@ -131,6 +134,7 @@ const mergeField = (existingField: FilterFieldWithVariant, field: FilterFieldWit
   }
 
   switch (existingField.filter?.type?.toLowerCase()) {
+    case FilterType.date.toLowerCase():
     case FilterType.dateRange.toLowerCase():
       mergeDateRangeField(existingField, field)
       break

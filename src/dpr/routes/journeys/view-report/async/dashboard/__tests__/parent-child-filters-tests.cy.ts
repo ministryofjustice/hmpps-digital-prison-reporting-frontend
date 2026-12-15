@@ -130,6 +130,7 @@ context('Parent Child Dashboard Filters', () => {
     it('should show the global pre-filters', () => {
       // Merged est ID filter (parent & child 1)
       cy.findByRole('combobox', { name: 'Establishment id' }).should('exist').should('have.value', 'ABC')
+      cy.findByRole('combobox', { name: 'Est id autocomplete' }).should('exist').should('have.value', 'ABC')
 
       // Merged date filter (parent, child 2 && child 3)
       cy.findByRole('group', { name: 'Date' }).within(() => {
@@ -149,8 +150,11 @@ context('Parent Child Dashboard Filters', () => {
         cy.findByLabelText('To').should('have.value', '21/05/2005')
       })
 
+      // Child 2 only
+      cy.findByRole('combobox', { name: 'Est autocomplete child 2' }).should('exist').should('have.value', 'ABC')
+
       cy.findByLabelText(/Selected filters.*/i).within(() => {
-        cy.findAllByRole('button').should('have.length', 3)
+        cy.findAllByRole('button').should('have.length', 11)
       })
 
       cy.findByRole('button', { name: /Request/ }).click()
@@ -167,15 +171,24 @@ context('Parent Child Dashboard Filters', () => {
 
       // check the default filters
       checkSelectedFilterValues({
-        length: 3,
+        length: 11,
         buttonValues: [
           { key: 'Establishment ID', value: 'ABC' },
+          { key: 'Est ID Autocomplete', value: 'ABC' },
+          { key: 'Est ID Multiselect', value: 'ABC' },
+          { key: 'Est ID Radio', value: 'ABC' },
+          { key: 'Est ID AutoMulti', value: 'ABC' },
           { key: 'Date', value: '01/02/2004 - 04/05/2006' },
           { key: 'Daterange child 1', value: '20/04/2004 - 21/05/2005' },
+          { key: 'Est Autocomplete Child 2', value: 'ABC' },
+          { key: 'Est multiselect Child 2', value: 'ABC' },
+          { key: 'Est radio Child 2', value: 'ABC' },
+          { key: 'Est automulti Child 2', value: 'ABC' },
         ],
       })
 
       showFilters()
+
       cy.findByRole('combobox', { name: 'Establishment id' }).should('exist').should('have.value', 'ABC')
       cy.findByRole('group', { name: 'Date' }).within(() => {
         cy.findByLabelText('From').should('have.value', '01/02/2004')

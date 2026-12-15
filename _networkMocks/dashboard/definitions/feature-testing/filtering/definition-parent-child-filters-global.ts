@@ -47,6 +47,82 @@ const lineTimeseriesChartAudit0: components['schemas']['DashboardVisualisationDe
   },
 }
 
+const estIdAutocompleteFilter = {
+  ...establishmentIdFilterInteractiveFalse,
+  name: 'est_id_autocomplete',
+  display: 'Est ID Autocomplete',
+  filter: {
+    ...establishmentIdFilterInteractiveFalse.filter,
+    type: 'autocomplete',
+    interactive: false,
+  },
+} as components['schemas']['FieldDefinition']
+
+const estIdAutocompleteInteractiveFilter = {
+  ...estIdAutocompleteFilter,
+  filter: {
+    ...establishmentIdFilterInteractiveFalse.filter,
+    interactive: true,
+  },
+} as components['schemas']['FieldDefinition']
+
+const estIdMultiselectFilter = {
+  ...establishmentIdFilterInteractiveFalse,
+  name: 'est_id_multiselect',
+  display: 'Est ID Multiselect',
+  filter: {
+    ...establishmentIdFilterInteractiveFalse.filter,
+    type: 'multiselect',
+    interactive: false,
+  },
+} as components['schemas']['FieldDefinition']
+
+const estIdMultiselectInteractiveFilter = {
+  ...estIdMultiselectFilter,
+  filter: {
+    ...establishmentIdFilterInteractiveFalse.filter,
+    interactive: true,
+  },
+} as components['schemas']['FieldDefinition']
+
+const estIdRadioFilter = {
+  ...establishmentIdFilterInteractiveFalse,
+  name: 'est_id_radio',
+  display: 'Est ID Radio',
+  filter: {
+    ...establishmentIdFilterInteractiveFalse.filter,
+    type: 'Radio',
+    interactive: false,
+  },
+} as components['schemas']['FieldDefinition']
+
+const estIdRadioInteractiveFilter = {
+  ...estIdRadioFilter,
+  filter: {
+    ...estIdRadioFilter.filter,
+    interactive: true,
+  },
+} as components['schemas']['FieldDefinition']
+
+const estIdAutoMultiFilter = {
+  ...establishmentIdFilterInteractiveFalse,
+  name: 'est_id_auto_multi',
+  display: 'Est ID AutoMulti',
+  filter: {
+    ...establishmentIdFilterInteractiveFalse.filter,
+    type: 'autocompletemulti',
+    interactive: false,
+  },
+} as components['schemas']['FieldDefinition']
+
+const estIdAutoMultiInteractiveFilter = {
+  ...estIdAutoMultiFilter,
+  filter: {
+    ...estIdAutoMultiFilter.filter,
+    interactive: true,
+  },
+} as components['schemas']['FieldDefinition']
+
 export const childDefinition1 = {
   id: 'test-child-filters-dashboard-1',
   name: 'Child one dashboard',
@@ -69,6 +145,14 @@ export const childDefinition1 = {
   filterFields: [
     establishmentIdFilter,
     establishmentIdFilterInteractiveFalse,
+    estIdAutocompleteFilter,
+    estIdAutocompleteInteractiveFilter,
+    estIdMultiselectFilter,
+    estIdMultiselectInteractiveFilter,
+    estIdRadioFilter,
+    estIdRadioInteractiveFilter,
+    estIdAutoMultiFilter,
+    estIdAutoMultiInteractiveFilter,
     {
       ...dateRangeFilter,
       name: 'daterangeInteractiveChild',
@@ -112,6 +196,46 @@ export const childDefinition2 = {
   filterFields: [
     establishmentIdFilterInteractiveFalse,
     establishmentIdFilter,
+    {
+      ...estIdAutocompleteFilter,
+      name: 'est_id_autocomplete_child_2',
+      display: 'Est Autocomplete Child 2',
+    },
+    {
+      ...estIdAutocompleteInteractiveFilter,
+      name: 'est_id_autocomplete_child_2',
+      display: 'Est Autocomplete Child 2',
+    },
+    {
+      ...estIdMultiselectFilter,
+      name: 'est_id_multiselect_child_2',
+      display: 'Est multiselect Child 2',
+    },
+    {
+      ...estIdMultiselectInteractiveFilter,
+      name: 'est_id_multiselect_child_2',
+      display: 'Est multiselect Child 2',
+    },
+    {
+      ...estIdRadioFilter,
+      name: 'est_id_radio_child_2',
+      display: 'Est radio Child 2',
+    },
+    {
+      ...estIdRadioInteractiveFilter,
+      name: 'est_id_radio_child_2',
+      display: 'Est radio Child 2',
+    },
+    {
+      ...estIdAutoMultiFilter,
+      name: 'est_id_automulti_child_2',
+      display: 'Est automulti Child 2',
+    },
+    {
+      ...estIdAutoMultiInteractiveFilter,
+      name: 'est_id_automulti_child_2',
+      display: 'Est automulti Child 2',
+    },
     {
       ...dateRangeFilter,
       filter: {
@@ -189,6 +313,14 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   filterFields: [
     establishmentIdFilter,
     establishmentIdFilterInteractiveFalse,
+    estIdAutocompleteFilter,
+    estIdAutocompleteInteractiveFilter,
+    estIdMultiselectFilter,
+    estIdMultiselectInteractiveFilter,
+    estIdRadioFilter,
+    estIdRadioInteractiveFilter,
+    estIdAutoMultiFilter,
+    estIdAutoMultiInteractiveFilter,
     dateRangeFilter,
     dateRangeFilterInteractiveFalse,
   ],

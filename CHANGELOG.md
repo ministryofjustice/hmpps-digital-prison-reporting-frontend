@@ -1,5 +1,9 @@
 Below you can find the changes included in each release.
 
+## 9.20.3
+
+- Bugfix: Error when sorting sections containing numbers
+
 ## 9.20.2
 
 - Add blacklist for sentry errors

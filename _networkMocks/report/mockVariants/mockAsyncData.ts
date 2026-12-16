@@ -9,6 +9,7 @@ export const createMockData = (amount: number) => {
         // field3: index % 2 ? '2003-02-01T01:00' : '2005-02-01T01:00',
         section1: index % 2 ? 'Two' : 'One',
         section2: index % 3 ? 'B' : 'A',
+        section3: index % 3 ? 2.3 : 1.7,
       }
     })
 }
@@ -37,4 +38,5 @@ const mockDataItem = {
     'The awesome yellow planet of Tatooine emerges from a total eclipse, her two moons glowing against the darkness.',
   section1: 'One',
   section2: 'A',
+  section3: 1.7,
 }

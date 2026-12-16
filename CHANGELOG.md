@@ -1,5 +1,9 @@
 Below you can find the changes included in each release.
 
+## 9.21.1
+
+- Hide owner and author metadata from chart details
+
 ## 9.21.0
 
 ### Parent-child dashboards filtering

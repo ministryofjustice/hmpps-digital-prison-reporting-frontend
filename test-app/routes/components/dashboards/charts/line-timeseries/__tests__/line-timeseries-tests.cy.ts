@@ -63,7 +63,7 @@ context('Dashboard visualisation: line timeseries chart', () => {
         cy.findAllByRole('heading', { level: 3 }).should('have.length', 3)
 
         cy.findByLabelText(/Missing MetricOne timeseries chart/).within(() => {
-          checkChartDetails(['Owner', 'Author', 'Values for'], ['Bruce Wayne', 'Alfred Pennyworth', 'Jan 25'])
+          checkChartDetails(['Values for'], ['Jan 25'])
           cy.findByRole('tab', { name: /Table/ }).click()
           cy.findByLabelText(/Table.*/i).within(() => {
             cy.findByRole('table').within(() => {

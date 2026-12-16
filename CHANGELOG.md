@@ -1,5 +1,13 @@
 Below you can find the changes included in each release.
 
+## 9.21.0
+
+### Parent-child dashboards filtering
+
+- Filters can now be applied across parent-child dashboards.
+- Filters are combined into a single panel and applied to their relevant datasets.
+- Shared filters are merged, with validation to ensure compatible configurations.
+
 ## 9.20.3
 
 - Bugfix: Error when sorting sections containing numbers

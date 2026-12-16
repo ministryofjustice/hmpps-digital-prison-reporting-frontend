@@ -1,9 +1,9 @@
 import {
+  checkA11y,
   executeReportStubs,
   requestReportByNameAndDescription,
-  stubBaseTasks,
   startReportRequest,
-  checkA11y,
+  stubBaseTasks,
 } from '../../../../../../../../cypress-tests/cypressUtils'
 
 context('Viewing a report', () => {
@@ -33,36 +33,36 @@ context('Viewing a report', () => {
         cy.findAllByRole('heading', { name: /First.*Second/ }).should('have.length', 4)
 
         // Test headings exist
-        cy.findByRole('heading', { name: /First: One, Second: A 4 results/ })
+        cy.findByRole('heading', { name: /First: One, Second: A, Third: 1.7 4 results/ })
           .should('be.visible')
           .scrollIntoView()
-        cy.findByRole('heading', { name: /First: One, Second: B 6 results/ })
+        cy.findByRole('heading', { name: /First: One, Second: B, Third: 2.3 6 results/ })
           .should('be.visible')
           .scrollIntoView()
-        cy.findByRole('heading', { name: /First: Two, Second: A 3 results/ })
+        cy.findByRole('heading', { name: /First: Two, Second: A, Third: 1.7 3 results/ })
           .should('be.visible')
           .scrollIntoView()
-        cy.findByRole('heading', { name: /First: Two, Second: B 7 results/ })
+        cy.findByRole('heading', { name: /First: Two, Second: B, Third: 2.3 7 results/ })
           .should('be.visible')
           .scrollIntoView()
 
         // Test they only include 1 table per section
-        cy.findAllByLabelText(/First: One, Second: A 4 results/)
+        cy.findAllByLabelText(/First: One, Second: A, Third: 1.7 4 results/)
           .eq(1)
           .within(() => {
             cy.findAllByRole('table').should('have.length', 1)
           })
-        cy.findAllByLabelText(/First: One, Second: B 6 results/)
+        cy.findAllByLabelText(/First: One, Second: B, Third: 2.3 6 results/)
           .eq(1)
           .within(() => {
             cy.findAllByRole('table').should('have.length', 1)
           })
-        cy.findAllByLabelText(/First: Two, Second: A 3 results/)
+        cy.findAllByLabelText(/First: Two, Second: A, Third: 1.7 3 results/)
           .eq(1)
           .within(() => {
             cy.findAllByRole('table').should('have.length', 1)
           })
-        cy.findAllByLabelText(/First: Two, Second: B 7 results/)
+        cy.findAllByLabelText(/First: Two, Second: B, Third: 2.3 7 results/)
           .eq(1)
           .within(() => {
             cy.findAllByRole('table').should('have.length', 1)
@@ -86,16 +86,16 @@ context('Viewing a report', () => {
           .each((heading, index) => {
             switch (index) {
               case 0:
-                cy.wrap(heading).contains('First: Two, Second: B 7 results')
+                cy.wrap(heading).contains('First: Two, Second: B, Third: 2.3 7 results')
                 break
               case 1:
-                cy.wrap(heading).contains('First: Two, Second: A 3 results')
+                cy.wrap(heading).contains('First: Two, Second: A, Third: 1.7 3 results')
                 break
               case 2:
-                cy.wrap(heading).contains('First: One, Second: B 6 results')
+                cy.wrap(heading).contains('First: One, Second: B, Third: 2.3 6 results')
                 break
               case 3:
-                cy.wrap(heading).contains('First: One, Second: A 4 results')
+                cy.wrap(heading).contains('First: One, Second: A, Third: 1.7 4 results')
                 break
               default:
                 break
@@ -120,16 +120,16 @@ context('Viewing a report', () => {
           .each((heading, index) => {
             switch (index) {
               case 0:
-                cy.wrap(heading).contains('First: One, Second: A 4 results')
+                cy.wrap(heading).contains('First: One, Second: A, Third: 1.7 4 results')
                 break
               case 1:
-                cy.wrap(heading).contains('First: One, Second: B 6 results')
+                cy.wrap(heading).contains('First: One, Second: B, Third: 2.3 6 results')
                 break
               case 2:
-                cy.wrap(heading).contains('First: Two, Second: A 3 results')
+                cy.wrap(heading).contains('First: Two, Second: A, Third: 1.7 3 results')
                 break
               case 3:
-                cy.wrap(heading).contains('First: Two, Second: B 7 results')
+                cy.wrap(heading).contains('First: Two, Second: B, Third: 2.3 7 results')
                 break
               default:
                 break
@@ -154,16 +154,16 @@ context('Viewing a report', () => {
           .each((heading, index) => {
             switch (index) {
               case 0:
-                cy.wrap(heading).contains('First: Two, Second: B 7 results')
+                cy.wrap(heading).contains('First: Two, Second: B, Third: 2.3 7 results')
                 break
               case 1:
-                cy.wrap(heading).contains('First: One, Second: B 6 results')
+                cy.wrap(heading).contains('First: One, Second: B, Third: 2.3 6 results')
                 break
               case 2:
-                cy.wrap(heading).contains('First: Two, Second: A 3 results')
+                cy.wrap(heading).contains('First: Two, Second: A, Third: 1.7 3 results')
                 break
               case 3:
-                cy.wrap(heading).contains('First: One, Second: A 4 results')
+                cy.wrap(heading).contains('First: One, Second: A, Third: 1.7 4 results')
                 break
               default:
                 break
@@ -188,16 +188,84 @@ context('Viewing a report', () => {
           .each((heading, index) => {
             switch (index) {
               case 0:
-                cy.wrap(heading).contains('First: One, Second: A 4 results')
+                cy.wrap(heading).contains('First: One, Second: A, Third: 1.7 4 results')
                 break
               case 1:
-                cy.wrap(heading).contains('First: Two, Second: A 3 results')
+                cy.wrap(heading).contains('First: Two, Second: A, Third: 1.7 3 results')
                 break
               case 2:
-                cy.wrap(heading).contains('First: One, Second: B 6 results')
+                cy.wrap(heading).contains('First: One, Second: B, Third: 2.3 6 results')
                 break
               case 3:
-                cy.wrap(heading).contains('First: Two, Second: B 7 results')
+                cy.wrap(heading).contains('First: Two, Second: B, Third: 2.3 7 results')
+                break
+              default:
+                break
+            }
+          })
+      })
+
+      it('should sort the sections correctly - Third/Desc', () => {
+        cy.visit(path)
+        startReportRequest(listSectionReport)
+        cy.findByRole('group', { name: /Column/ })
+          .findByRole('radio', { name: 'Third' })
+          .check()
+        cy.findByRole('group', { name: /Direction/ })
+          .findByRole('radio', { name: 'Descending' })
+          .check()
+        cy.findByRole('button', { name: /Request/ }).click()
+
+        cy.findByRole('heading', { level: 1, name: /List-section/ })
+        cy.findAllByRole('heading', { name: /First.*Third/ })
+          .should('have.length', 4)
+          .each((heading, index) => {
+            switch (index) {
+              case 0:
+                cy.wrap(heading).contains('First: Two, Second: B, Third: 2.3')
+                break
+              case 1:
+                cy.wrap(heading).contains('First: One, Second: B, Third: 2.3')
+                break
+              case 2:
+                cy.wrap(heading).contains('First: Two, Second: A, Third: 1.7')
+                break
+              case 3:
+                cy.wrap(heading).contains('First: One, Second: A, Third: 1.7')
+                break
+              default:
+                break
+            }
+          })
+      })
+
+      it('should sort the sections correctly - Third/Asc', () => {
+        cy.visit(path)
+        startReportRequest(listSectionReport)
+        cy.findByRole('group', { name: /Column/ })
+          .findByRole('radio', { name: 'Third' })
+          .check()
+        cy.findByRole('group', { name: /Direction/ })
+          .findByRole('radio', { name: 'Ascending' })
+          .check()
+        cy.findByRole('button', { name: /Request/ }).click()
+
+        cy.findByRole('heading', { level: 1, name: /List-section/ })
+        cy.findAllByRole('heading', { name: /First.*Third/ })
+          .should('have.length', 4)
+          .each((heading, index) => {
+            switch (index) {
+              case 0:
+                cy.wrap(heading).contains('First: One, Second: A, Third: 1.7')
+                break
+              case 1:
+                cy.wrap(heading).contains('First: Two, Second: A, Third: 1.7')
+                break
+              case 2:
+                cy.wrap(heading).contains('First: One, Second: B, Third: 2.3')
+                break
+              case 3:
+                cy.wrap(heading).contains('First: Two, Second: B, Third: 2.3')
                 break
               default:
                 break
@@ -216,60 +284,60 @@ context('Viewing a report', () => {
           .check()
         cy.findByRole('button', { name: /Request/ }).click()
 
-        cy.findAllByLabelText(/First: Two, Second: B 7 results/)
+        cy.findAllByLabelText(/First: Two, Second: B, Third: 2.3 7 results/)
           .eq(0)
           .should('be.visible')
           .within(() => {
             cy.findAllByRole('link', { name: /Next/ }).click()
           })
 
-        cy.findByRole('heading', { name: /First: Two, Second: B 7 results/ }).should('not.be.visible')
-        cy.findByRole('heading', { name: /First: Two, Second: A 3 results/ }).should('be.visible')
+        cy.findByRole('heading', { name: /First: Two, Second: B, Third: 2.3 7 results/ }).should('not.be.visible')
+        cy.findByRole('heading', { name: /First: Two, Second: A, Third: 1.7 3 results/ }).should('be.visible')
 
-        cy.findAllByLabelText(/First: Two, Second: A 3 results/)
+        cy.findAllByLabelText(/First: Two, Second: A, Third: 1.7 3 results/)
           .eq(0)
           .should('be.visible')
           .within(() => {
             cy.findAllByRole('link', { name: /Next/ }).click()
           })
 
-        cy.findByRole('heading', { name: /First: Two, Second: A 3 results/ }).should('not.be.visible')
-        cy.findByRole('heading', { name: /First: One, Second: B 6 results/ }).should('be.visible')
+        cy.findByRole('heading', { name: /First: Two, Second: A, Third: 1.7 3 results/ }).should('not.be.visible')
+        cy.findByRole('heading', { name: /First: One, Second: B, Third: 2.3 6 results/ }).should('be.visible')
 
-        cy.findAllByLabelText(/First: One, Second: B 6 results/)
+        cy.findAllByLabelText(/First: One, Second: B, Third: 2.3 6 results/)
           .eq(0)
           .should('be.visible')
           .within(() => {
             cy.findAllByRole('link', { name: /Prev/ }).click()
           })
 
-        cy.findByRole('heading', { name: /First: Two, Second: A 3 results/ }).should('be.visible')
+        cy.findByRole('heading', { name: /First: Two, Second: A, Third: 1.7 3 results/ }).should('be.visible')
 
-        cy.findAllByLabelText(/First: Two, Second: A 3 results/)
+        cy.findAllByLabelText(/First: Two, Second: A, Third: 1.7 3 results/)
           .eq(0)
           .should('be.visible')
           .within(() => {
             cy.findAllByRole('link', { name: /Prev/ }).click()
           })
 
-        cy.findByRole('heading', { name: /First: Two, Second: B 7 results/ }).should('be.visible')
+        cy.findByRole('heading', { name: /First: Two, Second: B, Third: 2.3 7 results/ }).should('be.visible')
 
-        cy.findAllByLabelText(/First: Two, Second: B 7 results/)
+        cy.findAllByLabelText(/First: Two, Second: B, Third: 2.3 7 results/)
           .eq(0)
           .within(() => {
             cy.findAllByRole('link', { name: /Go to End/ }).click()
           })
 
-        cy.findByRole('heading', { name: /First: One, Second: A 4 results/ }).should('be.visible')
+        cy.findByRole('heading', { name: /First: One, Second: A, Third: 1.7 4 results/ }).should('be.visible')
 
-        cy.findAllByLabelText(/First: Two, Second: B 7 results/)
+        cy.findAllByLabelText(/First: Two, Second: B, Third: 2.3 7 results/)
           .eq(0)
           .within(() => {
             cy.findAllByRole('link', { name: /Return to Top/ }).click()
           })
 
-        cy.findByRole('heading', { name: /First: Two, Second: B 7 results/ }).should('be.visible')
-        cy.findByRole('heading', { name: /First: One, Second: A 4 results/ }).should('not.be.visible')
+        cy.findByRole('heading', { name: /First: Two, Second: B, Third: 2.3 7 results/ }).should('be.visible')
+        cy.findByRole('heading', { name: /First: One, Second: A, Third: 1.7 4 results/ }).should('not.be.visible')
       })
     })
 
@@ -299,52 +367,52 @@ context('Viewing a report', () => {
         cy.findAllByRole('heading', { name: /First.*Second/ }).should('have.length', 6)
 
         // Test headings exist
-        cy.findByRole('heading', { name: /First: 01\/03\/26, Second: B 4 results/ })
+        cy.findByRole('heading', { name: /First: 01\/03\/26, Second: B, Third: 2.3 4 results/ })
           .should('be.visible')
           .scrollIntoView()
-        cy.findByRole('heading', { name: /First: 01\/03\/26, Second: A 3 results/ })
+        cy.findByRole('heading', { name: /First: 01\/03\/26, Second: A, Third: 1.7 3 results/ })
           .should('be.visible')
           .scrollIntoView()
-        cy.findByRole('heading', { name: /First: 02\/02\/26, Second: B 3 results/ })
+        cy.findByRole('heading', { name: /First: 02\/02\/26, Second: B, Third: 2.3 3 results/ })
           .should('be.visible')
           .scrollIntoView()
-        cy.findByRole('heading', { name: /First: 02\/02\/26, Second: A 2 results/ })
+        cy.findByRole('heading', { name: /First: 02\/02\/26, Second: A, Third: 1.7 2 results/ })
           .should('be.visible')
           .scrollIntoView()
-        cy.findByRole('heading', { name: /First: 03\/01\/26, Second: B 3 results/ })
+        cy.findByRole('heading', { name: /First: 03\/01\/26, Second: B, Third: 2.3 3 results/ })
           .should('be.visible')
           .scrollIntoView()
-        cy.findByRole('heading', { name: /First: 03\/01\/26, Second: A 2 results/ })
+        cy.findByRole('heading', { name: /First: 03\/01\/26, Second: A, Third: 1.7 2 results/ })
           .should('be.visible')
           .scrollIntoView()
 
         // Test they only include 1 table per section
-        cy.findAllByLabelText(/First: 01\/03\/26, Second: B 4 results/)
+        cy.findAllByLabelText(/First: 01\/03\/26, Second: B, Third: 2.3 4 results/)
           .eq(1)
           .within(() => {
             cy.findAllByRole('table').should('have.length', 1)
           })
-        cy.findAllByLabelText(/First: 01\/03\/26, Second: A 3 results/)
+        cy.findAllByLabelText(/First: 01\/03\/26, Second: A, Third: 1.7 3 results/)
           .eq(1)
           .within(() => {
             cy.findAllByRole('table').should('have.length', 1)
           })
-        cy.findAllByLabelText(/First: 02\/02\/26, Second: B 3 results/)
+        cy.findAllByLabelText(/First: 02\/02\/26, Second: B, Third: 2.3 3 results/)
           .eq(1)
           .within(() => {
             cy.findAllByRole('table').should('have.length', 1)
           })
-        cy.findAllByLabelText(/First: 02\/02\/26, Second: A 2 results/)
+        cy.findAllByLabelText(/First: 02\/02\/26, Second: A, Third: 1.7 2 results/)
           .eq(1)
           .within(() => {
             cy.findAllByRole('table').should('have.length', 1)
           })
-        cy.findAllByLabelText(/First: 03\/01\/26, Second: B 3 results/)
+        cy.findAllByLabelText(/First: 03\/01\/26, Second: B, Third: 2.3 3 results/)
           .eq(1)
           .within(() => {
             cy.findAllByRole('table').should('have.length', 1)
           })
-        cy.findAllByLabelText(/First: 03\/01\/26, Second: A 2 results/)
+        cy.findAllByLabelText(/First: 03\/01\/26, Second: A, Third: 1.7 2 results/)
           .eq(1)
           .within(() => {
             cy.findAllByRole('table').should('have.length', 1)
@@ -368,22 +436,22 @@ context('Viewing a report', () => {
           .each((heading, index) => {
             switch (index) {
               case 0:
-                cy.wrap(heading).contains('First: 01/03/26, Second: B 4 results')
+                cy.wrap(heading).contains('First: 01/03/26, Second: B, Third: 2.3 4 results')
                 break
               case 1:
-                cy.wrap(heading).contains('First: 01/03/26, Second: A 3 results')
+                cy.wrap(heading).contains('First: 01/03/26, Second: A, Third: 1.7 3 results')
                 break
               case 2:
-                cy.wrap(heading).contains('First: 02/02/26, Second: B 3 results')
+                cy.wrap(heading).contains('First: 02/02/26, Second: B, Third: 2.3 3 results')
                 break
               case 3:
-                cy.wrap(heading).contains('First: 02/02/26, Second: A 2 results')
+                cy.wrap(heading).contains('First: 02/02/26, Second: A, Third: 1.7 2 results')
                 break
               case 4:
-                cy.wrap(heading).contains('First: 03/01/26, Second: B 3 results')
+                cy.wrap(heading).contains('First: 03/01/26, Second: B, Third: 2.3 3 results')
                 break
               case 5:
-                cy.wrap(heading).contains('First: 03/01/26, Second: A 2 results')
+                cy.wrap(heading).contains('First: 03/01/26, Second: A, Third: 1.7 2 results')
                 break
               default:
                 break
@@ -408,22 +476,22 @@ context('Viewing a report', () => {
           .each((heading, index) => {
             switch (index) {
               case 0:
-                cy.wrap(heading).contains('First: 03/01/26, Second: A 2 results')
+                cy.wrap(heading).contains('First: 03/01/26, Second: A, Third: 1.7 2 results')
                 break
               case 1:
-                cy.wrap(heading).contains('First: 03/01/26, Second: B 3 results')
+                cy.wrap(heading).contains('First: 03/01/26, Second: B, Third: 2.3 3 results')
                 break
               case 2:
-                cy.wrap(heading).contains('First: 02/02/26, Second: A 2 results')
+                cy.wrap(heading).contains('First: 02/02/26, Second: A, Third: 1.7 2 results')
                 break
               case 3:
-                cy.wrap(heading).contains('First: 02/02/26, Second: B 3 results')
+                cy.wrap(heading).contains('First: 02/02/26, Second: B, Third: 2.3 3 results')
                 break
               case 4:
-                cy.wrap(heading).contains('First: 01/03/26, Second: A 3 results')
+                cy.wrap(heading).contains('First: 01/03/26, Second: A, Third: 1.7 3 results')
                 break
               case 5:
-                cy.wrap(heading).contains('First: 01/03/26, Second: B 4 results')
+                cy.wrap(heading).contains('First: 01/03/26, Second: B, Third: 2.3 4 results')
                 break
               default:
                 break
@@ -448,22 +516,22 @@ context('Viewing a report', () => {
           .each((heading, index) => {
             switch (index) {
               case 0:
-                cy.wrap(heading).contains('First: 01/03/26, Second: B 4 results')
+                cy.wrap(heading).contains('First: 01/03/26, Second: B, Third: 2.3 4 results')
                 break
               case 1:
-                cy.wrap(heading).contains('First: 02/02/26, Second: B 3 results')
+                cy.wrap(heading).contains('First: 02/02/26, Second: B, Third: 2.3 3 results')
                 break
               case 2:
-                cy.wrap(heading).contains('First: 03/01/26, Second: B 3 results')
+                cy.wrap(heading).contains('First: 03/01/26, Second: B, Third: 2.3 3 results')
                 break
               case 3:
-                cy.wrap(heading).contains('First: 01/03/26, Second: A 3 results')
+                cy.wrap(heading).contains('First: 01/03/26, Second: A, Third: 1.7 3 results')
                 break
               case 4:
-                cy.wrap(heading).contains('First: 02/02/26, Second: A 2 results')
+                cy.wrap(heading).contains('First: 02/02/26, Second: A, Third: 1.7 2 results')
                 break
               case 5:
-                cy.wrap(heading).contains('First: 03/01/26, Second: A 2 results')
+                cy.wrap(heading).contains('First: 03/01/26, Second: A, Third: 1.7 2 results')
                 break
               default:
                 break
@@ -488,22 +556,22 @@ context('Viewing a report', () => {
           .each((heading, index) => {
             switch (index) {
               case 0:
-                cy.wrap(heading).contains('First: 03/01/26, Second: A 2 results')
+                cy.wrap(heading).contains('First: 03/01/26, Second: A, Third: 1.7 2 results')
                 break
               case 1:
-                cy.wrap(heading).contains('First: 02/02/26, Second: A 2 results')
+                cy.wrap(heading).contains('First: 02/02/26, Second: A, Third: 1.7 2 results')
                 break
               case 2:
-                cy.wrap(heading).contains('First: 01/03/26, Second: A 3 results')
+                cy.wrap(heading).contains('First: 01/03/26, Second: A, Third: 1.7 3 results')
                 break
               case 3:
-                cy.wrap(heading).contains('First: 03/01/26, Second: B 3 results')
+                cy.wrap(heading).contains('First: 03/01/26, Second: B, Third: 2.3 3 results')
                 break
               case 4:
-                cy.wrap(heading).contains('First: 02/02/26, Second: B 3 results')
+                cy.wrap(heading).contains('First: 02/02/26, Second: B, Third: 2.3 3 results')
                 break
               case 5:
-                cy.wrap(heading).contains('First: 01/03/26, Second: B 4 results')
+                cy.wrap(heading).contains('First: 01/03/26, Second: B, Third: 2.3 4 results')
                 break
               default:
                 break
@@ -547,7 +615,7 @@ context('Viewing a report', () => {
       })
 
       it('should show the correct section headers when the columns are toggled off', () => {
-        cy.findAllByLabelText(/First: Two, Second: B/)
+        cy.findAllByLabelText(/First: Two, Second: B, Third: 2.3/)
           .eq(1)
           .within(() => {
             cy.findByRole('table').within(() => {
@@ -572,7 +640,7 @@ context('Viewing a report', () => {
         cy.findByRole('button', { name: 'Apply columns' }).click()
 
         // Validate the section heading hasn't changed and check visible cols
-        cy.findAllByLabelText(/First: Two, Second: B/)
+        cy.findAllByLabelText(/First: Two, Second: B, Third: 2.3/)
           .eq(1)
           .within(() => {
             cy.findByRole('table').within(() => {
@@ -597,7 +665,7 @@ context('Viewing a report', () => {
         cy.findByRole('button', { name: 'Apply columns' }).click()
 
         // Re-validate the section heading hasn't changed and check visible cols
-        cy.findAllByLabelText(/First: Two, Second: B/)
+        cy.findAllByLabelText(/First: Two, Second: B, Third: 2.3/)
           .eq(1)
           .within(() => {
             cy.findByRole('table').within(() => {

@@ -37,6 +37,36 @@ Dates must use these formats regardless of how they are intended to be displayed
 
 For example, a monthly date should be returned as `2024-01`, not `Jan 2024` or `01/2024`.
 
+### Formatting dates in dataset definitions
+
+When authoring a dataset definition, use the `format_date()` function to convert date values into the required format.
+
+The following formats must be used:
+
+| Granularity | Formula | Example output |
+|---|---|---|
+| Daily | `format_date(${ts}, 'yyyy-MM-dd')` | `2024-01-18` |
+| Monthly | `format_date(${ts}, 'yyyy-MM')` | `2024-01` |
+| Annual | `format_date(${ts}, 'yyyy')` | `2024` |
+
+For example, a daily time-series field should use:
+
+```json
+{
+  "formula": "format_date(${ts}, 'yyyy-MM-dd')"
+}
+```
+
+**Important:** The format strings are case-sensitive.
+
+Use lowercase `yyyy` for the year, uppercase `MM` for the month and lowercase `dd` for the day.
+
+Using uppercase `DD` can produce unexpected results, such as `2026-10-41`, because it may be interpreted as the day of the year rather than the day of the month.
+
+Always use the formats shown above to ensure the frontend receives valid date values.
+
+The dataset should return dates in the required format, allowing the frontend to handle their presentation.
+
 ### How dates are displayed
 
 The frontend automatically formats dates for presentation.

@@ -4,7 +4,7 @@ type FilterField = components['schemas']['FieldDefinition']
 
 export const establishmentIdFilter: FilterField = {
   header: false,
-  name: 'establishment_id',
+  name: 'establishment_id_interactive',
   display: 'Establishment ID',
   filter: {
     type: 'Select',
@@ -29,6 +29,7 @@ export const establishmentIdFilter: FilterField = {
     ],
     dynamicOptions: {},
     interactive: true,
+    defaultValue: 'ABC',
   },
   sortable: false,
   defaultsort: false,
@@ -181,5 +182,43 @@ export const granularDateRangeFilter: FilterField = {
     mandatory: true,
     defaultGranularity: 'monthly',
     interactive: true,
+  },
+}
+
+export const dateRangeFilter: FilterField = {
+  calculated: false,
+  defaultsort: false,
+  header: false,
+  name: 'dateInteractive',
+  display: 'Date',
+  sortable: false,
+  visible: true,
+  type: 'date',
+  mandatory: false,
+  fieldSource: 'specfield',
+  filter: {
+    type: 'daterange',
+    defaultValue: '2003-02-01 - 2006-05-04',
+    mandatory: true,
+    interactive: true,
+  },
+}
+
+export const dateRangeFilterInteractiveFalse: FilterField = {
+  calculated: false,
+  defaultsort: false,
+  header: false,
+  name: 'date',
+  display: 'Date',
+  sortable: false,
+  visible: true,
+  type: 'date',
+  mandatory: false,
+  fieldSource: 'specfield',
+  filter: {
+    type: 'daterange',
+    defaultValue: '2003-02-01 - 2006-05-04',
+    mandatory: true,
+    interactive: false,
   },
 }

@@ -3,6 +3,7 @@ import { Services } from '../../../types/Services'
 import LocalsHelper from '../../../utils/localsHelper'
 import { getActiveJourneyValue } from '../../../utils/sessionHelper'
 import DownloadUtils from './utils'
+import { ViewReportRouteParams } from '../view-report/types'
 
 class DownloadReportController {
   layoutPath: string
@@ -16,7 +17,7 @@ class DownloadReportController {
 
   POST: RequestHandler = async (req, res) => {
     const { dprUser } = LocalsHelper.getValues(res)
-    const { reportId, id, tableId } = req.params as { reportId: string; id: string; tableId?: string }
+    const { reportId, id, tableId } = req.params as ViewReportRouteParams
 
     const sessionKey = tableId ? { reportId, id, tableId } : { reportId, id }
     const currentReportSearch = getActiveJourneyValue(req, sessionKey, 'currentReportSearch')

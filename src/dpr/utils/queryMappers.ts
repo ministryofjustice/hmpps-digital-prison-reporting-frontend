@@ -1,3 +1,5 @@
+import type { ParsedQs } from 'qs'
+import { FilterFieldWithVariant } from '../components/_dashboards/dashboard-filters/utils'
 import { components } from '../types/api'
 import { uiDateToApi } from './dateHelper'
 import { getFieldsWithInteractiveFilters, getFieldsWithPrerequestFilters } from './definitionUtils'
@@ -16,19 +18,22 @@ import { getFieldsWithInteractiveFilters, getFieldsWithPrerequestFilters } from 
  * @returns An array of strings representing the normalized parameter.
  */
 export const normalizeQueryStringArray = (
-  queryParamValue: string[] | string | Record<string, string> | undefined,
+  queryParamValue: string[] | string | ParsedQs | undefined,
 ): string[] | undefined => {
   if (queryParamValue == null) return undefined
 
   if (Array.isArray(queryParamValue)) return queryParamValue
 
   if (typeof queryParamValue === 'object') {
-    const obj = queryParamValue as Record<string, string>
+    const obj = queryParamValue
+
     const numericKeys = Object.keys(obj)
       .filter(k => /^\d+$/.test(k))
       .sort((a, b) => Number(a) - Number(b))
 
-    return numericKeys.length > 0 ? numericKeys.map(k => obj[k]) : undefined
+    const values = numericKeys.map(k => obj[k]).filter((value): value is string => typeof value === 'string')
+
+    return values.length > 0 ? values : undefined
   }
 
   return typeof queryParamValue === 'string' ? [queryParamValue] : undefined
@@ -217,8 +222,8 @@ export const formBodyToQs = (body: Record<string, unknown>, exclude: Set<string>
 export const formBodyToQueryObject = (
   body: Record<string, unknown>,
   exclude: Set<string> = DEFAULT_EXCLUDED_KEYS,
-): Record<string, string> => {
-  return Object.entries(body).reduce<Record<string, string>>((acc, [key, value]) => {
+): ParsedQs => {
+  return Object.entries(body).reduce<ParsedQs>((acc, [key, value]) => {
     if (exclude.has(key)) return acc
     if (value === undefined || value === null || value === '') return acc
 
@@ -322,3 +327,36 @@ export const getSortingQs = (query: Record<string, string | string[]>) =>
   queryObjectToQs(
     Object.fromEntries(Object.entries(query).filter(([key]) => key === 'sortColumn' || key === 'sortedAsc')),
   )
+
+export const getParentParams = (
+  definition: components['schemas']['DashboardDefinition'],
+  fields: components['schemas']['FieldDefinition'][] | FilterFieldWithVariant[],
+  queryParams: ParsedQs,
+) => {
+  const parentFilterIds = new Set(
+    fields
+      .filter(field => !('variantId' in field) || field.variantId == null || field.variantId === definition.id)
+      .map(field => field.name),
+  )
+
+  return Object.fromEntries(Object.entries(queryParams).filter(([key]) => parentFilterIds.has(getFilterName(key))))
+}
+
+export const getChildQueryParams = (
+  childVariants: components['schemas']['DashboardDefinition'][],
+  fields: FilterFieldWithVariant[],
+  queryParams: ParsedQs,
+) => {
+  return (childVariants ?? []).map(child => {
+    const childFilterIds = new Set(
+      fields.filter(field => field.variantId == null || field.variantId === child.id).map(field => field.name),
+    )
+
+    return {
+      variantId: child.id,
+      query: Object.fromEntries(Object.entries(queryParams).filter(([key]) => childFilterIds.has(getFilterName(key)))),
+    }
+  })
+}
+
+const getFilterName = (key: string) => key.replace(/^filters\./, '').replace(/\.[^.]+$/, '')

@@ -2,6 +2,7 @@ import { Request, Response } from 'express'
 import { BookmarkService } from '../../services'
 import { getActiveJourneyValue } from '../../utils/sessionHelper'
 import { getRouteLocals } from '../../utils/localsHelper'
+import { RequestReportRouteParam } from 'src/dpr/routes/journeys/request-report/types'
 
 const setUpBookmark = (
   res: Response,
@@ -14,7 +15,7 @@ const setUpBookmark = (
   let linkText = 'Add bookmark'
   let linkType = 'add'
 
-  const { id, reportId } = req.params as Record<string, string>
+  const { id, reportId } = req.params as RequestReportRouteParam
   const currentUrl = req.originalUrl || '/'
   const { bookmarkActionEndpoint } = getRouteLocals(res)
 

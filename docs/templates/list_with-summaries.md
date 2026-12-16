@@ -1,5 +1,5 @@
 ---
-layout: layouts/get-started.njk
+layout: layouts/reports.njk
 title: List, with summaries
 subsection: Example Reports
 ---

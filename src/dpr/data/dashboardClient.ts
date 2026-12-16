@@ -4,6 +4,7 @@ import Dict = NodeJS.Dict
 import { ApiConfig } from './types'
 import { components } from '../types/api'
 import { DashboardDataResponse } from '../types/Metrics'
+import type { ParsedQs } from 'qs'
 
 class DashboardClient {
   restClient: RestClient
@@ -32,12 +33,7 @@ class DashboardClient {
       .then(response => <components['schemas']['DashboardDefinition']>response)
   }
 
-  requestAsyncDashboard(
-    token: string,
-    reportId: string,
-    dashboardId: string,
-    query: Record<string, string | boolean | number>,
-  ): Promise<Dict<string>> {
+  requestAsyncDashboard(token: string, reportId: string, dashboardId: string, query: ParsedQs): Promise<Dict<string>> {
     this.logInfo('Request dashboard:', { reportId, dashboardId })
 
     return this.restClient

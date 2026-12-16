@@ -8,6 +8,7 @@ import LocalsHelper from '../../../utils/localsHelper'
 import logger from '../../../utils/logger'
 import { qsToQueryObject } from '../../../utils/queryMappers'
 import { getActiveJourneyValue } from '../../../utils/sessionHelper'
+import { ViewReportRouteParams } from '../view-report/types'
 
 /**
  * Streams the download for an Async repoort
@@ -81,7 +82,7 @@ const streamDownloadSyncData = async (args: {
  * }
  */
 export const downloadReport = async ({ req, services, res }: { req: Request; services: Services; res: Response }) => {
-  const { reportId, id, tableId } = req.params as { reportId: string; id: string; tableId?: string }
+  const { reportId, id, tableId } = req.params as ViewReportRouteParams
   const { token } = LocalsHelper.getValues(res)
 
   // Sent by the format button the user pressed. Narrowed to a known format because it
@@ -159,7 +160,7 @@ export const setUpDownload = (res: Response, req: Request): DownloadActionParams
  * @return {*}
  */
 const setQueryForDownload = (req: Request, definition: components['schemas']['SingleVariantReportDefinition']) => {
-  const { reportId, id, tableId } = req.params as { reportId: string; id: string; tableId?: string }
+  const { reportId, id, tableId } = req.params as ViewReportRouteParams
 
   const sessionKey = tableId ? { reportId, id, tableId } : { reportId, id }
   const currentReportSearch = getActiveJourneyValue(req, sessionKey, 'currentReportSearch') || ''

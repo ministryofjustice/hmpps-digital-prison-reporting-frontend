@@ -18,6 +18,7 @@ import { createQsFromSavedDefaults } from '../utils/Personalisation/personalisat
 import { components } from '../types/api'
 import SubscriptionStoreService from '../routes/journeys/my-reports/subscriptions/service'
 import { buildReportPageAction } from '../components/my-reports/my-reports-list-item/my-reports-list-item-actions/utils'
+import { RequestReportRouteParam } from '../routes/journeys/request-report/types'
 
 interface ActiveSessionArgs {
   services: Services
@@ -98,7 +99,7 @@ const buildDataConfiguration = async (req: Request, res: Response, services: Ser
   const fields =
     res.locals['fields'] ?? (await getDefinitionByType(reportType, services, token, reportId, id)).fields ?? []
 
-  const definitionDefaults = await setUpDefaultsFromDefinition(fields)
+  const definitionDefaults = await setUpDefaultsFromDefinition(fields, reportType)
 
   // -------------- Fetch Dynamic Values -------------------
   // values that are subject to change during the journey
@@ -154,7 +155,7 @@ const buildDataConfiguration = async (req: Request, res: Response, services: Ser
  * @return {*}
  */
 export const buildKeyVariants = (req: Request) => {
-  const { id, reportId } = req.params as Record<string, string>
+  const { id, reportId } = req.params as RequestReportRouteParam
   const { executionId, tableId } = req.params as Record<string, string | undefined>
 
   const baseKey = buildJourneyKey({ reportId, id })
@@ -227,10 +228,14 @@ const setUpReportUrls = (req: Request) => {
  * @param {ReportingService} service
  * @return {*}
  */
-const setUpDefaultsFromDefinition = async (fields: components['schemas']['FieldDefinition'][]) => {
+const setUpDefaultsFromDefinition = async (
+  fields: components['schemas']['FieldDefinition'][],
+  reportType: ReportType,
+) => {
   const filtersQueryStrings = getDefaultFiltersQueryString(fields)
-  const defaultColumnsSearch = getDefaultColumnsQueryString(fields)
-  const defaultSortQueryString = getDefaultSortQueryString(fields)
+
+  const defaultColumnsSearch = reportType === ReportType.DASHBOARD ? '' : getDefaultColumnsQueryString(fields)
+  const defaultSortQueryString = reportType === ReportType.DASHBOARD ? '' : getDefaultSortQueryString(fields)
 
   return {
     ...filtersQueryStrings,

@@ -1,3 +1,4 @@
+import type { ParsedQs } from 'qs'
 import Dict = NodeJS.Dict
 import DashboardClient from '../data/dashboardClient'
 import { components } from '../types/api'
@@ -21,7 +22,7 @@ class DashboardService {
     token: string,
     reportId: string,
     dashboardId: string,
-    query: Record<string, string | boolean | number>,
+    query: ParsedQs,
   ): Promise<Dict<string>> {
     return this.dashboardClient.requestAsyncDashboard(token, reportId, dashboardId, query)
   }

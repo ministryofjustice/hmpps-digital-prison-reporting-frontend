@@ -1,6 +1,6 @@
 ---
 layout: layouts/get-started.njk
-title: Asynchronous report requests
+title: Asynchronous requests
 subsection: Platform Concept
 ---
 

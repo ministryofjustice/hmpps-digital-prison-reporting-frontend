@@ -19,7 +19,7 @@ By completing this guide, your service will have access to the HMPPS Datahub Lib
 
 The library handles the underlying reporting processes, so your service does not need to implement this functionality itself.
 
-For details of the available endpoints, see the [reporting routes](/get-started/routes) section.
+For details of the available endpoints, see the [reporting routes](/concepts/routes) section.
 
 ## Pre-requisites
 
@@ -61,7 +61,7 @@ export default {
 }
 ```
 
-See <a href="/get-started/environments" target="_blank">HMPPS Datahub Environments</a> for API base urls
+See <a href="/concepts/environments" target="_blank">HMPPS Datahub Environments</a> for API base urls
 
 ### DPD retrieval interval
 
@@ -255,7 +255,7 @@ app.use(setupResources(services, 'path/to/layout.njk', env, config.dpr))
 
 # Initialise routes
 
-Import the async routes in to your `routes` file. See [reporting routes](/get-started/routes).
+Import the async routes in to your `routes` file. See [reporting routes](/concepts/routes).
 
 This setup is commonly done in the `server/routes/index.ts` file of the <a href="https://github.com/ministryofjustice/hmpps-template-typescript/blob/main/server/routes/index.ts" target="_blank">HMPPS template</a>
 
@@ -288,7 +288,7 @@ So mounting the HMPPS Datahub router at a nested path like `/my/nested/route` wi
 /my/nested/route/dpr/...
 ```
 
-See [reporting routes](/get-started/routes) to learn about the routes available to you.
+See [reporting routes](/concepts/routes) to learn about the routes available to you.
 
 ## Important: Route ordering matters for nested mount paths
 

@@ -84,8 +84,8 @@ The request type determines which routes are used and how the data is retrieved.
 
 For more information about the differences between these processes, see:
 
-- [Synchronous requests](/get-started/sync-requests)
-- [Asynchronous requests](/get-started/async-requests)
+- [Synchronous requests](./sync-requests)
+- [Asynchronous requests](./async-requests)
 
 ## Synchronous routes
 
@@ -209,7 +209,7 @@ The stored dataset remains available for 24 hours, after which the request expir
 
 For more information about the reporting processes and the underlying data architecture, see:
 
-- [Datasets and data flow](/get-started/datasets-and-workflow): How datasets are retrieved, prepared and used by reports and dashboards.
-- [Filtering](/get-started/filtering): How pre-filters and interactive filters work.
-- [Asynchronous requests](/get-started/async-requests): The asynchronous request lifecycle, including background processing and report expiry.
-- [Synchronous requests](/get-started/sync-requests): How synchronous requests retrieve data directly from master datasets.
+- [Datasets and data flow](./datasets-and-workflow): How datasets are retrieved, prepared and used by reports and dashboards.
+- [Filtering](./filtering): How pre-filters and interactive filters work.
+- [Asynchronous requests](./async-requests): The asynchronous request lifecycle, including background processing and report expiry.
+- [Synchronous requests](./sync-requests): How synchronous requests retrieve data directly from master datasets.

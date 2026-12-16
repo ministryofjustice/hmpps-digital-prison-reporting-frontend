@@ -90,7 +90,7 @@ Each time the report or dashboard is loaded, or an interactive filter is applied
 
 This means the data is retrieved each time it is needed, but it can also result in longer loading times when working with large datasets or complex queries.
 
-For more information, see [Synchronous requests](./synchronous-requests.md).
+For more information, see [Synchronous requests](./synchronous-requests).
 
 ### Asynchronous data retrieval
 
@@ -111,7 +111,7 @@ Subsequent interactions, such as applying interactive filters, use the stored da
 
 This avoids repeatedly querying the full master dataset and can significantly improve performance.
 
-For more information, see [Asynchronous requests](./asynchronous-requests.md).
+For more information, see [Asynchronous requests](./asynchronous-requests).
 
 ## Stored datasets and table IDs
 
@@ -175,7 +175,7 @@ Instead, they query the existing data source:
 
 This distinction is important because it affects both the data available for filtering and the time taken to retrieve results.
 
-For more information, see [Filtering](./filtering.md).
+For more information, see [Filtering](./filtering).
 
 ## Data freshness
 

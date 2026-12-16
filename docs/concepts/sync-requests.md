@@ -1,6 +1,6 @@
 ---
 layout: layouts/get-started.njk
-title: Synchronous report requests
+title: Synchronous requests
 subsection: Platform Concept
 ---
 

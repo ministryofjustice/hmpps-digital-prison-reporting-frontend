@@ -17,6 +17,15 @@ The routes are grouped into two main categories:
 
 For instructions on integrating these routes into your application, see the integration guide.
 
+### Contents
+
+- [Route parameters](#route-parameters)
+- [Managing reports](#managing-reports)
+- [Requesting and viewing reports](#requesting-and-viewing-reports)
+- [Synchronous routes](#synchronous-routes)
+- [Asynchronous routes](#asynchronous-routes)
+- [Further reading](#further-reading)
+
 ## Route parameters
 
 The reporting routes use the following parameters:

@@ -4,27 +4,49 @@ title: Filters
 subsection: Dashboards
 ---
 
+Dashboard filters allow users to control which data is displayed in a dashboard.
+
+Standard dashboards use filters defined on a single dataset, while parent-child dashboards can combine filters from multiple dashboard definitions into a shared interface.
+
+## Contents
+
+- [Defining dashboard filters](#defining-dashboard-filters)
+- [Filtering standard dashboards](#filtering-standard-dashboards)
+- [Parent-child dashboards](#parent-child-dashboards)
+
 ## Defining dashboard filters
 
 Dashboard filters are defined on the dataset within the data product definition.
 
-See the dataset filtering documentation for guidance on configuring filters.
+For general guidance on configuring filters, see the [Filter authoring guidance](/features/filtering/authoring-guidance).
+
+For an explanation of how pre-filters and interactive filters work, see [Filtering](/concepts/filtering).
+
+<hr class='dpr-docs-hr'/>
 
 ## Filtering standard dashboards
 
-Standard dashboards (those without parent-child relationships) support both pre-filters and interactive filters, allowing users to control which data is displayed.
+Standard dashboards use a single dashboard definition and dataset.
 
-Unlike parent-child dashboards, standard dashboards have a single dashboard definition, so there is no need to merge filters or determine which dashboard a filter belongs to.
+Filters work in the same way as they do for reports, with support for pre-filters and interactive filters.
+
+For more information about how filtering affects data retrieval, see [Filtering](/concepts/filtering).
+
+<hr class='dpr-docs-hr'/>
 
 ## Parent-child dashboards
 
-Parent-child dashboards allow filter definitions from multiple dashboard variants to be rendered in a single filter panel.
+Parent-child dashboards allow filters from multiple dashboard variants to be displayed together in a single filter panel.
 
-Although filters may be displayed together, each filter only affects the dataset that defined it. When filters are submitted, they are automatically routed to the appropriate dashboard variants before report execution.
+Each dashboard variant retains its own dataset. For more information, see [Datasets and data flow](/concepts/datasets-and-workflow).
 
-Shared filters are the exception to this rule. When multiple dashboard variants define the same filter, the filters are merged into a single shared filter. In this case, the filter value is applied to every dataset that participates in the merged filter.
+Although filters are displayed together, each filter only affects the dataset that defined it. When filters are submitted, their values are automatically routed to the appropriate dashboard variants.
 
-Authors can control whether filters are shared or remain separate by configuring their IDs. Shared filters must also have compatible configurations, including their types, default values and any type-specific settings.
+When multiple dashboard variants define compatible filters with the same ID, these filters are merged into a single shared filter. The selected value is then applied to every dataset participating in that shared filter.
+
+Authors can control whether filters are shared or remain separate by configuring their IDs.
+
+Shared filters must have compatible configurations, as explained in the sections below.
 
 ### Separate filters
 
@@ -230,7 +252,7 @@ For example:
 
 This will produce a validation error:
 
-```txt
+```js
 Cannot merge dashboard filters:
 - Filter 'date': default values do not match
 ```
@@ -308,7 +330,7 @@ This includes:
   "name": "status",
   "filter": {
     "type": "Select",
-    "staticOptions": [
+    "staticoptions": [
       { "name": "active", "display": "Active" },
       { "name": "inactive", "display": "Inactive" }
     ]
@@ -320,7 +342,7 @@ This includes:
   "name": "status",
   "filter": {
     "type": "Select",
-    "staticOptions": [
+    "staticoptions": [
       { "name": "active", "display": "Active" },
       { "name": "inactive", "display": "Inactive" }
     ]
@@ -336,7 +358,7 @@ If the options differ in name, display value or order, the filters cannot be mer
 
 The dashboard will fail validation:
 
-```txt
+```js
 Cannot merge dashboard filters:
 - Filter 'status': static options do not match
 ```
@@ -411,7 +433,7 @@ These ranges do not overlap, so there is no valid date range that can be applied
 
 The dashboard will fail validation:
 
-```txt
+```js
 Cannot merge dashboard filters:
 - Filter 'date': date ranges do not overlap (min: 2023-01-01, max: 2021-12-31)
 ```
@@ -471,7 +493,7 @@ The system collects all filter merge validation errors and reports them together
 
 For example:
 
-```txt
+```js
 Cannot merge dashboard filters:
 - Filter 'establishment': static options do not match
 - Filter 'date': default values do not match

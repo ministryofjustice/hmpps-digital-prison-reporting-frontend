@@ -51,7 +51,7 @@ The following formats must be used:
 
 For example, a daily time-series field should use:
 
-```json
+```js
 {
   "formula": "format_date(${ts}, 'yyyy-MM-dd')"
 }

@@ -11,7 +11,6 @@ The `boxplot` chart visualisation type represents data as a {type} chart visuali
 - [When to use](#when-to-use)
 - [How it works](#how-it-works)
 - [Definition](#definition)
-- [Data assumptions](#data-assumptions)
 - [Examples](#examples)
 
 <hr class='dpr-docs-hr'/>

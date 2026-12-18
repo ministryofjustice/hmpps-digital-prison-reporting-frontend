@@ -193,17 +193,27 @@ context('Inputs: multiselect', () => {
       cy.findByRole('heading', { level: 1, name: /Request report/ }).should('be.visible')
       cy.findByRole('link', { name: /View full list/ }).should('be.visible')
       cy.findByLabelText('Value 16').then($checkbox => {
-        cy.get(`label[for="${$checkbox.attr('id')}"]`).should('not.be.visible')
+        cy.get(`label[for="${$checkbox.attr('id')}"]`)
+          .isVisibleToUser()
+          .should('not.be.true')
       })
+
+      // checkbox should be visible for full list
       cy.findByRole('link', { name: /View full list/ }).click()
       cy.findByLabelText('Value 16').then($checkbox => {
-        cy.get(`label[for="${$checkbox.attr('id')}"]`).should('be.visible')
+        cy.get(`label[for="${$checkbox.attr('id')}"]`)
+          .isVisibleToUser()
+          .should('be.true')
       })
+
+      // checkbox should not be visible for partial list
       cy.findByRole('link', { name: /Hide full list/ })
         .should('be.visible')
         .click()
       cy.findByLabelText('Value 16').then($checkbox => {
-        cy.get(`label[for="${$checkbox.attr('id')}"]`).should('not.be.visible')
+        cy.get(`label[for="${$checkbox.attr('id')}"]`)
+          .isVisibleToUser()
+          .should('not.be.true')
       })
     })
 
@@ -214,15 +224,21 @@ context('Inputs: multiselect', () => {
         .contains(/Show filters/)
         .click()
 
+      // checkboxes should not be visible for partial list
       cy.findAllByRole('link', { name: /View full list/ }).should('have.length', 2)
 
       cy.findByLabelText('Value 16').then($checkbox => {
-        cy.get(`label[for="${$checkbox.attr('id')}"]`).should('not.be.visible')
+        cy.get(`label[for="${$checkbox.attr('id')}"]`)
+          .isVisibleToUser()
+          .should('not.be.true')
       })
       cy.findByLabelText('Value 4.16').then($checkbox => {
-        cy.get(`label[for="${$checkbox.attr('id')}"]`).should('not.be.visible')
+        cy.get(`label[for="${$checkbox.attr('id')}"]`)
+          .isVisibleToUser()
+          .should('not.be.true')
       })
 
+      // checkboxes should be visible for full list
       cy.findAllByRole('link', { name: /View full list/ })
         .eq(0)
         .click()
@@ -232,10 +248,14 @@ context('Inputs: multiselect', () => {
         .click()
 
       cy.findByLabelText('Value 16').then($checkbox => {
-        cy.get(`label[for="${$checkbox.attr('id')}"]`).should('be.visible')
+        cy.get(`label[for="${$checkbox.attr('id')}"]`)
+          .isVisibleToUser()
+          .should('be.true')
       })
       cy.findByLabelText('Value 4.16').then($checkbox => {
-        cy.get(`label[for="${$checkbox.attr('id')}"]`).should('be.visible')
+        cy.get(`label[for="${$checkbox.attr('id')}"]`)
+          .isVisibleToUser()
+          .should('be.true')
       })
 
       cy.findAllByRole('link', { name: /Hide full list/ })
@@ -247,10 +267,14 @@ context('Inputs: multiselect', () => {
         .click()
 
       cy.findByLabelText('Value 16').then($checkbox => {
-        cy.get(`label[for="${$checkbox.attr('id')}"]`).should('not.be.visible')
+        cy.get(`label[for="${$checkbox.attr('id')}"]`)
+          .isVisibleToUser()
+          .should('not.be.true')
       })
       cy.findByLabelText('Value 4.16').then($checkbox => {
-        cy.get(`label[for="${$checkbox.attr('id')}"]`).should('not.be.visible')
+        cy.get(`label[for="${$checkbox.attr('id')}"]`)
+          .isVisibleToUser()
+          .should('not.be.true')
       })
     })
   })

@@ -359,7 +359,7 @@ jobs:
         run: |
           echo "Running Cypress with baseUrl=$CYPRESS_BASE_URL"
           npx cypress run \
-            --browser electron \
+            --browser chrome \
             --config "baseUrl=$CYPRESS_BASE_URL" \
             --spec "${{ steps.shard.outputs.specs }}"
 

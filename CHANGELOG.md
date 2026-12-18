@@ -1,5 +1,18 @@
 Below you can find the changes included in each release.
 
+## 9.21.3
+
+Redis service fixes that address the following issues:
+
+- Missing or uninitialised user configuration fields.
+- Unnecessary Redis reads and writes.
+- Concurrent operations causing inconsistent state.
+- Incorrect handling of stored data and permissions.
+
+## 9.21.2
+
+- Bug fix: Redis reports array is undefined. Fallback to empty array.
+
 ## 9.21.1
 
 - Hide owner and author metadata from chart details

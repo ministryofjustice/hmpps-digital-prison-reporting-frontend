@@ -10,6 +10,15 @@ Synchronous requests retrieve data directly from the master dataset, without cre
 
 Unlike asynchronous requests, synchronous requests must complete before the user can view the results. Users must remain on the page while the request is processing.
 
+## Contents
+
+- [How synchronous requests work](#how-synchronous-requests-work)
+- [Performance considerations](#performance-considerations)
+- [Synchronous vs asynchronous requests](#synchronous-vs-asynchronous-requests)
+- [When to use synchronous requests](#when-to-use-synchronous-requests)
+
+<hr class='dpr-docs-hr'/>
+
 ## How synchronous requests work
 
 When a user requests a report or dashboard, the system queries the master dataset and returns the results directly.
@@ -62,6 +71,8 @@ Because the data is queried directly from the master dataset, there is no stored
 
 Each new request retrieves the data currently available from the master dataset.
 
+<hr class='dpr-docs-hr'/>
+
 ## Performance considerations
 
 Synchronous requests are generally better suited to smaller datasets or queries that can return results quickly.
@@ -74,6 +85,8 @@ Because every request queries the master dataset, performance can be affected by
 - **Repeated requests:** Data must be retrieved again each time the report or dashboard is loaded.
 
 For larger datasets or more complex reporting requirements, asynchronous requests are generally preferable.
+
+<hr class='dpr-docs-hr'/>
 
 ## Synchronous vs asynchronous requests
 
@@ -90,6 +103,8 @@ For larger datasets or more complex reporting requirements, asynchronous request
 | My reports                       | Not available                        | Available                                  |
 | Data expiry                      | Not applicable                       | After 24 hours                             |
 | Performance                      | Depends on querying the full dataset | Subsequent queries use a smaller dataset   |
+
+<hr class='dpr-docs-hr'/>
 
 ## When to use synchronous requests
 

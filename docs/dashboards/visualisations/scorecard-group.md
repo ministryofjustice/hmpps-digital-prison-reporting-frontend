@@ -19,7 +19,7 @@ A scorecard is used to display:
 - [When to use](#when-to-use)
 - [How it works](#how-it-works)
 - [Definition](#definition)
-- [Data assumptions](#data-assumptions)
+- [Data constraints](#data-constraints)
 - [Examples](#examples)
 
 <hr class='dpr-docs-hr'/>
@@ -65,6 +65,16 @@ See the [Targeting data](/dashboards/visualisations/visualisation-dataset) for a
 ### Options:
 
 See [Custom buckets](/dashboards/visualisations/custom-buckets##custom-buckets) for `options` documentation
+
+<hr class='dpr-docs-hr'/>
+
+# Data constraints
+
+- To display trend data, a date column must be present in the **master dataset**
+- Ensure that your measure includes a `type` of `timestamp` when specifying a timestamp measure.
+- The `timestamp` date format must be `YYYY-MM-DD`
+
+for more information on date formatting see [Data constraints](../data-constraints.md).
 
 <hr class='dpr-docs-hr'/>
 

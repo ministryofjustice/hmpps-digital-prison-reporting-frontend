@@ -12,7 +12,7 @@ The `line-timeseries` chart visualisation type represents data as a line chart s
 - [When not to use](#when-not-to-use)
 - [How it works](#how-it-works)
 - [Definition](#definition)
-- [Data assumptions](#data-assumptions)
+- [Data constraints](#data-constraints)
 - [Examples](#examples)
 
 <hr class='dpr-docs-hr'/>
@@ -72,13 +72,15 @@ See the [Targeting data](/dashboards/visualisations/visualisation-dataset) for a
 
 <hr class='dpr-docs-hr'/>
 
-# Data assumptions
+# Data constraints
 
 - Ensure that your <strong>measure</strong> array in the definition includes an item of `type` of `timestamp` when specifying a timestamp measure.
 - The `timestamp` date format must be one of the following, depending on the granularity of the line chart desired:
   -  `YYYY-MM-DD` for daily granularity (e.g `2024-01-18`)
   -  `YYYY-MM` for monthly granularity (e.g `2024-01`)
   -  `YYYY` for annual granularity (eg. `2024`)
+
+for more information on date formatting see [Data constraints](../data-constraints.md).
 
 <hr class='dpr-docs-hr'/>
 

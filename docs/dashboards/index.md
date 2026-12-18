@@ -3,23 +3,27 @@ layout: layouts/dashboards.njk
 title: Dashboards
 ---
 
-A dashboard is a collection of visualisations. The role of a dashboard is to present data in easy to digest DEFces, through the use of various [visualisation types](#visualisations).
+Dashboards present data through a collection of visualisations, making information easier to understand, explore and compare.
+
+They can combine different visualisation types to present related information in a single view.
 
 ## Structure
 
-A dashboard's structure is defined by a [dashboard definition](/dashboards/definitions/dashboard-definition).
+A dashboard's structure is defined by its [dashboard definition](./dashboard-definition).
 
-A dashboard has:
+A dashboard consists of:
 
-- a title and a description
-- zero or many **sections**
-- zero or many **visualisations** within a **section**
+- A title and description.
+- Zero or more **sections** used to organise content.
+- Zero or more **visualisations** within each section.
+
+Sections help group related visualisations, making dashboards easier to navigate and understand.
 
 ## Visualisations
 
-Visualisations are defined by a [visualisation definition](/dashboards/visualisations/visualisation-definition)
+Each visualisation is configured using a [visualisation definition](./visualisations), which determines how its data is presented.
 
-A visualisation definition can be one of the following types:
+The following visualisation types are supported:
 
 - [`list`](/dashboards/visualisations/list)
 - [`scorecard`](/dashboards/visualisations/scorecard-vis)
@@ -31,8 +35,14 @@ A visualisation definition can be one of the following types:
 - [`line-timeseries`](/dashboards/visualisations/line-timeseries)
 - [`boxplot`](/dashboards/visualisations/boxplot)
 
+Different visualisation types are suited to different reporting requirements, such as comparing values, identifying trends or presenting summary statistics.
+
 ## Data
 
-A dashboard is always backed by a **single** master dataset.
+Each dashboard definition is backed by a **single master dataset**.
 
-[Visualisation datasets](/dashboards/visualisations/visualisation-dataset) are defined from the master dataset. See [Visualisation dataset](/dashboards/visualisations/visualisation-dataset) for details on how to create this.
+Individual visualisations use smaller datasets derived from the master dataset, containing the information needed to produce each visualisation.
+
+For more information, see [Visualisation dataset](./visualisations/visualisation-dataset).
+
+Where information from multiple datasets is required, [parent-child dashboards](./parent-child-dashboards) allow multiple dashboard definitions to be presented together, while each retains its own dataset.

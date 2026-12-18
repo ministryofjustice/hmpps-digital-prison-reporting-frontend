@@ -8,7 +8,16 @@ The reporting system supports both pre-filters and interactive filters, allowing
 
 Filters are applied at different stages, with pre-filters determining the initial dataset and interactive filters allowing users to further refine the results.
 
-### Pre-filters
+## Contents
+
+- [Pre-filters](#pre-filters)
+- [Interactive filters](#interactive-filters)
+- [How filters are applied](#how-filters-are-applied)
+- [Filter scope](#filter-scope)
+
+<hr class='dpr-docs-hr'/>
+
+## Pre-filters
 
 Pre-filters are used to narrow down a master dataset before a report or dashboard is displayed.
 
@@ -17,7 +26,9 @@ Pre-filters are used to narrow down a master dataset before a report or dashboar
 - This subset is stored in a new table and used as the data source for subsequent queries.
 - Pre-filters cannot be changed without requesting a new dataset.
 
-### Interactive filters
+<hr class='dpr-docs-hr'/>
+
+## Interactive filters
 
 Interactive filters allow users to refine the displayed data without creating a new dataset.
 
@@ -26,7 +37,9 @@ Interactive filters allow users to refine the displayed data without creating a 
 - Interactive filters are applied to the dataset created by the pre-filters, rather than the original master dataset.
 - This allows queries to run against a smaller dataset, improving performance.
 
-### How filters are applied
+<hr class='dpr-docs-hr'/>
+
+## How filters are applied
 
 When a user requests data:
 
@@ -43,7 +56,9 @@ For example, a report or dashboard might define the following filters:
 
 The establishment pre-filter determines which records are included in the initial dataset. The date range filter then allows users to narrow down those records without querying the original master dataset again.
 
-### Filter scope
+<hr class='dpr-docs-hr'/>
+
+## Filter scope
 
 Pre-filters determine the initial dataset available for querying. Interactive filters are then applied to this dataset according to their filter definitions.
 

@@ -34,9 +34,9 @@ class BookmarkService extends ReportStoreService {
     const userConfig = await this.getState(userId)
     if (!this.isBookmarkedCheck(userConfig, id, reportId)) {
       userConfig.bookmarks.unshift({ reportId, id, type, automatic })
-    }
 
-    await this.saveState(userId, userConfig)
+      await this.saveState(userId, userConfig)
+    }
   }
 
   async removeBookmark(userId: string, id: string, reportId: string): Promise<void> {
@@ -49,8 +49,9 @@ class BookmarkService extends ReportStoreService {
     })
     if (index >= 0) {
       userConfig.bookmarks.splice(index, 1)
+
+      await this.saveState(userId, userConfig)
     }
-    await this.saveState(userId, userConfig)
   }
 
   isBookmarked = async (id: string, reportId: string, userId: string): Promise<boolean | undefined> => {
@@ -69,14 +70,14 @@ class BookmarkService extends ReportStoreService {
 
   private isBookmarkedCheck = (userConfig: ReportStoreConfig, id: string, reportId: string): boolean => {
     return userConfig.bookmarks.some(bookmark => {
-      const bmVarId = bookmark.id
+      const bmVarId = bookmark.id || bookmark.variantId
       return bmVarId === id && bookmark.reportId === reportId
     })
   }
 
   private getBookmark = (userConfig: ReportStoreConfig, id: string, reportId: string) => {
     return userConfig.bookmarks.find(bookmark => {
-      const bmVarId = bookmark.id
+      const bmVarId = bookmark.id || bookmark.variantId
       return bmVarId === id && bookmark.reportId === reportId
     })
   }

@@ -22,10 +22,12 @@ class DownloadPermissionService extends ReportStoreService {
     const userConfig = await this.getState(userId)
 
     // Init downloads if not present
-    if (!userConfig.downloadPermissions) {
-      userConfig.downloadPermissions = []
-    }
-    const permissionExists = await this.downloadEnabledForReport(userId, reportId, id)
+    userConfig.downloadPermissions ??= []
+
+    const permissionExists = userConfig.downloadPermissions.some(permission => {
+      return permission.reportId === reportId && permission.id === id
+    })
+
     if (!permissionExists) {
       userConfig.downloadPermissions.push({ reportId, id })
       logger.info(`Download permission granted for ${userId}: ${reportId} - ${id}`)
@@ -38,30 +40,30 @@ class DownloadPermissionService extends ReportStoreService {
 
     const userConfig = await this.getState(userId)
     const { downloadPermissions } = userConfig
-    if (downloadPermissions) {
-      const index = downloadPermissions.findIndex(downloadConfig => {
-        return downloadConfig.id === id
-      })
-      if (index >= 0) {
-        downloadPermissions.splice(index, 1)
-      }
-      await this.saveState(userId, userConfig)
-    }
+
+    if (!downloadPermissions) return
+
+    const index = downloadPermissions.findIndex(permission => permission.id === id)
+
+    if (index === -1) return
+
+    downloadPermissions.splice(index, 1)
+
+    await this.saveState(userId, userConfig)
   }
 
   async downloadEnabledForReport(userId: string, reportId: string, id: string): Promise<boolean> {
-    if (!this.feedbackEnabled) return true
-
     if (!this.enabled) return false
+
+    if (!this.feedbackEnabled) return true
 
     const userConfig = await this.getState(userId)
 
-    if (!userConfig.downloadPermissions) return false
-
-    const config = userConfig.downloadPermissions.find((downloadConfig: DownloadPermissionConfig) => {
-      return downloadConfig.id === id && downloadConfig.reportId === reportId
-    })
-    return !!config
+    return (
+      userConfig.downloadPermissions?.some(permission => {
+        return permission.id === id && permission.reportId === reportId
+      }) ?? false
+    )
   }
 
   async getAllDownloadPermissions(userId: string): Promise<DownloadPermissionConfig[]> {

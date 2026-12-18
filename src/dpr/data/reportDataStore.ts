@@ -30,8 +30,17 @@ class ReportDataStore {
 
   public async getUserConfig(userId: string): Promise<ReportStoreConfig> {
     await this.ensureConnected()
-    const userConfig = await this.redisClient.get(`${this.prefix}${userId}`)
-    return userConfig ? JSON.parse(String(userConfig)) : this.setBaseplate(userId)
+
+    const storedConfig = await this.redisClient.get(`${this.prefix}${userId}`)
+
+    if (!storedConfig) {
+      return this.setBaseplate(userId)
+    }
+
+    return {
+      ...baseplateStore,
+      ...JSON.parse(storedConfig),
+    }
   }
 
   private async setBaseplate(userId: string) {

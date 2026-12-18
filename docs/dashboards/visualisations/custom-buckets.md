@@ -11,7 +11,7 @@ Visualisations that use scoring and bucketing are:
 - [Scorecard](/dashboards/visualisations/scorecard-vis)
 - [Scorecard group](/dashboards/visualisations/scorecard-group)
 
-# How to use:
+## How to use:
 
 - [Custom buckets](#custom-buckets)
 - [Automatic bucketing](#automatic-bucketing)
@@ -19,7 +19,7 @@ Visualisations that use scoring and bucketing are:
 
 <hr class='dpr-docs-hr'/>
 
-# Custom buckets
+## Custom buckets
 
 Custom buckets allow user to define:
 - the bucket count
@@ -33,7 +33,7 @@ If custom buckets are defined in the visualisation definition values are binned 
 - [Definition](#definition)
 - [Examples](#examples)
 
-## Definition
+### Definition
 
 Custom buckets are defined in the `options` field of the visualisation definition
 
@@ -66,6 +66,8 @@ option: {
 | `min`       | number  | No      | The minimum value for the bucket               |
 | `max`       | number  | No       | The maximum value for the bucket              |
 | `hexColour` | string  | No       | The bucket colour value in hexidecimal format |
+
+<hr class='dpr-docs-hr'/>
 
 ## Examples
 
@@ -189,7 +191,7 @@ option: {
 
 <hr class='dpr-docs-hr'/>
 
-# Automatic bucketing
+## Automatic bucketing
 
 **NOTE**: Only applies to `matrix-timeseries`
 
@@ -200,7 +202,7 @@ If no RAG score is in the dataset, or no custom buckets have been defined:
 
 <hr class='dpr-docs-hr'/>
 
-# Scoring engine
+## Scoring engine
 
 **This is in development and currently not available.**
 

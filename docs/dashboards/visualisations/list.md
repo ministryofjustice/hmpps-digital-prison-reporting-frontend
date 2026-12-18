@@ -6,19 +6,21 @@ subsection: Visualisation definition
 
 The `list` visualisation type represents data as a simple list visualisation.
 
+## Contents
+
 - [When to use](#when-to-use)
 - [Definition](#definition)
 - [Examples](#examples)
 
 <hr class='dpr-docs-hr'/>
 
-# When to use
+## When to use
 
 Use this visualisation type when you need to display data in a list.
 
 <hr class='dpr-docs-hr'/>
 
-# Definition
+## Definition
 
 To define a list visualisation:
 
@@ -53,13 +55,12 @@ option: {
 
 <hr class='dpr-docs-hr'/>
 
-# Examples
+## Examples
 
 There are two ways to represent data from a dataset as a list:
 
 - [Using dataset rows as list rows](#using-dataset-rows-as-list-rows) using-dataset-rows-as-list-rows
 - [Using dataset columns as list rows](#using-dataset-columns-as-list-rows)
-
 
 ### Example Dataset
 
@@ -71,7 +72,7 @@ There are two ways to represent data from a dataset as a list:
 
 <hr class='dpr-docs-hr'/>
 
-# Using dataset rows as list rows
+## Using dataset rows as list rows
 
 ### Definition
 
@@ -119,7 +120,7 @@ There are two ways to represent data from a dataset as a list:
 
 <hr class='dpr-docs-hr'/>
 
-# Using dataset columns as list rows
+## Using dataset columns as list rows
 
 This example demonstrates how to use the dataset column headings as a list within the visualisation.
 - uses the dataset column heading as heading in the first visualisation column

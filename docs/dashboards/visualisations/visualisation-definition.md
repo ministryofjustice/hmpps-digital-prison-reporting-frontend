@@ -10,14 +10,14 @@ The visualisation definition is responsible for:
 - creating the [Visualisation dataset](/dashboards/visualisations/visualisation-dataset).
 - defining the presentation information required to render the visualisation correctly.
 
-**contents**
+## Contents
 
 - [Visualisation Types](#visualisation-types)
 - [Definition](#definition)
 
 <hr class='dpr-docs-hr'/>
 
-# Visualisation Types
+## Visualisation Types
 
 - `list`
 - `bar`
@@ -31,7 +31,7 @@ The visualisation definition is responsible for:
 
 <hr class='dpr-docs-hr'/>
 
-# Definition
+## Definition
 
 All visualisation types share the same common definition attributes:
 
@@ -44,7 +44,7 @@ All visualisation types share the same common definition attributes:
 | `column`      | object | yes      | The dataset colums definition. See [Columns](#columns)                 |
 | `option`      | object | no       | Set specific option per visualisation type [Options](#options)         |
 
-## Options
+### Options
 
 | Name            | Type    | Required | Description                                                                                                  |
 | --------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------ |
@@ -54,7 +54,7 @@ All visualisation types share the same common definition attributes:
 | `baseColour`    | string  | No       | dDefault: `#1d70b8`. Specific to [Bucketed visualisations](/dashboards/visualisations/custom-buckets)        |
 | `bucket`        | Array   | No       | Defines the custom buckets. Specific to [Bucketed visualisations](/dashboards/visualisations/custom-buckets) |
 
-## Columns
+### Columns
 
 The `columns` definition is responsible for targeting the data required by the visualisation.
 
@@ -67,7 +67,7 @@ See [Targeting data in a dataset](/dashboards/visualisations/visualisation-datas
 | `filter`     | array   | no       | The array of filter columns. See [Filter](#filter)                                                                                                                           |
 | `expectNull` | boolean | no       | Targets rows based on whether columns contain null/undefined values. See [here](/dashboards/visualisations/visualisation-dataset/#targeting-specific-rows) for example usage |
 
-## Key
+### Key
 
 | Name       | Type    | Required | Description                                         |
 | ---------- | ------- | -------- | --------------------------------------------------- |
@@ -75,7 +75,7 @@ See [Targeting data in a dataset](/dashboards/visualisations/visualisation-datas
 | `display`  | string  | no       | The display name of the column                      |
 | `optional` | boolean | no       | Defines whether the key is optional                 |
 
-## Measure
+### Measure
 
 | Name        | Type                   | Required | Description                                                               |
 | ----------- | ---------------------- | -------- | ------------------------------------------------------------------------- |
@@ -85,7 +85,7 @@ See [Targeting data in a dataset](/dashboards/visualisations/visualisation-datas
 | `unit`      | `number`, `percentage` | no       | The unit type. Default: `number`                                          |
 | `axis`      | `x`,`y`                | no       | specific to [bar visualisation types](/dashboards/visualisations/bar-vis) |
 
-## Filter
+### Filter
 
 | Name     | Type   | Required | Description                                         |
 | -------- | ------ | -------- | --------------------------------------------------- |

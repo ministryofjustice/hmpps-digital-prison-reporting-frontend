@@ -14,7 +14,7 @@ A scorecard is used to display:
 - The data **trend** over time, within a user selected date range.
 - The RAG **score/status** for the presented value.
 
-**contents**
+## Contents
 
 - [When to use](#when-to-use)
 - [How it works](#how-it-works)
@@ -24,7 +24,7 @@ A scorecard is used to display:
 
 <hr class='dpr-docs-hr'/>
 
-# When to use
+## When to use
 
 Use scorecard group when:
 
@@ -33,7 +33,7 @@ Use scorecard group when:
 
 <hr class='dpr-docs-hr'/>
 
-# How it works
+## How it works
 
 A scorecard group uses multiple rows in a dataset to create the visualisation.
 
@@ -43,7 +43,7 @@ See the [scorecard](/dashboards/visualisations/scorecard) for details on how a s
 
 <hr class='dpr-docs-hr'/>
 
-# Definition
+## Definition
 
 ```js
 {
@@ -68,7 +68,7 @@ See [Custom buckets](/dashboards/visualisations/custom-buckets##custom-buckets) 
 
 <hr class='dpr-docs-hr'/>
 
-# Data constraints
+## Data constraints
 
 - To display trend data, a date column must be present in the **master dataset**
 - Ensure that your measure includes a `type` of `timestamp` when specifying a timestamp measure.
@@ -78,7 +78,7 @@ for more information on date formatting see [Data constraints](../data-constrain
 
 <hr class='dpr-docs-hr'/>
 
-# Examples
+## Examples
 
 These examples demonstrate how to present multiple rows within a dataset as a scorecard group.
 
@@ -99,7 +99,7 @@ For these examples we will use a mocked dataset representing data quality totals
 
 <hr class='dpr-docs-hr'/>
 
-# Scorecard group from list data
+## Scorecard group from list data
 
 The example creates a scorecard group using values in a list. We will be showing MetricOne metrics by establishment ID.
 
@@ -151,7 +151,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Scorecard group from columns
+## Scorecard group from columns
 
 This example demonstrates how to create a scorecard group using columns in a dataset as scorecard titles and values. The example shows data quality metrics as a group for each establishment
 

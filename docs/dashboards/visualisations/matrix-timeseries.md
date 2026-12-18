@@ -9,6 +9,8 @@ subsection: Visualisation definition
 
 The `matrix-timeseries` chart visualisation type represents data as a matrix/heatmap chart visualisation.
 
+## Contents
+
 - [When to use](#when-to-use)
 - [How it works](#how-it-works)
 - [Definition](#definition)
@@ -17,7 +19,7 @@ The `matrix-timeseries` chart visualisation type represents data as a matrix/hea
 
 <hr class='dpr-docs-hr'/>
 
-# When to use
+## When to use
 
 Use a matrix/heatmap when you want to show patterns, intensity, or relationships across two categorical or sequential dimensions. Heatmaps are especially effective for quickly spotting clusters, outliers, and high/low concentration areas through color.
 Choose a matrix/heatmap when:
@@ -33,7 +35,7 @@ Heatmaps shine when the goal is to understand the shape or distribution of data 
 
 <hr class='dpr-docs-hr'/>
 
-# When not to use
+## When not to use
 
 Avoid using a matrix/heatmap when:
 
@@ -50,7 +52,7 @@ Use matrix charts for pattern recognition, not for fine‑grained comparison.
 
 <hr class='dpr-docs-hr'/>
 
-# How it works
+## How it works
 
 The Matrix chart uses colour to represent data as two dimensional matrix. Values in a dataset are assigned to buckets which have a colour associated to them.
 
@@ -58,7 +60,7 @@ See [Custom buckets](/dashboards/visualisations/custom-buckets#custom-buckets) f
 
 <hr class='dpr-docs-hr'/>
 
-# Definition
+## Definition
 
 ```js
 {
@@ -83,13 +85,13 @@ See the [Visualisation definition](/dashboards/visualisations/visualisation-defi
 
 See the [Targeting data](/dashboards/visualisations/visualisation-dataset) for and how to target data with the `column` field
 
-## Options:
+### Options:
 
 See [Custom buckets](/dashboards/visualisations/custom-buckets##custom-buckets) for `options` documentation
 
 <hr class='dpr-docs-hr'/>
 
-# Data constraints
+## Data constraints
 
 - Ensure that your <strong>measure</strong> array in the definition includes an item of `type` of `timestamp` when specifying a timestamp measure.
 - The `timestamp` date format must be one of the following, depending on the granularity of the matrix desired:
@@ -101,14 +103,14 @@ for more information on date formatting see [Data constraints](../data-constrain
 
 <hr class='dpr-docs-hr'/>
 
-# Examples
+## Examples
 
-## Time Granularity examples
+### Time Granularity examples
 - [Daily Granularity](#daily-granularity)
 - [Monthly Granularity](#monthly-granularity)
 - [Yearly Granularity](#yearly-granularity)
 
-## Buckets and colour exampled
+### Buckets and colour exampled
 - [Automatic bucketing](#automatic-bucketing)
 - [Custom base colour](#custom-base-colour)
 - [Custom buckets definition](#custom-buckets)
@@ -118,7 +120,7 @@ for more information on date formatting see [Data constraints](../data-constrain
 
 <hr class='dpr-docs-hr'/>
 
-# Buckets and colour exampled
+## Buckets and colour exampled
 
 ### Example Dataset
 
@@ -146,7 +148,7 @@ For these examples we will use a mocked dataset representing finds totals
 
 <hr class='dpr-docs-hr'/>
 
-# Automatic bucketing
+## Automatic bucketing
 
 In this example we will define a matrix chart that:
 
@@ -205,7 +207,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Custom base colour
+## Custom base colour
 
 In this example we will define a matrix chart that:
 
@@ -268,7 +270,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Custom buckets definition
+## Custom buckets definition
 
 In this example we will define a matrix chart that:
 
@@ -338,7 +340,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Custom buckets thresholds and colours
+## Custom buckets thresholds and colours
 
 In this example we will define a matrix chart that:
 
@@ -405,7 +407,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Custom buckets with open ended boundaries
+## Custom buckets with open ended boundaries
 
 In this example we will define a matrix chart that:
 
@@ -482,7 +484,7 @@ see [here](/dashboards/visualisations/visualisation-dataset) for more info on ta
 
 <img src="/assets/images/charts/matrix/matrixExample1.png" alt="bar chart example" width="500"/>
 
-# RAG colours
+## RAG colours
 
 In this example we will define a matrix chart that:
 
@@ -545,10 +547,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-
-# Granularity examples
-
-# Daily Granularity
+## Daily Granularity
 
 This example demonstrates how are matrix chart is visualised using data in day format (`YYYY-MM-DD`)
 
@@ -644,7 +643,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Monthly Granularity
+## Monthly Granularity
 
 This example demonstrates how are matrix chart is visualised using data in month format (`YYYY-MM`)
 
@@ -731,7 +730,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Yearly Granularity
+## Yearly Granularity
 
 
 This example demonstrates how are matrix chart is visualised using data in year format (`YYYY`)

@@ -1,37 +1,52 @@
 ---
 layout: layouts/get-started.njk
-title: Get started
+title: Datahub Reporting Overview
 ---
 
-The HMPPS Datahub Library is designed to help present data consistently across the DPS programme.
+The HMPPS Datahub Library provides a consistent way to integrate reports and dashboards into applications across the DPS programme.
 
-It uses and extends the following libraries:
+Built using the [GOV.UK Design System](https://design-system.service.gov.uk/) and [MoJ Pattern Library](https://design-patterns.service.justice.gov.uk/), it provides reusable reporting functionality so developers can focus on their applications rather than building reporting features from scratch.
 
-- [GOV.UK Design System](https://design-system.service.gov.uk/)
-- [MoJ Pattern Library](https://design-patterns.service.justice.gov.uk/)
+## Getting started
 
-## About this library
+To integrate the library into your application, follow the integration guide.
 
-This documentation covers the frontend reporting library and the functionality it provides to applications integrating with the reporting system.
+The guide covers how to set up the library and make its reporting functionality available within your application.
 
-The library provides a set of routes that applications can integrate to give users access to reporting functionality, including requesting, viewing and interacting with reports and dashboards.
+## Explore the documentation
 
-These routes handle the reporting processes using the library's middleware, controllers and utilities. Developers do not need to implement these processes themselves or call the underlying functions directly.
+Use the navigation to explore the documentation.
 
-Reports and dashboards are configured through Data Product Definitions (DPDs), which describe their datasets, filters, visualisations and other properties. These definitions are retrieved through an API and interpreted by the frontend library.
+The documentation is organised into the following sections:
 
-While this documentation includes examples of DPD configuration where relevant, it focuses on how the frontend library uses these definitions and the functionality it provides.
+- **Concepts** Understand how the reporting system works, including datasets, data flow and reporting requests.
+- **Features** Learn about additional functionality provided by the library, including managing reports.
+- **Integration** Learn how to integrate the library into your service.
+- **Reports** Learn how reports work and the functionality available to users.
+- **Dashboards** Explore dashboard visualisations, filtering and data requirements.
 
-For comprehensive guidance on creating and configuring Data Product Definitions, refer to the dedicated [DPD documentation](https://github.com/ministryofjustice/hmpps-digital-prison-reporting-data-product-definitions-schema).
+## How the library works
 
-## Using the Library
+The HMPPS Datahub Library provides a set of routes that applications can integrate to give users access to reporting functionality.
 
-For a guide on how to integrate the component library into your project, see the [How to guide](/integration-guides/integrating-the-library)
+These routes handle processes such as requesting, viewing and interacting with reports and dashboards, using the library's middleware, controllers and utilities.
 
-## Contributing to the Library
+Developers do not need to implement these processes themselves or call the underlying functions directly.
+
+### Data Product Definitions
+
+Reports and dashboards are configured through Data Product Definitions (DPDs).
+
+These definitions describe datasets, filters, visualisations and other properties. They are retrieved through an API and interpreted by the frontend library.
+
+This documentation focuses on how the frontend library uses these definitions and the functionality it provides.
+
+For comprehensive guidance on creating and configuring Data Product Definitions, see the [DPD documentation](https://github.com/ministryofjustice/hmpps-digital-prison-reporting-data-product-definitions-schema).
+
+## Contributing
 
 You can contribute to the HMPPS Datahub Library by commenting on [existing discussions](https://github.com/ministryofjustice/hmpps-digital-prison-reporting-frontend/discussions) or starting a [new discussion](https://github.com/ministryofjustice/hmpps-digital-prison-reporting-frontend/discussions/new) on GitHub.
 
-## Change log
+## Changelog
 
-The changelog can be found here: [Changelog](https://github.com/ministryofjustice/hmpps-digital-prison-reporting-frontend/blob/main/CHANGELOG.md)
+See the [Changelog](https://github.com/ministryofjustice/hmpps-digital-prison-reporting-frontend/blob/main/CHANGELOG.md) for details of changes to the library.

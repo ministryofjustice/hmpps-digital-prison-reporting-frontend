@@ -1,6 +1,6 @@
 ---
 layout: layouts/dashboards.njk
-title: Filters
+title: Filtering
 subsection: Dashboards
 ---
 
@@ -14,13 +14,15 @@ Standard dashboards use filters defined on a single dataset, while parent-child 
 - [Parent-child dashboards](#parent-child-dashboards)
 - [Merging dashboard filters](#merging-dashboard-filters)
 
+<hr class='dpr-docs-hr'/>
+
 ## Defining dashboard filters
 
 Dashboard filters are defined on the dataset within the data product definition.
 
-For general guidance on configuring filters, see [Filter authoring guidance].
+For general guidance on configuring filters, see [Filter authoring guidance](/features/filtering/authoring-guidance)..
 
-For an explanation of how pre-filters and interactive filters work, see [Filtering].
+For an explanation of how pre-filters and interactive filters work, see [Filtering](/concepts/filtering).
 
 <hr class='dpr-docs-hr'/>
 
@@ -28,7 +30,7 @@ For an explanation of how pre-filters and interactive filters work, see [Filteri
 
 Parent-child dashboards allow filters from multiple dashboard variants to be displayed together in a single filter panel.
 
-Each dashboard variant retains its own dataset. For more information, see [Datasets and data flow].
+Each dashboard variant retains its own dataset. For more information, see [Datasets and data flow](/concepts/datasets-and-workflow).
 
 Although filters are displayed together, each filter only affects the dataset that defined it. When filters are submitted, their values are automatically routed to the appropriate dashboard variants.
 
@@ -283,6 +285,8 @@ Authors should ensure that shared filters define identical static options.
 
 If different options are required, use different filter IDs.
 
+<hr class='dpr-docs-hr'/>
+
 ### Date range constraints
 
 Date range filters support optional `min` and `max` values.
@@ -400,6 +404,8 @@ Produces:
 If the default range falls entirely outside the merged bounds, the default value is removed.
 
 Authors should ensure that default values are appropriate for the date constraints defined across all dashboard variants.
+
+<hr class='dpr-docs-hr'/>
 
 ### Configuration errors
 

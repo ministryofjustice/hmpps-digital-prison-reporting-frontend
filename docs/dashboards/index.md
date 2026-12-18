@@ -7,6 +7,8 @@ Dashboards present data through a collection of visualisations, making informati
 
 They can combine different visualisation types to present related information in a single view.
 
+<hr class='dpr-docs-hr'/>
+
 ## Structure
 
 A dashboard's structure is defined by its [dashboard definition](./dashboard-definition).
@@ -18,6 +20,8 @@ A dashboard consists of:
 - Zero or more **visualisations** within each section.
 
 Sections help group related visualisations, making dashboards easier to navigate and understand.
+
+<hr class='dpr-docs-hr'/>
 
 ## Visualisations
 
@@ -36,6 +40,8 @@ The following visualisation types are supported:
 - [`boxplot`](/dashboards/visualisations/boxplot)
 
 Different visualisation types are suited to different reporting requirements, such as comparing values, identifying trends or presenting summary statistics.
+
+<hr class='dpr-docs-hr'/>
 
 ## Data
 

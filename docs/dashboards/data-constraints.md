@@ -4,15 +4,19 @@ title: Data constraints
 subsection: Dashboards
 ---
 
-## Overview
-
 Dashboards require incoming data to follow certain formats and conventions so that the frontend can interpret, transform and display it correctly.
 
 This page describes the constraints that dashboard datasets must satisfy, including supported date formats and requirements for time-series data.
 
 Authors should ensure that their datasets return data in the expected formats, as incorrectly formatted data may cause visualisations or certain dashboard features to behave unexpectedly.
 
-## Dates and time series
+### Contents
+
+- [Dates](#dates)
+
+<hr class='dpr-docs-hr'/>
+
+## Dates
 
 Dashboards support time-based data at daily, monthly and annual granularity.
 
@@ -20,11 +24,11 @@ When a dataset provides a time series, the date values must follow the expected 
 
 ### Supported date formats
 
-| Granularity | Required format | Example      |
+| Granularity | Required format | Example |
 | ----------- | --------------- | ------------ |
-| Daily       | `YYYY-MM-DD`    | `2024-01-18` |
-| Monthly     | `YYYY-MM`       | `2024-01`    |
-| Annual      | `YYYY`          | `2024`       |
+| Daily | `YYYY-MM-DD` | `2024-01-18` |
+| Monthly | `YYYY-MM` | `2024-01` |
+| Annual | `YYYY` | `2024` |
 
 These formats allow the frontend to:
 
@@ -73,15 +77,15 @@ The frontend automatically formats dates for presentation.
 
 | Granularity | Incoming value | Displayed value |
 | ----------- | -------------- | --------------- |
-| Daily       | `2024-01-18`   | `18/01/2024`    |
-| Monthly     | `2024-01`      | `Jan 24`        |
-| Annual      | `2024`         | `2024`          |
+| Daily | `2024-01-18` | `18/01/2024` |
+| Monthly | `2024-01` | `Jan 24` |
+| Annual | `2024` | `2024` |
 
 Authors should not format dates for presentation within their dataset queries.
 
 The dataset should return the required date format and allow the frontend to handle how it is displayed.
 
-## Time series in visualisations
+### Time series in visualisations
 
 Some visualisations require time-series data to be present in their definition.
 
@@ -94,7 +98,7 @@ These visualisations use the time-series values to organise and display data ove
 
 Other visualisations may not display time-series information directly but can still depend on it for determining which data to show.
 
-### Displaying the latest data
+#### Displaying the latest data
 
 The `showLatest` option allows visualisations to display only the latest available set of data.
 
@@ -102,14 +106,14 @@ This is particularly useful for visualisations such as bar charts, where the int
 
 For example, consider a dataset containing monthly establishment populations:
 
-| ts      | establishment   | population |
+| ts | establishment | population |
 | ------- | --------------- | ---------- |
-| 2024-01 | Establishment A | 500        |
-| 2024-01 | Establishment B | 350        |
-| 2024-02 | Establishment A | 520        |
-| 2024-02 | Establishment B | 370        |
-| 2024-03 | Establishment A | 540        |
-| 2024-03 | Establishment B | 390        |
+| 2024-01 | Establishment A | 500 |
+| 2024-01 | Establishment B | 350 |
+| 2024-02 | Establishment A | 520 |
+| 2024-02 | Establishment B | 370 |
+| 2024-03 | Establishment A | 540 |
+| 2024-03 | Establishment B | 390 |
 
 A bar chart displaying establishment populations may only need the latest available figures.
 
@@ -117,14 +121,14 @@ With `showLatest: true`, the frontend identifies the latest time-series value (`
 
 The resulting data is:
 
-| ts      | establishment   | population |
+| ts | establishment | population |
 | ------- | --------------- | ---------- |
-| 2024-03 | Establishment A | 540        |
-| 2024-03 | Establishment B | 390        |
+| 2024-03 | Establishment A | 540 |
+| 2024-03 | Establishment B | 390 |
 
 The bar chart can then display the latest population for each establishment without needing to display the time-series dimension itself.
 
-### Why date formatting matters
+#### Why date formatting matters
 
 The frontend relies on correctly formatted dates to identify the latest available data.
 
@@ -132,7 +136,7 @@ If a dataset returns dates in an unexpected format, the frontend may be unable t
 
 For example:
 
-```js
+```txt
 Jan 2024
 Feb 2024
 Dec 2023
@@ -142,7 +146,7 @@ These values do not follow the required monthly format.
 
 Instead, the dataset should return:
 
-```js
+```txt
 2024-01
 2024-02
 2023-12
@@ -159,9 +163,9 @@ Incorrectly formatted dates can affect:
 
 **If a dataset provides time-series data, it must use the supported date formats, even when the visualisation does not display dates directly.**
 
-## Author guidance
+### Author guidance
 
-When preparing datasets for dashboards:
+When preparing datasets containing date or time-series data:
 
 - **Use the supported date formats.** Return daily, monthly or annual dates in the expected format.
 - **Keep dates consistent.** All values within a time-series field should use the same granularity.
@@ -169,4 +173,4 @@ When preparing datasets for dashboards:
 - **Consider how time-series data will be used.** Some visualisations require time-series data, while others use it to identify the latest available values.
 - **Use `showLatest` where appropriate.** For visualisations intended to show current or latest values, use this option to exclude historical records.
 
-Following these conventions ensures that dashboard visualisations can interpret and present data consistently.
+Following these conventions ensures that dashboard visualisations can interpret and present date and time-series data consistently.

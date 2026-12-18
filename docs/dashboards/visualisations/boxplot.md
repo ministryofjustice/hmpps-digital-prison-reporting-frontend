@@ -8,6 +8,8 @@ subsection: Visualisation definition
 
 The `boxplot` chart visualisation type represents data as a {type} chart visualisation.
 
+## Contents
+
 - [When to use](#when-to-use)
 - [How it works](#how-it-works)
 - [Definition](#definition)
@@ -15,7 +17,7 @@ The `boxplot` chart visualisation type represents data as a {type} chart visuali
 
 <hr class='dpr-docs-hr'/>
 
-# When to use
+## When to use
 
 Use a box plot when you want to understand the distribution of data, rather than just a single average or total. Box plots help identify the spread of values, typical ranges, and potential outliers across one or more categories.
 
@@ -32,7 +34,7 @@ Box plots are especially effective when analysing performance, measurements, dur
 
 <hr class='dpr-docs-hr'/>
 
-# When not to use
+## When not to use
 
 Avoid using a `boxplot` chart when:
 
@@ -47,7 +49,7 @@ Box plots can be less intuitive than bar or line charts, so they are most effect
 
 <hr class='dpr-docs-hr'/>
 
-# Definition
+## Definition
 
 ```js
 {
@@ -82,7 +84,7 @@ option: {
 
 <hr class='dpr-docs-hr'/>
 
-# Examples
+## Examples
 
 - [Boxplot wide example](#boxplot-wide-example)
 - [Boxplot Grouped example](#boxplot-grouped-example)
@@ -107,7 +109,7 @@ option: {
 <hr class='dpr-docs-hr'/>
 
 
-# Boxplot wide example
+## Boxplot wide example
 
 An example boxplot visualisation definition where no keys/groups are specified
 
@@ -176,7 +178,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Boxplot grouped example
+## Boxplot grouped example
 
 An example boxplot visualisation definition using groups/keys
 

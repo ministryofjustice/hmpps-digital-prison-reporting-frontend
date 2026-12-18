@@ -26,6 +26,8 @@ For instructions on integrating these routes into your application, see the inte
 - [Asynchronous routes](#asynchronous-routes)
 - [Further reading](#further-reading)
 
+<hr class='dpr-docs-hr'/>
+
 ## Route parameters
 
 The reporting routes use the following parameters:
@@ -37,6 +39,8 @@ The reporting routes use the following parameters:
 | `:id` | The report or dashboard variant ID. |
 | `:executionId` | Identifies an asynchronous request while it is processing. |
 | `:tableId` | Identifies the stored dataset created by an asynchronous request. |
+
+<hr class='dpr-docs-hr'/>
 
 ## Managing reports
 
@@ -83,6 +87,8 @@ Each list can also be accessed through its own route:
 | `/dpr/my-reports/recently-viewed/list` | Displays recently viewed reports and dashboards. |
 | `/dpr/my-reports/bookmarks/list` | Displays bookmarked reports and dashboards. |
 
+<hr class='dpr-docs-hr'/>
+
 ## Requesting and viewing reports
 
 The library provides routes for both synchronous and asynchronous reporting.
@@ -95,6 +101,8 @@ For more information about the differences between these processes, see:
 
 - [Synchronous requests](./sync-requests)
 - [Asynchronous requests](./async-requests)
+
+<hr class='dpr-docs-hr'/>
 
 ## Synchronous routes
 
@@ -140,6 +148,8 @@ Users can interact with the available reporting features, including:
 Interactions that require updated data result in further queries against the master dataset.
 
 No separate dataset is created or stored.
+
+<hr class='dpr-docs-hr'/>
 
 ## Asynchronous routes
 
@@ -213,6 +223,8 @@ Users can interact with the available reporting features, including:
 Unlike synchronous reporting, subsequent data queries use the stored dataset rather than the original master dataset.
 
 The stored dataset remains available for 24 hours, after which the request expires and must be refreshed.
+
+<hr class='dpr-docs-hr'/>
 
 ## Further reading
 

@@ -10,13 +10,14 @@ A visualisation dataset is:
 - a dataset that contains only the relevant rows and columns to create a visualisation.
 - created by the `column` definition of the visualisation definition.
 
-**contents**
+## Contents
+
 - [Defining the dataset](#defining-the-dataset)
 - [Examples](#examples)
 
 <hr class='dpr-docs-hr'/>
 
-# Defining the dataset
+## Defining the dataset
 
 A visualisation dataset is created by defining the fields of the `column` definition.
 
@@ -31,7 +32,7 @@ A visualisation dataset is created by defining the fields of the `column` defini
 
 <hr class='dpr-docs-hr'/>
 
-# key
+## key
 
 The `key` array is used to:
 - identify the rows we want in our dataset
@@ -68,7 +69,7 @@ column: {
 
 <hr class='dpr-docs-hr'/>
 
-# measure
+## measure
 
 The `measure` array is used to:
 - identify the rows we want in our dataset
@@ -106,7 +107,7 @@ column: {
 
 <hr class='dpr-docs-hr'/>
 
-# filter
+## filter
 
 The `filter`array is used to:
 - filter the dataset based on specific column values
@@ -152,7 +153,7 @@ column: {
 
 <hr class='dpr-docs-hr'/>
 
-# expectNull
+## expectNull
 
 `expectNull` is used to:
 - filter out rows based on the values of the **unspecified columns** that are not defined in `key`, `measure` or `filter`
@@ -165,7 +166,7 @@ See the [Targeting specific rows](#targeting-specific-rows) example for usage, a
 
 <hr class='dpr-docs-hr'/>
 
-# Examples
+## Examples
 
 The following examples will demonstrate the targeting of specific rows, using the `list` visualisation type.
 
@@ -204,7 +205,7 @@ For these examples we will use mocked data that represents diet totals as our ma
 
 <hr class='dpr-docs-hr'/>
 
-# Targeting specific rows
+## Targeting specific rows
 
 This example shows a visualisation definiton of type `list`, where the keys are `est_id` and `wing`, with a measure of `count`:
 
@@ -247,7 +248,7 @@ This definition will return the following dataset:
 
 Note that rows with `cell` values were also returned here also, as the definition returns all rows where the `keys` and `measures` are defined.
 
-## expectNull
+### expectNull
 
 To filter out the rows with `cell` values, and therefore specifically target the row for wing totals, we can specify `expectNulls` as `true`
 
@@ -297,7 +298,7 @@ which will produce the following `list` visualisation.
 
 <hr class='dpr-docs-hr'/>
 
-# Filtering by column value
+## Filtering by column value
 
 ### Definition
 
@@ -370,7 +371,7 @@ which will produce the following `list` visualisation.
 
 <hr class='dpr-docs-hr'/>
 
-# Targeting specific rows example using filters
+## Targeting specific rows example using filters
 
 This example uses filtering instead of expect nulls to create the dataset. The resultant dataset will be the same as the [first example](#targeting-specific-rows) that uses `expectNulls`
 
@@ -466,7 +467,7 @@ which will produce the following `list` visualisation.
 
 <hr class='dpr-docs-hr'/>
 
-# Targeting prisoner totals
+## Targeting prisoner totals
 
 ### Definition
 
@@ -505,7 +506,7 @@ which will produce the following `list` visualisation.
 
 <hr class='dpr-docs-hr'/>
 
-# Targeting diet totals
+## Targeting diet totals
 
 ### Definition
 
@@ -556,7 +557,7 @@ which will produce the following `list` visualisation.
 
 <hr class='dpr-docs-hr'/>
 
-# Diet totals with sum total row
+## Diet totals with sum total row
 
 ### Definition
 
@@ -617,7 +618,7 @@ which will produce the following `list` visualisation.
 
 <hr class='dpr-docs-hr'/>
 
-# Cell totals with sum total row
+## Cell totals with sum total row
 
 ### Definition
 

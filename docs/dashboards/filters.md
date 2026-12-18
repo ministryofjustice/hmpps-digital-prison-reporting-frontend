@@ -1,6 +1,6 @@
 ---
 layout: layouts/dashboards.njk
-title: Filters
+title: Filtering
 subsection: Dashboards
 ---
 
@@ -11,26 +11,18 @@ Standard dashboards use filters defined on a single dataset, while parent-child 
 ## Contents
 
 - [Defining dashboard filters](#defining-dashboard-filters)
-- [Filtering standard dashboards](#filtering-standard-dashboards)
 - [Parent-child dashboards](#parent-child-dashboards)
+- [Merging dashboard filters](#merging-dashboard-filters)
+
+<hr class='dpr-docs-hr'/>
 
 ## Defining dashboard filters
 
 Dashboard filters are defined on the dataset within the data product definition.
 
-For general guidance on configuring filters, see the [Filter authoring guidance](/features/filtering/authoring-guidance).
+For general guidance on configuring filters, see [Filter authoring guidance](/features/filtering/authoring-guidance)..
 
 For an explanation of how pre-filters and interactive filters work, see [Filtering](/concepts/filtering).
-
-<hr class='dpr-docs-hr'/>
-
-## Filtering standard dashboards
-
-Standard dashboards use a single dashboard definition and dataset.
-
-Filters work in the same way as they do for reports, with support for pre-filters and interactive filters.
-
-For more information about how filtering affects data retrieval, see [Filtering](/concepts/filtering).
 
 <hr class='dpr-docs-hr'/>
 
@@ -42,80 +34,49 @@ Each dashboard variant retains its own dataset. For more information, see [Datas
 
 Although filters are displayed together, each filter only affects the dataset that defined it. When filters are submitted, their values are automatically routed to the appropriate dashboard variants.
 
-When multiple dashboard variants define compatible filters with the same ID, these filters are merged into a single shared filter. The selected value is then applied to every dataset participating in that shared filter.
-
-Authors can control whether filters are shared or remain separate by configuring their IDs.
-
-Shared filters must have compatible configurations, as explained in the sections below.
+Authors can choose whether filters are displayed separately or merged into a single shared filter.
 
 ### Separate filters
 
-Use different IDs when filters should be rendered independently.
+Use different filter IDs when filters should be displayed independently.
 
-```js
-// Parent dataset:
-{
-  "name": "parentDaterange",
-  "display": "Parent Daterange",
-  "type": "daterange",
-  "filter": {
-    "type": "daterange"
-  }
-}
+For example, a parent dashboard could define a `parentDaterange` filter while a child dashboard defines a `childDaterange` filter.
 
-// Child dataset:
-{
-  "name": "childDaterange",
-  "display": "Child Daterange",
-  "type": "daterange",
-  "filter": {
-    "type": "daterange"
-  }
-}
-```
-
-Produces two separate filters:
-
-```txt
-Parent Daterange
-Child Daterange
-```
+Both filters would appear in the filter panel, allowing users to select different date ranges for each dashboard.
 
 Each filter only affects the dataset in which it is defined.
 
 ### Shared filters
 
-Use the same ID when filters should be merged.
+Use the same filter ID when filters should be shared between dashboard variants.
 
-```js
-// Parent dataset:
-{
-  "name": "sharedDaterange",
-  "display": "Shared Daterange",
-  "type": "daterange",
-  "filter": {
-    "type": "daterange"
-  }
-}
+For example, if both the parent and child dashboards define a `date` filter, these can be merged into a single shared filter.
 
-// Child dataset:
-{
-  "name": "sharedDaterange",
-  "display": "Shared Daterange",
-  "type": "daterange",
-  "filter": {
-    "type": "daterange"
-  }
-}
-```
+Users select a date range once, and the selected value is applied to both datasets.
 
-Produces a single filter:
+Shared filters must have compatible configurations. See [Merging dashboard filters](#merging-dashboard-filters) for the rules and examples.
 
-```txt
-Shared Daterange
-```
+<hr class='dpr-docs-hr'/>
 
-The resulting filter will be applied to all datasets that define that filter.
+## Merging dashboard filters
+
+When multiple dashboard variants define compatible filters with the same ID, those filters are merged into a single shared filter.
+
+This allows users to apply the same filter value across multiple datasets without having to configure each filter separately.
+
+Filters must meet certain compatibility requirements before they can be merged. Some settings must match exactly, while others can be combined.
+
+This section explains the merging rules, with examples of valid and invalid configurations.
+
+### Contents
+
+- [Filter compatibility](#filter-compatibility)
+- [Default values](#default-values)
+- [Static options](#static-options)
+- [Date range constraints](#date-range-constraints)
+- [Configuration errors](#configuration-errors)
+
+<hr class='dpr-docs-hr'/>
 
 ### Filter compatibility
 
@@ -124,30 +85,25 @@ Filters with the same ID must have compatible configurations to be merged.
 The following rules apply:
 
 - **Filter type:** Filters must have the same type.
-- **Interactive status:** Interactive and non-interactive filters are handled separately and can share the same ID.
+- **Interactive status:** Interactive filters and pre-filters are handled separately. They can share the same ID without being merged.
+- **Mandatory filters:** If any filter is mandatory, the merged filter will also be mandatory.
 - **Default values:** If multiple filters define default values, those values must match.
 - **Static options:** Filters that support static options must define identical options, including their names, display values and order.
 - **Date range constraints:** Date range filters must have overlapping ranges where `min` and `max` are configured.
+
+For more information about default values, static options and date range constraints, see the sections below.
 
 If filters with the same ID have incompatible configurations, the dashboard will fail validation and display an error explaining the conflicts.
 
 Authors should use different filter IDs when filters need different configurations or should operate independently.
 
-#### Interactive and non-interactive filters
-
-Interactive filters and pre-filters are rendered in separate views.
-
-This means filters can share the same ID while having different interactive settings without causing a conflict.
-
-For example, a parent dashboard could define an interactive `date` filter while a child dashboard defines a non-interactive `date` filter.
-
-These filters will remain separate and will not be merged.
+<hr class='dpr-docs-hr'/>
 
 ### Default values
 
-When using the same filter ID across multiple dashboard variants, default values should also be consistent.
+When using the same filter ID across multiple dashboard variants, default values should be consistent.
 
-The following configurations will be merged:
+If only one filter defines a default value, that value is used by the merged filter. If multiple filters define defaults, those values must match.
 
 #### No defaults
 
@@ -252,7 +208,7 @@ For example:
 
 This will produce a validation error:
 
-```js
+```txt
 Cannot merge dashboard filters:
 - Filter 'date': default values do not match
 ```
@@ -262,45 +218,7 @@ To resolve this, authors should either:
 - Use matching default values to create a shared filter.
 - Use different filter IDs to create separate filters.
 
-### Mandatory filters
-
-When filters are merged, the resulting filter is mandatory if any of the original filters are mandatory.
-
-For example:
-
-```js
-// Parent dataset:
-{
-  "name": "establishment",
-  "mandatory": false,
-  "filter": {
-    "type": "Select"
-  }
-}
-
-// Child dataset:
-{
-  "name": "establishment",
-  "mandatory": true,
-  "filter": {
-    "type": "Select"
-  }
-}
-```
-
-Produces:
-
-```js
-{
-  "name": "establishment",
-  "mandatory": true,
-  "filter": {
-    "type": "Select"
-  }
-}
-```
-
-This ensures that the requirements of every dataset sharing the filter are respected.
+<hr class='dpr-docs-hr'/>
 
 ### Static options
 
@@ -358,7 +276,7 @@ If the options differ in name, display value or order, the filters cannot be mer
 
 The dashboard will fail validation:
 
-```js
+```txt
 Cannot merge dashboard filters:
 - Filter 'status': static options do not match
 ```
@@ -366,6 +284,8 @@ Cannot merge dashboard filters:
 Authors should ensure that shared filters define identical static options.
 
 If different options are required, use different filter IDs.
+
+<hr class='dpr-docs-hr'/>
 
 ### Date range constraints
 
@@ -433,7 +353,7 @@ These ranges do not overlap, so there is no valid date range that can be applied
 
 The dashboard will fail validation:
 
-```js
+```txt
 Cannot merge dashboard filters:
 - Filter 'date': date ranges do not overlap (min: 2023-01-01, max: 2021-12-31)
 ```
@@ -485,6 +405,8 @@ If the default range falls entirely outside the merged bounds, the default value
 
 Authors should ensure that default values are appropriate for the date constraints defined across all dashboard variants.
 
+<hr class='dpr-docs-hr'/>
+
 ### Configuration errors
 
 When filters with the same ID have incompatible configurations, the dashboard will fail validation.
@@ -493,7 +415,7 @@ The system collects all filter merge validation errors and reports them together
 
 For example:
 
-```js
+```txt
 Cannot merge dashboard filters:
 - Filter 'establishment': static options do not match
 - Filter 'date': default values do not match

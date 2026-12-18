@@ -59,9 +59,8 @@ class RequestedReportService extends ReportStoreService {
     if (index === -1) {
       return
     }
-    let report: RequestedReport = userConfig.requestedReports[index]
-    if (report) report = this.updateDataByStatus(report, status, errorMessage)
-    userConfig.requestedReports[index] = report
+    const report = userConfig.requestedReports[index]
+    userConfig.requestedReports[index] = this.updateDataByStatus(report, status, errorMessage)
     await this.saveState(userId, userConfig)
   }
 
@@ -145,26 +144,25 @@ class RequestedReportService extends ReportStoreService {
    */
   async cleanList(userId: string, viewedReports: StoredReportData[]) {
     const userConfig = await this.getState(userId)
-    const allRequested = userConfig.requestedReports
-    const viewedRequestedReports = allRequested.filter(requestedReport => {
-      return requestedReport.timestamp.lastViewed !== undefined
+
+    const originalCount = userConfig.requestedReports.length
+
+    userConfig.requestedReports = userConfig.requestedReports.filter(requestedReport => {
+      const { executionId, timestamp } = requestedReport
+
+      if (!timestamp.lastViewed || !executionId) {
+        return true
+      }
+
+      return viewedReports.some(report => report.executionId === executionId)
     })
 
-    let count = 0
-    await Promise.all(
-      viewedRequestedReports.map(async viewedRequestReport => {
-        const { executionId } = viewedRequestReport
-        const viewedReport = viewedReports.find(report => {
-          const { executionId: viewedExecutionId } = report
-          return viewedExecutionId && viewedExecutionId === executionId
-        })
-        if (!viewedReport && executionId) {
-          await this.removeReport(executionId, userId)
-          count += 1
-        }
-      }),
-    )
-    if (count > 0) logger.info(`RequestedReports: Removed ${count} stale reports from list`)
+    const removedCount = originalCount - userConfig.requestedReports.length
+
+    if (removedCount > 0) {
+      await this.saveState(userId, userConfig)
+      logger.info(`RequestedReports: Removed ${removedCount} stale reports from list`)
+    }
   }
 
   setReportUrl(report: RequestedReport) {
@@ -237,13 +235,13 @@ class RequestedReportService extends ReportStoreService {
    * @memberof RequestedReportService
    */
   removeDuplicateRequestedReports = async (userId: string): Promise<string[]> => {
-    const reports = await this.getAllReports(userId)
+    const userConfig = await this.getState(userId)
+    const reports = userConfig.requestedReports
 
     if (reports.length < 2) {
       return []
     }
 
-    // Get the newest report
     const latest = reports[0]
     const latestFilters = latest.url?.request?.search?.trim() ?? ''
 
@@ -253,21 +251,29 @@ class RequestedReportService extends ReportStoreService {
       }
 
       const sameReport = report.reportId === latest.reportId && report.id === latest.id
+
       if (!sameReport) {
         return false
       }
 
       const reportFilters = report.url?.request?.search?.trim() ?? ''
+
       return report.executionId === latest.executionId || reportFilters === latestFilters
     })
 
-    await Promise.all(
-      duplicates.map(({ executionId }) => {
-        return this.removeReport(executionId || '', userId)
-      }),
-    )
+    if (duplicates.length === 0) {
+      return []
+    }
 
-    return duplicates.map(({ executionId }) => executionId || '')
+    const duplicateExecutionIds = duplicates.map(report => report.executionId || '')
+
+    userConfig.requestedReports = reports.filter((report, index) => {
+      return index === 0 || !duplicates.includes(report)
+    })
+
+    await this.saveState(userId, userConfig)
+
+    return duplicateExecutionIds
   }
 }
 

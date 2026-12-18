@@ -8,6 +8,8 @@ subsection: Visualisation definition
 
 The `doughnut` chart visualisation type represents data as a doughnut chart visualisation.
 
+## Contents
+
 - [When to use](#when-to-use)
 - [When not to use](#when-not-to-use)
 - [Definition](#definition)
@@ -15,7 +17,7 @@ The `doughnut` chart visualisation type represents data as a doughnut chart visu
 
 <hr class='dpr-docs-hr'/>
 
-# When to use
+## When to use
 
 Use a doughnut chart when you want to show how individual categories contribute to a single whole. Doughnut charts work best when the goal is to communicate proportions, share, or relative distribution at a glance.
 Choose a doughnut chart when:
@@ -30,7 +32,7 @@ Pie charts are especially effective when clarity of overall composition is more 
 
 <hr class='dpr-docs-hr'/>
 
-# When not to use
+## When not to use
 
 Avoid using a doughnut chart when:
 
@@ -46,7 +48,7 @@ Avoid using a doughnut chart when:
 
 <hr class='dpr-docs-hr'/>
 
-# Definition
+## Definition
 
 ```js
 {
@@ -64,7 +66,7 @@ See the [Targeting data](/dashboards/visualisations/visualisation-dataset) for a
 
 <hr class='dpr-docs-hr'/>
 
-# Examples
+## Examples
 
 - [Example 1](#example-1)
 - [Example 2](#example-2)
@@ -80,7 +82,7 @@ See the [Targeting data](/dashboards/visualisations/visualisation-dataset) for a
 
 <hr class='dpr-docs-hr'/>
 
-# Example 1
+## Example 1
 
 ### Definition
 
@@ -137,7 +139,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Example 2
+## Example 2
 
 ### Definition
 
@@ -201,7 +203,7 @@ This will produce the following chart visualisation
 
 <img src="/assets/images/charts/doughnut/doughnut2.png" alt="" width="700" style="margin-bottom: 30px"/>
 
-# Example 3
+## Example 3
 
 ### Definition
 

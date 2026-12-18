@@ -53,6 +53,7 @@ code {
 
 .language-javascript,
 .language-js,
+.language-txt,
 .language-scss,
 .language-html,
 .language-jinja {
@@ -170,4 +171,18 @@ table {
 
 .dpr-docs-sub-nav__bullet {
   margin-right: 10px;
+}
+
+h3 {
+  margin-top: govuk-spacing(6);
+}
+
+.dpr-sidbar-section-titles {
+  color: govuk-functional-colour('secondary-text');
+  margin-top: govuk-spacing(5);
+  margin-bottom: govuk-spacing(3);
+}
+
+.dpr-sidbar-section-titles--top {
+  margin-top: govuk-spacing(7);
 }

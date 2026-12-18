@@ -22,7 +22,7 @@ Reports and dashboards are configured through Data Product Definitions (DPDs), w
 
 While this documentation includes examples of DPD configuration where relevant, it focuses on how the frontend library uses these definitions and the functionality it provides.
 
-For comprehensive guidance on creating and configuring Data Product Definitions, refer to the dedicated DPD documentation.
+For comprehensive guidance on creating and configuring Data Product Definitions, refer to the dedicated [DPD documentation](https://github.com/ministryofjustice/hmpps-digital-prison-reporting-data-product-definitions-schema).
 
 ## Using the Library
 

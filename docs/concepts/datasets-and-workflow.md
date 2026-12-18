@@ -4,6 +4,20 @@ title: Datasets and data flow
 subsection: Platform Concept
 ---
 
+## Contents
+
+- [Overview](#overview)
+- [Master datasets](#master-datasets)
+- [Datasets and reporting](#datasets-and-reporting)
+- [Retrieving data](#retrieving-data)
+- [Stored datasets and table IDs](#stored-datasets-and-table-ids)
+- [Filtering and data flow](#filtering-and-data-flow)
+- [Data freshness](#data-freshness)
+- [Performance considerations](#performance-considerations)
+- [Summary](#summary)
+
+<hr class='dpr-docs-hr'/>
+
 ## Overview
 
 The reporting system separates the process of retrieving and preparing data from the process of presenting it.
@@ -15,6 +29,8 @@ Each report or dashboard definition is backed by a single dataset. Data can be r
 Reports and dashboards should use focused datasets with simple queries wherever possible. Keeping datasets small and queries straightforward helps improve performance, particularly when working with large volumes of data.
 
 Where dashboards require multiple datasets, parent-child dashboards allow them to be presented together without combining them into a single dataset.
+
+<hr class='dpr-docs-hr'/>
 
 ## Master datasets
 
@@ -30,6 +46,8 @@ To manage this, the reporting system supports two approaches to retrieving data:
 - **Asynchronous requests:** Query the master dataset to create a smaller, stored subset that can be used for subsequent queries.
 
 Both approaches use the same underlying data but differ in how it is retrieved, stored and accessed.
+
+<hr class='dpr-docs-hr'/>
 
 ## Datasets and reporting
 
@@ -68,6 +86,8 @@ This means:
 This avoids the need to create a single large, complex dataset to support every visualisation.
 
 Where possible, authors should favour smaller, focused datasets and use parent-child dashboards when information from multiple datasets needs to be presented together.
+
+<hr class='dpr-docs-hr'/>
 
 ## Retrieving data
 
@@ -113,6 +133,8 @@ This avoids repeatedly querying the full master dataset and can significantly im
 
 For more information, see [Asynchronous requests](./asynchronous-requests).
 
+<hr class='dpr-docs-hr'/>
+
 ## Stored datasets and table IDs
 
 Stored datasets are created as part of the asynchronous request process.
@@ -146,6 +168,8 @@ For example:
 
 The table ID allows the system to reuse the prepared data throughout the lifetime of the request.
 
+<hr class='dpr-docs-hr'/>
+
 ## Filtering and data flow
 
 Filters determine which records are retrieved and displayed.
@@ -176,6 +200,8 @@ Instead, they query the existing data source:
 This distinction is important because it affects both the data available for filtering and the time taken to retrieve results.
 
 For more information, see [Filtering](./filtering).
+
+<hr class='dpr-docs-hr'/>
 
 ## Data freshness
 
@@ -210,6 +236,8 @@ After this period, the request expires and the stored data can no longer be view
 Users must refresh the report or dashboard to submit a new request and retrieve fresh data.
 
 This prevents stored datasets from being used indefinitely and encourages users to work with up-to-date information.
+
+<hr class='dpr-docs-hr'/>
 
 ## Performance considerations
 
@@ -263,6 +291,8 @@ Synchronous requests may be suitable for smaller datasets and simple queries tha
 Asynchronous requests are generally better suited to larger datasets or more complex reporting requirements, where preparing a reusable dataset can improve performance.
 
 Both approaches provide access to reporting data, but asynchronous requests offer additional flexibility by separating data preparation from data interaction.
+
+<hr class='dpr-docs-hr'/>
 
 ## Summary
 

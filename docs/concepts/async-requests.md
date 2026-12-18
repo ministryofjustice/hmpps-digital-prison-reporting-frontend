@@ -10,6 +10,13 @@ Asynchronous requests are the primary method used throughout the system, offerin
 
 Unlike synchronous requests, which require users to wait for the request to complete, asynchronous requests are processed in the background. This allows users to leave the page and return when their data is ready.
 
+## Contents
+
+- [How asynchronous requests work](#how-asynchronous-requests-work)
+- [Why use asynchronous requests](#why-use-asynchronous-requests)
+
+<hr class='dpr-docs-hr'/>
+
 ## How asynchronous requests work
 
 When a user requests a report or dashboard, the system processes the request in the background, prepares the required data and stores it for viewing.
@@ -91,7 +98,9 @@ Expired reports and dashboards must be refreshed to create a new request and ret
 
 This ensures that users do not continue working with outdated datasets indefinitely.
 
-## Why use asynchronous requests?
+<hr class='dpr-docs-hr'/>
+
+## Why use asynchronous requests
 
 Asynchronous processing provides several benefits:
 

@@ -1,25 +1,25 @@
 import { Request, Response } from 'express'
-import { FilterType } from './filter-input/enum'
 import type { components } from '../../types/api'
+import { FilterType } from './filter-input/enum'
 import type { FilterOption } from './filter-input/types'
 import type {
   DateFilterValue,
-  FilterValueType,
   DateRangeFilterValue,
   FilterValue,
-  MultiselectFilterValue,
-  GranularDateRangeFilterValue,
+  FilterValueType,
   FilterValueWithOptions,
+  GranularDateRangeFilterValue,
+  MultiselectFilterValue,
 } from './types'
 
-import DateRangeInputUtils from '../_inputs/date-range/utils'
-import DateInputUtils from '../_inputs/date-input/utils'
-import GranularDateRangeInputUtils from '../_inputs/granular-date-range/utils'
-import AutocompleteUtils from '../_inputs/autocomplete-text-input/utils'
-import MultiSelectUtils from '../_inputs/multi-select/utils'
 import { setUserContextDefaults } from '../../utils/Personalisation/personalisationUtils'
-import { RenderFiltersReturnValue } from '../_async/async-filters-form/types'
 import SortHelper from '../_async/async-filters-form/sortByTemplate'
+import { RenderFiltersReturnValue } from '../_async/async-filters-form/types'
+import AutocompleteUtils from '../_inputs/autocomplete-text-input/utils'
+import DateInputUtils from '../_inputs/date-input/utils'
+import DateRangeInputUtils from '../_inputs/date-range/utils'
+import GranularDateRangeInputUtils from '../_inputs/granular-date-range/utils'
+import MultiSelectUtils from '../_inputs/multi-select/utils'
 
 /**
  * Given a FilterValue[], will update the values to match the req.query values if present
@@ -29,6 +29,7 @@ import SortHelper from '../_async/async-filters-form/sortByTemplate'
  * @param {string} [prefix='filters.']
  * @return {*}  {FilterValue[]}
  */
+
 export const setFilterValuesFromRequest = (
   filters: FilterValue[],
   req: Request,
@@ -283,6 +284,21 @@ export const getSortByFromDefinition = (fields: components['schemas']['FieldDefi
   return []
 }
 
+/**
+ * Sets the sort values from request query params if present,
+ * overriding any definition defaults.
+ */
+export const setSortByFromRequest = (sortBy: FilterValue[], req: Request): FilterValue[] => {
+  return sortBy.map(sort => {
+    const queryValue = req.query[sort.name]
+
+    return {
+      ...sort,
+      value: typeof queryValue === 'string' ? queryValue : sort.value,
+    }
+  })
+}
+
 const orderFilters = (filterValues: FilterValue[]) => {
   const noIndexFilters = filterValues.filter(f => f.index === undefined)
   const indexFilters = filterValues.filter(f => f.index !== undefined)
@@ -340,13 +356,16 @@ export const getRequestFilters = async (
   // 1. Get filters from definition with default values
   let filters = getFiltersFromDefinition(fields, false)
 
-  // 2. Get the sort from the definition
-  const sortBy = getSortByFromDefinition(fields)
+  // 2. Get sort values and defaults from definition
+  let sortBy = getSortByFromDefinition(fields)
 
-  // 3. Update filter values with user context values. eg. establishmnent code
+  // 3. Override sort values with query parameters
+  sortBy = setSortByFromRequest(sortBy, req)
+
+  // 4. Update filter values with user context values. eg. establishment code
   filters = setUserContextDefaults(res, filters)
 
-  // 4. Overwrite filter values with query param values
+  // 5. Override filter values with query parameters
   filters = setFilterValuesFromRequest(filters, req)
 
   return {

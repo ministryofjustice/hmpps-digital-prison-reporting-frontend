@@ -1,7 +1,11 @@
 import { resetFeatureFlags } from 'test-app/routes/integrationTests/appStateUtils'
-import { checkA11y, executeReportStubs, selectAutocompleteOption } from '../../../../../../cypress-tests/cypressUtils'
+import {
+  checkA11y,
+  executeReportStubs,
+  selectAutocompleteOption,
+} from '../../../../../../../cypress-tests/cypressUtils'
 
-describe('Request a report', () => {
+describe('Request a report - filtering', () => {
   const path = '/embedded/platform/dpr/request-report/report/request-examples/request-example-success/filters'
   const orderPath = '/embedded/platform/dpr/request-report/report/feature-testing/feature-testing-filter-order/filters'
   let field2: Cypress.Chainable<JQuery<HTMLElement>>

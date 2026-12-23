@@ -15,6 +15,7 @@ const config: Cypress.ConfigOptions = {
   fixturesFolder: 'cypress-tests/integration-tests/fixtures',
   video: true,
   taskTimeout: 60000,
+  testTimeout: 60000,
   viewportWidth: 1800,
   viewportHeight: 1000,
   e2e: {

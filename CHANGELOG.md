@@ -1,5 +1,9 @@
 Below you can find the changes included in each release.
 
+## 9.21.4
+
+- Bugfix: Default sort column now populated from query params when requesting a report
+
 ## 9.21.3
 
 Redis service fixes that address the following issues:
@@ -11,7 +15,7 @@ Redis service fixes that address the following issues:
 
 ## 9.21.2
 
-- Bug fix: Redis reports array is undefined. Fallback to empty array.
+- Bugfix: Redis reports array is undefined. Fallback to empty array.
 
 ## 9.21.1
 

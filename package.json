@@ -59,7 +59,7 @@
     "int-test-cucumber": "cypress run --config-file cypress-tests/integration-tests/cypress.config.js",
     "int-test-cucumber-ui": "cypress open --config-file cypress-tests/integration-tests/cypress.config.js",
     "int-test": "concurrently -k -s first -p \"[{name}]\" -n \"wiremock, cypress\" -c \"yellow, cyan\" \"wiremock --port 9091 --global-response-templating\" \"cypress run --config-file cypress.config.ts\"",
-    "int-test-ui": "concurrently -k -s first -p \"[{name}]\" -n \"wiremock, cypress\" -c \"yellow, cyan\" \"wiremock --port 9091 --global-response-templating\" \"cypress open --e2e --browser electron --config-file cypress.config.ts\"",
+    "int-test-ui": "concurrently -k -s first -p \"[{name}]\" -n \"wiremock, cypress\" -c \"yellow, cyan\" \"wiremock --port 9091 --global-response-templating\" \"cypress open --e2e --config-file cypress.config.ts\"",
     "int:test": "cypress run --config-file cypress-tests/integration-tests/cypress.config.js && npm run int-test",
     "clean": "rm -rf dist && rm -rf dist-docs && rm -rf dist-test-app && rm -rf node_modules",
     "clean-dist": "rm -rf dist && rm -rf dist-docs && rm -rf dist-test-app",
@@ -197,8 +197,8 @@
     "axe-core": "^4.12.0",
     "chokidar": "^6.0.0",
     "concurrently": "^10.0.3",
-    "cypress": "15.21.1",
-    "cypress-axe": "^1.6.0",
+    "cypress": "16.6.0",
+    "cypress-axe": "^1.7.0",
     "esbuild": "^0.28.1",
     "esbuild-plugin-clean": "^1.0.1",
     "esbuild-plugin-copy": "^2.1.1",
@@ -243,6 +243,9 @@
     "wiremock": "^3.13.1"
   },
   "overrides": {
+    "cypress-axe": {
+      "cypress": "$cypress"
+    },
     "nunjucks": {
       "chokidar": "^6.0.0"
     }

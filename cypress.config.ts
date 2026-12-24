@@ -8,12 +8,14 @@ import reportingStubs from './cypress-tests/mockApis/reporting'
 import { deleteStub, resetRedis, resetStubs } from './cypress-tests/mockApis/wiremock'
 
 const config: Cypress.ConfigOptions = {
+  defaultBrowser: 'chrome',
   chromeWebSecurity: false,
   videosFolder: 'cypress-tests/integration-tests/videos',
   screenshotsFolder: 'cypress-tests/integration-tests/screenshots',
   fixturesFolder: 'cypress-tests/integration-tests/fixtures',
   video: true,
   taskTimeout: 60000,
+  testTimeout: 60000,
   viewportWidth: 1800,
   viewportHeight: 1000,
   e2e: {

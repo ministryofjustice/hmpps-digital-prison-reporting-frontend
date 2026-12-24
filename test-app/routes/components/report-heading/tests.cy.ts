@@ -15,13 +15,15 @@ context('Search component', () => {
     cy.url().should('have.string', '/refreshme')
 
     cy.visit(path)
+    cy.window().then(win => {
+      cy.stub(win.navigator.clipboard, 'writeText').as('clipboardWrite').resolves()
+    })
+
     cy.findByRole('button', { name: /Copy report link/ })
       .should('be.visible')
       .click()
-    cy.window().then(async window => {
-      const clipboard = await window.navigator.clipboard.readText()
-      expect(clipboard).to.equal('/copyme')
-    })
+
+    cy.get('@clipboardWrite').should('have.been.calledOnceWithExactly', '/copyme')
 
     // One button per download format, both posting the same form.
     cy.findByRole('button', { name: /Download Excel/ }).should('be.visible')

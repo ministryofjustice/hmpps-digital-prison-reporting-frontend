@@ -291,6 +291,10 @@ context('Viewing a report', () => {
             cy.findAllByRole('link', { name: /Next/ }).click()
           })
 
+        // Note: Using the custom isVisibleToUser check here as we want to check that clicking the "Next" anchor scrolls to the related heading but hides the previous content from view.
+        // However, the default be.visible check considers text out of viewport still visible, so this check would always be true.
+        // The custom isVisibleToUser addresses this as it will check the heading is visible to a user but will still fail as expected when scrolled out of view.
+
         cy.findByRole('heading', { name: /First: Two, Second: B, Third: 2.3 7 results/ })
           .isVisibleToUser({ checkWithinViewport: true })
           .should('be.false')

@@ -192,6 +192,9 @@ context('Inputs: multiselect', () => {
       startReportRequest(reportDetails)
       cy.findByRole('heading', { level: 1, name: /Request report/ }).should('be.visible')
       cy.findByRole('link', { name: /View full list/ }).should('be.visible')
+
+      // Note: Using the custom isVisibleToUser check here as we want to check that checkboxes are hidden out of view by scroll.
+      // We cannot use the default be.visible check as they are still considered visible this way, even when checkboxes are scrolled out of view.
       cy.findByLabelText('Value 16').then($checkbox => {
         cy.get(`label[for="${$checkbox.attr('id')}"]`)
           .isVisibleToUser()

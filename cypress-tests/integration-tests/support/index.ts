@@ -50,6 +50,8 @@ const isCovered = (el: HTMLElement): boolean => {
 
 // Cypress v16 now considers elements that have been clipped/moved out of view as visible: https://docs.cypress.io/app/core-concepts/interacting-with-elements
 // This function does the usual visibility check plus verifies that element is not visually covered
+// Each usage of this visibility function per test should be documented
+// so that it’s clear why this is being used instead of the built-in be.visible check
 Cypress.Commands.addQuery('isVisibleToUser', function (options: IsVisibleToUserOptions = {}) {
   const { checkWithinViewport = false } = options
 

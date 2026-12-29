@@ -1,5 +1,9 @@
 Below you can find the changes included in each release.
 
+## 9.21.5
+
+- Upgrade cypress to v16
+
 ## 9.21.4
 
 - Bugfix: Default sort column now populated from query params when requesting a report

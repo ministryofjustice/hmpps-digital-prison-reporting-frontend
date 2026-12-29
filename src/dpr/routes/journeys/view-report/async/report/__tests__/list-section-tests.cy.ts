@@ -291,8 +291,16 @@ context('Viewing a report', () => {
             cy.findAllByRole('link', { name: /Next/ }).click()
           })
 
-        cy.findByRole('heading', { name: /First: Two, Second: B, Third: 2.3 7 results/ }).should('not.be.visible')
-        cy.findByRole('heading', { name: /First: Two, Second: A, Third: 1.7 3 results/ }).should('be.visible')
+        // Note: Using the custom isVisibleToUser check here as we want to check that clicking the "Next" anchor scrolls to the related heading but hides the previous content from view.
+        // However, the default be.visible check considers text out of viewport still visible, so this check would always be true.
+        // The custom isVisibleToUser addresses this as it will check the heading is visible to a user but will still fail as expected when scrolled out of view.
+
+        cy.findByRole('heading', { name: /First: Two, Second: B, Third: 2.3 7 results/ })
+          .isVisibleToUser({ checkWithinViewport: true })
+          .should('be.false')
+        cy.findByRole('heading', { name: /First: Two, Second: A, Third: 1.7 3 results/ })
+          .isVisibleToUser({ checkWithinViewport: true })
+          .should('be.true')
 
         cy.findAllByLabelText(/First: Two, Second: A, Third: 1.7 3 results/)
           .eq(0)
@@ -301,8 +309,12 @@ context('Viewing a report', () => {
             cy.findAllByRole('link', { name: /Next/ }).click()
           })
 
-        cy.findByRole('heading', { name: /First: Two, Second: A, Third: 1.7 3 results/ }).should('not.be.visible')
-        cy.findByRole('heading', { name: /First: One, Second: B, Third: 2.3 6 results/ }).should('be.visible')
+        cy.findByRole('heading', { name: /First: Two, Second: A, Third: 1.7 3 results/ })
+          .isVisibleToUser({ checkWithinViewport: true })
+          .should('be.false')
+        cy.findByRole('heading', { name: /First: One, Second: B, Third: 2.3 6 results/ })
+          .isVisibleToUser({ checkWithinViewport: true })
+          .should('be.true')
 
         cy.findAllByLabelText(/First: One, Second: B, Third: 2.3 6 results/)
           .eq(0)
@@ -311,7 +323,9 @@ context('Viewing a report', () => {
             cy.findAllByRole('link', { name: /Prev/ }).click()
           })
 
-        cy.findByRole('heading', { name: /First: Two, Second: A, Third: 1.7 3 results/ }).should('be.visible')
+        cy.findByRole('heading', { name: /First: Two, Second: A, Third: 1.7 3 results/ })
+          .isVisibleToUser({ checkWithinViewport: true })
+          .should('be.true')
 
         cy.findAllByLabelText(/First: Two, Second: A, Third: 1.7 3 results/)
           .eq(0)
@@ -320,7 +334,9 @@ context('Viewing a report', () => {
             cy.findAllByRole('link', { name: /Prev/ }).click()
           })
 
-        cy.findByRole('heading', { name: /First: Two, Second: B, Third: 2.3 7 results/ }).should('be.visible')
+        cy.findByRole('heading', { name: /First: Two, Second: B, Third: 2.3 7 results/ })
+          .isVisibleToUser({ checkWithinViewport: true })
+          .should('be.true')
 
         cy.findAllByLabelText(/First: Two, Second: B, Third: 2.3 7 results/)
           .eq(0)
@@ -328,7 +344,9 @@ context('Viewing a report', () => {
             cy.findAllByRole('link', { name: /Go to End/ }).click()
           })
 
-        cy.findByRole('heading', { name: /First: One, Second: A, Third: 1.7 4 results/ }).should('be.visible')
+        cy.findByRole('heading', { name: /First: One, Second: A, Third: 1.7 4 results/ })
+          .isVisibleToUser({ checkWithinViewport: true })
+          .should('be.true')
 
         cy.findAllByLabelText(/First: Two, Second: B, Third: 2.3 7 results/)
           .eq(0)
@@ -336,8 +354,12 @@ context('Viewing a report', () => {
             cy.findAllByRole('link', { name: /Return to Top/ }).click()
           })
 
-        cy.findByRole('heading', { name: /First: Two, Second: B, Third: 2.3 7 results/ }).should('be.visible')
-        cy.findByRole('heading', { name: /First: One, Second: A, Third: 1.7 4 results/ }).should('not.be.visible')
+        cy.findByRole('heading', { name: /First: Two, Second: B, Third: 2.3 7 results/ })
+          .isVisibleToUser({ checkWithinViewport: true })
+          .should('be.true')
+        cy.findByRole('heading', { name: /First: One, Second: A, Third: 1.7 4 results/ })
+          .isVisibleToUser({ checkWithinViewport: true })
+          .should('be.false')
       })
     })
 

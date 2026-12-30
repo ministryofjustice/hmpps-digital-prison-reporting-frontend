@@ -5,22 +5,22 @@ import { ChartDetails } from '../../types/Charts'
 import { DashboardDataResponse } from '../../types/Metrics'
 import DatasetHelper from '../../utils/Dashboards/VisualisationDatasetHelper'
 import {
-  DashboardVisualisationCardData,
+  DashboardVisualisationConfig,
   DashboardVisualisationData,
   DashboardVisualisationType,
   MoJTable,
 } from '../_dashboards/dashboard-visualisation/types'
 import { PartialDate } from '../_filters/types'
 import { Granularity } from '../_inputs/granular-date-range/types'
+import { getChartDetails } from './chart-details/utils'
+import { createSnapshotTable, createTimeseriesTable } from './chart-table/utils'
 import BarTimeseriesChart from './chart/bar-timeseries/BarTimeseriesChart'
 import BarChart from './chart/bar/BarChart'
+import { BoxPlotChart } from './chart/box-plot/BoxPlotChart'
 import DoughnutChart from './chart/doughnut/DoughnutChart'
-import MatrixChart from './chart/matrix/MatrixChart'
 import LineTimeseriesChart from './chart/line-timeseries/LineTimeseriesChart'
 import LineChart from './chart/line/LineChart'
-import { createSnapshotTable, createTimeseriesTable } from './chart-table/utils'
-import { BoxPlotChart } from './chart/box-plot/BoxPlotChart'
-import { getChartDetails } from './chart-details/utils'
+import MatrixChart from './chart/matrix/MatrixChart'
 
 dayjs.extend(weekOfYear)
 
@@ -28,17 +28,18 @@ export const createChart = (
   chartDefinition: components['schemas']['DashboardVisualisationDefinition'],
   rawData: DashboardDataResponse[],
   type: components['schemas']['DashboardVisualisationDefinition']['type'],
-): DashboardVisualisationCardData | undefined => {
+  dashboardMetadata: components['schemas']['DashboardDefinition']['metadata'],
+): DashboardVisualisationConfig | undefined => {
   let chart: DashboardVisualisationData | undefined
   let details: ChartDetails | undefined
 
-  const { dataSetRows, snapshotData } = getDataForSnapshotCharts(chartDefinition, rawData)
+  const { dataSetRows, snapshotData: dataset } = getDataForSnapshotCharts(chartDefinition, rawData)
   const tables: MoJTable[] = []
 
   if (dataSetRows.length) {
     switch (type) {
       case DashboardVisualisationType.BOX_PLOT: {
-        const boxPlotChart = new BoxPlotChart().withDefinition(chartDefinition).withData(snapshotData)
+        const boxPlotChart = new BoxPlotChart().withDefinition(chartDefinition).withData(dataset)
         chart = boxPlotChart.build()
         const statsTable = boxPlotChart.buildTable()
         tables.push(statsTable)
@@ -46,15 +47,15 @@ export const createChart = (
       }
 
       case DashboardVisualisationType.BAR:
-        chart = new BarChart().withDefinition(chartDefinition).withData(snapshotData).build()
+        chart = new BarChart().withDefinition(chartDefinition).withData(dataset).build()
         break
 
       case DashboardVisualisationType.DONUT:
-        chart = new DoughnutChart().withDefinition(chartDefinition).withData(snapshotData).build()
+        chart = new DoughnutChart().withDefinition(chartDefinition).withData(dataset).build()
         break
 
       case DashboardVisualisationType.LINE:
-        chart = new LineChart().withDefinition(chartDefinition).withData(snapshotData).build()
+        chart = new LineChart().withDefinition(chartDefinition).withData(dataset).build()
         break
 
       default:
@@ -64,13 +65,16 @@ export const createChart = (
     const table = createSnapshotTable(chartDefinition, dataSetRows)
     tables.push(table)
 
-    details = getChartDetails(chartDefinition, dataSetRows)
+    details = getChartDetails(chartDefinition, dataSetRows, dashboardMetadata)
   }
 
   return {
-    details,
-    tables,
-    chart,
+    chartData: {
+      details,
+      tables,
+      chart,
+    },
+    dataset,
   }
 }
 
@@ -78,9 +82,10 @@ export const createTimeseriesCharts = (
   chartDefinition: components['schemas']['DashboardVisualisationDefinition'],
   rawData: DashboardDataResponse[],
   type: components['schemas']['DashboardVisualisationDefinition']['type'],
+  dashboardMetadata: components['schemas']['DashboardDefinition']['metadata'],
   query: Record<string, string | string[]>,
   partialDate?: PartialDate,
-) => {
+): DashboardVisualisationConfig | undefined => {
   const tables: MoJTable[] = []
   let chart: DashboardVisualisationData | undefined
   let details: ChartDetails | undefined
@@ -94,22 +99,18 @@ export const createTimeseriesCharts = (
     })
   }
 
-  const { latestData, dataSetRows, timeseriesData } = getDataForTimeseriesCharts(chartDefinition, rawData)
+  const { latestData, dataSetRows, timeseriesData: dataset } = getDataForTimeseriesCharts(chartDefinition, rawData)
 
   if (dataSetRows.length) {
     switch (type) {
       case DashboardVisualisationType.MATRIX_TIMESERIES:
-        chart = new MatrixChart()
-          .withDefinition(chartDefinition)
-          .withGranularity(granularity)
-          .withData(timeseriesData)
-          .build()
+        chart = new MatrixChart().withDefinition(chartDefinition).withGranularity(granularity).withData(dataset).build()
         break
 
       case DashboardVisualisationType.LINE_TIMESERIES:
         chart = new LineTimeseriesChart()
           .withDefinition(chartDefinition)
-          .withData(timeseriesData)
+          .withData(dataset)
           .withPartialDate(partialDate)
           .build()
         break
@@ -117,7 +118,7 @@ export const createTimeseriesCharts = (
       case DashboardVisualisationType.BAR_TIMESERIES:
         chart = new BarTimeseriesChart()
           .withDefinition(chartDefinition)
-          .withData(timeseriesData)
+          .withData(dataset)
           .withPartialDate(partialDate)
           .build()
         break
@@ -126,16 +127,19 @@ export const createTimeseriesCharts = (
         break
     }
 
-    const table = createTimeseriesTable(chartDefinition, timeseriesData)
+    const table = createTimeseriesTable(chartDefinition, dataset)
     tables.push(table)
 
-    details = getChartDetails(chartDefinition, latestData, true)
+    details = getChartDetails(chartDefinition, latestData, dashboardMetadata, true)
   }
 
   return {
-    details,
-    tables,
-    chart,
+    chartData: {
+      details,
+      tables,
+      chart,
+    },
+    dataset,
   }
 }
 
@@ -152,7 +156,8 @@ const getDataForSnapshotCharts = (
   chartDefinition: components['schemas']['DashboardVisualisationDefinition'],
   rawData: DashboardDataResponse[],
 ) => {
-  const { columns } = chartDefinition
+  const { columns, options } = chartDefinition
+  const showLatest = options?.showLatest
 
   let dateColumn = DatasetHelper.getTimestampColumn(columns)
 
@@ -160,10 +165,13 @@ const getDataForSnapshotCharts = (
     dateColumn = undefined
   }
 
-  const latestData = DatasetHelper.getLatestDataset(rawData, dateColumn)
+  let dataset = rawData
+  if (showLatest === undefined || showLatest) {
+    dataset = DatasetHelper.getLatestDataset(rawData, dateColumn)
+  }
 
   // Pass latest data get the rows
-  const dataSetRows = DatasetHelper.getDatasetRows(chartDefinition, latestData)
+  const dataSetRows = DatasetHelper.getDatasetRows(chartDefinition, dataset)
 
   // Filter the rows to create the visualisation dataset
   const snapshotData = DatasetHelper.filterRowsByDisplayColumns(chartDefinition, dataSetRows, true)

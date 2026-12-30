@@ -7,6 +7,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   name: 'Bar - Merged dataset',
   description:
     'This dashboard represents example bar visualisations using a merged dataset. The dashboard aims to show all the options available to display a bar using a merged dataset.',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

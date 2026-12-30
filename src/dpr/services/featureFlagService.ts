@@ -1,7 +1,7 @@
 import { FliptClient, type ClientOptions, type EvaluationRequest } from '@flipt-io/flipt-client-js/node'
 import { Application } from 'express'
-import { captureException } from '@sentry/node'
 import { FeatureFlagConfig } from '../data/types'
+import { captureDprError } from '../utils/captureError'
 import {
   FEATURE_FLAG_NAMESPACE,
   getFeatureFlagFallbackState,
@@ -70,7 +70,7 @@ export class FeatureFlagService {
     }
 
     const client = await this.getClient().catch(error => {
-      captureException(error)
+      captureDprError(error)
       return undefined
     })
     if (!client) {
@@ -97,7 +97,7 @@ export class FeatureFlagService {
           }
         })
     } catch (error) {
-      captureException(error)
+      captureDprError(error)
       return results
     }
 

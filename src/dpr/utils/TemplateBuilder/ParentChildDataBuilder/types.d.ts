@@ -1,3 +1,4 @@
+import { components } from 'src/dpr/types/api'
 import { Cell } from '../../DataTableBuilder/types'
 
 export interface ChildData {
@@ -7,6 +8,7 @@ export interface ChildData {
 
 export interface DashboardParentChildData {
   id: string
+  metadata?: components['schemas']['MetaDataDefinition']
   data: DashboardDataResponse[]
   notFound?: boolean
 }

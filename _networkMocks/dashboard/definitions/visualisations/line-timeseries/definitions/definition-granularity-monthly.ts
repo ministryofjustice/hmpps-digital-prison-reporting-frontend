@@ -5,6 +5,10 @@ import * as LineCharts from '../vis-definitions/defintitions'
 export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'line-timeseries-visualisations-monthly-dataset',
   name: 'Line-timeseries - Monthly dataset',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   description: 'This dashboard represents example line-timeseries visualisations using a monthly dataset.',
   sections: [
     {

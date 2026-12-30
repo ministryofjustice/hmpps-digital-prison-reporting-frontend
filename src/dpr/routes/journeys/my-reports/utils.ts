@@ -77,7 +77,7 @@ export const getAllMyReports = async (
   const service = getService(type, services)
   const schema = getSchema(type)
 
-  const reports: StoredReportData[] = await service.getAllReports(userId)
+  const reports: StoredReportData[] = (await service.getAllReports(userId)) ?? []
 
   const results = await Promise.all(
     reports.map(async rawReport => {

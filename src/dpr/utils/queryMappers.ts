@@ -1,4 +1,8 @@
+import type { ParsedQs } from 'qs'
+import { FilterFieldWithVariant } from '../components/_dashboards/dashboard-filters/utils'
+import { components } from '../types/api'
 import { uiDateToApi } from './dateHelper'
+import { getFieldsWithInteractiveFilters, getFieldsWithPrerequestFilters } from './definitionUtils'
 
 // ------------------------------------------
 // Normalization
@@ -14,19 +18,22 @@ import { uiDateToApi } from './dateHelper'
  * @returns An array of strings representing the normalized parameter.
  */
 export const normalizeQueryStringArray = (
-  queryParamValue: string[] | string | Record<string, string> | undefined,
+  queryParamValue: string[] | string | ParsedQs | undefined,
 ): string[] | undefined => {
   if (queryParamValue == null) return undefined
 
   if (Array.isArray(queryParamValue)) return queryParamValue
 
   if (typeof queryParamValue === 'object') {
-    const obj = queryParamValue as Record<string, string>
+    const obj = queryParamValue
+
     const numericKeys = Object.keys(obj)
       .filter(k => /^\d+$/.test(k))
       .sort((a, b) => Number(a) - Number(b))
 
-    return numericKeys.length > 0 ? numericKeys.map(k => obj[k]) : undefined
+    const values = numericKeys.map(k => obj[k]).filter((value): value is string => typeof value === 'string')
+
+    return values.length > 0 ? values : undefined
   }
 
   return typeof queryParamValue === 'string' ? [queryParamValue] : undefined
@@ -71,6 +78,16 @@ export const qsToQueryObject = (qs: string, prefix?: string): Record<string, str
       return acc
     }, {})
 }
+
+/**
+ * Creates a query string of specified prefixes from a query object
+ *
+ * @param {(Record<string, string | string[]>)} query
+ * @param {string} prefix
+ * @return {*}  {string}
+ */
+export const queryObjectToQsByPrefix = (query: Record<string, string | string[]>, prefix: string): string =>
+  queryObjectToQs(Object.fromEntries(Object.entries(query).filter(([key]) => key.startsWith(prefix))))
 
 /**
  * Converts a query obect back to a querystring
@@ -205,8 +222,8 @@ export const formBodyToQs = (body: Record<string, unknown>, exclude: Set<string>
 export const formBodyToQueryObject = (
   body: Record<string, unknown>,
   exclude: Set<string> = DEFAULT_EXCLUDED_KEYS,
-): Record<string, string> => {
-  return Object.entries(body).reduce<Record<string, string>>((acc, [key, value]) => {
+): ParsedQs => {
+  return Object.entries(body).reduce<ParsedQs>((acc, [key, value]) => {
     if (exclude.has(key)) return acc
     if (value === undefined || value === null || value === '') return acc
 
@@ -224,3 +241,122 @@ export const formBodyToQueryObject = (
     return acc
   }, {})
 }
+
+// ------------------------------------------
+// Query to Field mappers
+// ------------------------------------------
+
+export interface InteractiveQueryStrings {
+  filters?: string | undefined
+  pagination?: string | undefined
+  columns?: string | undefined
+}
+
+/**
+ * Filters the query object to only include interactive ones
+ *
+ * @param {components['schemas']['FieldDefinition'][]} fields
+ * @param {ParsedQs} query
+ * @return {*}
+ */
+export const getInteractiveQueryStringRequest = (
+  fields: components['schemas']['FieldDefinition'][],
+  query: Record<string, string | string[]>,
+): InteractiveQueryStrings => {
+  const interactiveFilterKeys = new Set(getFieldsWithInteractiveFilters(fields).map(field => `filters.${field.name}`))
+
+  const interactiveQueryObject = Object.fromEntries(
+    Object.entries(query).filter(
+      ([key]) =>
+        key === 'columns' ||
+        key === 'selectedPage' ||
+        key === 'pageSize' ||
+        [...interactiveFilterKeys].some(filterKey => key === filterKey || key.startsWith(`${filterKey}.`)),
+    ),
+  )
+
+  return {
+    filters: queryObjectToQsByPrefix(interactiveQueryObject, 'filters.'),
+    columns: queryObjectToQsByPrefix(interactiveQueryObject, 'columns'),
+    pagination: getPagingQs(interactiveQueryObject),
+  }
+}
+
+/**
+ * Filters the query object to only include pre-request filters
+ *
+ * @param {components['schemas']['FieldDefinition'][]} fields
+ * @param {(Record<string, string | string[]>)} query
+ * @return {*}
+ */
+export const getPrerequestQueryRequest = (
+  fields: components['schemas']['FieldDefinition'][],
+  query: Record<string, string | string[]>,
+) => {
+  const prerequestFilterKeys = new Set(getFieldsWithPrerequestFilters(fields).map(field => `filters.${field.name}`))
+
+  return Object.fromEntries(
+    Object.entries(query).filter(
+      ([key]) =>
+        key === 'sortColumn' ||
+        key === 'sortedAsc' ||
+        [...prerequestFilterKeys].some(filterKey => key === filterKey || key.startsWith(`${filterKey}.`)),
+    ),
+  )
+}
+
+/**
+ * Given a query object, will return a query string of only the pagination options
+ *
+ * @param {(Record<string, string | string[]>)} query
+ */
+export const getPagingQs = (query: Record<string, string | string[]>): string => {
+  const pagingQuery = Object.fromEntries(
+    Object.entries(query).filter(([key]) => key === 'selectedPage' || key === 'pageSize'),
+  )
+
+  return queryObjectToQs(pagingQuery)
+}
+
+/**
+ * Given a query object, will return a query string of only the sort options
+ *
+ * @param {(Record<string, string | string[]>)} query
+ */
+export const getSortingQs = (query: Record<string, string | string[]>) =>
+  queryObjectToQs(
+    Object.fromEntries(Object.entries(query).filter(([key]) => key === 'sortColumn' || key === 'sortedAsc')),
+  )
+
+export const getParentParams = (
+  definition: components['schemas']['DashboardDefinition'],
+  fields: components['schemas']['FieldDefinition'][] | FilterFieldWithVariant[],
+  queryParams: ParsedQs,
+) => {
+  const parentFilterIds = new Set(
+    fields
+      .filter(field => !('variantId' in field) || field.variantId == null || field.variantId === definition.id)
+      .map(field => field.name),
+  )
+
+  return Object.fromEntries(Object.entries(queryParams).filter(([key]) => parentFilterIds.has(getFilterName(key))))
+}
+
+export const getChildQueryParams = (
+  childVariants: components['schemas']['DashboardDefinition'][],
+  fields: FilterFieldWithVariant[],
+  queryParams: ParsedQs,
+) => {
+  return (childVariants ?? []).map(child => {
+    const childFilterIds = new Set(
+      fields.filter(field => field.variantId == null || field.variantId === child.id).map(field => field.name),
+    )
+
+    return {
+      variantId: child.id,
+      query: Object.fromEntries(Object.entries(queryParams).filter(([key]) => childFilterIds.has(getFilterName(key)))),
+    }
+  })
+}
+
+const getFilterName = (key: string) => key.replace(/^filters\./, '').replace(/\.[^.]+$/, '')

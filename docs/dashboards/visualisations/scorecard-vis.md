@@ -14,18 +14,18 @@ A scorecard is used to display:
 - The data **trend** over time, within a user selected date range.
 - The RAG **score/status** for the presented value.
 
-**contents**
+## Contents
 
 - [When to use](#when-to-use)
 - [When not to use](#when-not-to-use)
 - [How it works](#how-it-works)
 - [Definition](#definition)
-- [Data assumptions](#data-assumptions)
+- [Data constraints](#data-constraints)
 - [Examples](#examples)
 
 <hr class='dpr-docs-hr'/>
 
-# When to use
+## When to use
 
 Use this visualisation type when:
 
@@ -34,7 +34,7 @@ Use this visualisation type when:
 
 <hr class='dpr-docs-hr'/>
 
-# When not to use
+## When not to use
 
 If you want to display a group of scorecards using a single visualisation definition you should use [Scorecard group](/dashboards/visualisations/scorecard-group)
 
@@ -45,15 +45,15 @@ Use [Scorecard group](/dashboards/visualisations/scorecard-group) when:
 
 <hr class='dpr-docs-hr'/>
 
-# How it works
+## How it works
 
-## Value
+### Value
 
 The metric value and description is taken from the value in the single `measure` column provided in the definition
 
 If timestamp data is present in the data, the value is taken from the latest data in the dataset
 
-## Score
+### Score
 
 The data score is represented as a colour to denote its status.
 
@@ -61,7 +61,7 @@ See [Data Scoring & Bucketing](/dashboards/visualisations/custom-buckets) for do
 
 If not data score or custom bucketing is found then the data score is not displayed.
 
-## Trend
+### Trend
 
 The trend data for the metric value is derived from the difference between the earliest and latest value in the dataset.
 
@@ -69,7 +69,7 @@ If no timestamp data is found then the trend is not displayed
 
 <hr class='dpr-docs-hr'/>
 
-# Definition
+## Definition
 
 ```js
 {
@@ -95,15 +95,17 @@ See [Custom buckets](/dashboards/visualisations/custom-buckets##custom-buckets) 
 
 <hr class='dpr-docs-hr'/>
 
-# Data assumptions
+## Data constraints
 
-- To display trend data, a date column must be present in the **parent data**
+- To display trend data, a date column must be present in the **master dataset**
 - Ensure that your measure includes a `type` of `timestamp` when specifying a timestamp measure.
 - The `timestamp` date format must be `YYYY-MM-DD`
 
+for more information on date formatting see [Data constraints](../data-constraints.md).
+
 <hr class='dpr-docs-hr'/>
 
-# Examples
+## Examples
 
 - [Simple scorecard](#simple-scorecard)
 - [Scorecard section](#scorecard-section)
@@ -115,7 +117,7 @@ See [Custom buckets](/dashboards/visualisations/custom-buckets##custom-buckets) 
 
 <hr class='dpr-docs-hr'/>
 
-# Simple scorecard
+## Simple scorecard
 
 This exmaple demonstrates how to define a scorecard in its simplest form.
 
@@ -153,7 +155,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Simple scorecard with filter
+## Simple scorecard with filter
 
 The example demonstrates how to a define scorecard that get its value by using the `filter` field
 
@@ -205,7 +207,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Scorecard with filter for alternate dataset
+## Scorecard with filter for alternate dataset
 
 ### Dataset
 
@@ -286,7 +288,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Scorecard section
+## Scorecard section
 
 Defining multiple `scorecard` visualisation types adjacent to each other within a section will create a scorecard group.
 
@@ -350,7 +352,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# RAG Scores
+## RAG Scores
 
 This examples display RAG scores within the scorecard:
 
@@ -427,7 +429,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Custom bucket colours
+## Custom bucket colours
 
 Define custom colours to your buckets:
 
@@ -516,7 +518,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Custom buckets
+## Custom buckets
 
 In this example custom buckets are defined in the definition to set the RAG scores for the scorecard value
 

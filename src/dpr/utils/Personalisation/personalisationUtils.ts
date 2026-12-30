@@ -10,10 +10,11 @@ import { FilterValue, FilterValueWithOptions } from '../../components/_filters/t
 import { defaultFilterValue } from './types'
 import { FiltersType } from '../../components/_filters/filtersTypeEnum'
 import { uiDateToApi } from '../dateHelper'
+import { ViewReportRouteParams } from 'src/dpr/routes/journeys/view-report/types'
 
 export const saveDefaults = async (type: FiltersType, res: Response, req: Request, services: Services) => {
   const { dprUser } = localsHelper.getValues(res)
-  const { reportId, id } = req.params as { reportId: string; id: string }
+  const { reportId, id } = req.params as ViewReportRouteParams
 
   const defaultValuesForReport = await getDefaultValues(req, res, services, type)
 

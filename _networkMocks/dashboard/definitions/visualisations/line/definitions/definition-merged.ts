@@ -7,6 +7,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   name: 'Line - Merged dataset',
   description:
     'This dashboard represents example Line visualisations using a merged dataset. The dashboard aims to show all the options available to display a Line using a merged dataset.',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

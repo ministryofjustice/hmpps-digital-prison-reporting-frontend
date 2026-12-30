@@ -383,13 +383,13 @@ export default class Report extends DataPresentation {
     const selectedPage = this.req.query?.['selectedPage']
     const pageSize = this.req.query?.['pageSize']
 
-    // Filters query
-    const filtersQuery = this.getCurrentQuery()
+    // Filters
+    this.getCurrentFiltersQuery()
 
     const queryParams = {
+      ...this.filtersQueryParams,
       ...(sortColumn && { sortColumn }),
       ...(sortedAsc && { sortedAsc }),
-      ...filtersQuery,
       ...(pageSize && { pageSize }),
       ...(selectedPage && { selectedPage }),
       ...(this.columns && { columns: this.columns.value }),

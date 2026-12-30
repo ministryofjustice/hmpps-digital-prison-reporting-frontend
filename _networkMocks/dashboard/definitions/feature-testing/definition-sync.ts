@@ -11,6 +11,10 @@ export const definition: components['schemas']['DashboardDefinition'] & {
   id: 'sync-dashboard',
   name: 'Sync Dashboard',
   description: 'Sync Dashboard used for testing',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

@@ -6,6 +6,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'line-timeseries-visualisations-yearly-dataset',
   name: 'Line-timeseries - Yearly dataset',
   description: 'This dashboard represents example line-timeseries visualisations using a yearly dataset.',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-3',

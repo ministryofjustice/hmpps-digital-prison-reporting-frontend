@@ -3,6 +3,7 @@ import { removeMyReport } from '../../../routes/journeys/my-reports/utils'
 import { Services } from '../../../types/Services'
 import ErrorHandler from '../../../utils/ErrorHandler/ErrorHandler'
 import { captureDprError } from '../../../utils/captureError'
+import { ViewReportRouteParams } from 'src/dpr/routes/journeys/view-report/types'
 
 /**
  * Unsubscribes a user to a scheduled report
@@ -23,7 +24,7 @@ export const unsubscribe = async (req: Request, res: Response, services: Service
   }
 
   const { token, id: userId } = dprUser
-  const { reportId, id } = req.params as { reportId: string; id: string }
+  const { reportId, id } = req.params as ViewReportRouteParams
   const { returnTo } = req.body
 
   // Unsubscribe API here

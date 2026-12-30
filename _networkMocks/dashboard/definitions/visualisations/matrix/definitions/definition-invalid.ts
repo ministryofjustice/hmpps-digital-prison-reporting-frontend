@@ -5,6 +5,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'matrix-examples_invalid',
   name: 'Matrix Examples - Invalid Data',
   description: 'Invalid Matrix Examples',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'matrix-test',

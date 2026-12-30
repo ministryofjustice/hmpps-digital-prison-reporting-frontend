@@ -20,6 +20,10 @@ export const toggleBookmarking = () => {
   cy.request('POST', `/embedded/platform/toggleBookmarking`, {})
 }
 
+export const toggleDashboardAudit = () => {
+  cy.request('POST', `/embedded/platform/toggleDashboardAudit`, {})
+}
+
 export const setIsProbationService = (isProbationService?: boolean) => {
   cy.request('POST', `/embedded/platform/setIsProbationService`, { isProbationService })
 }
@@ -42,5 +46,15 @@ export const updateRedisState = (
     userStoreKey,
     userStoreValue,
   })
+  cy.reload()
+}
+
+export const setReportToExpired = (args: {
+  reportId?: string | undefined
+  id?: string | undefined
+  executionId?: string | undefined
+  internalRequestId?: string | undefined
+}) => {
+  cy.request('POST', `/embedded/platform/setReportToExpired`, args)
   cy.reload()
 }

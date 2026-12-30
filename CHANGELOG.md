@@ -1,5 +1,130 @@
 Below you can find the changes included in each release.
 
+## 9.21.5
+
+- Upgrade cypress to v16
+
+## 9.21.4
+
+- Bugfix: Default sort column now populated from query params when requesting a report
+
+## 9.21.3
+
+Redis service fixes that address the following issues:
+
+- Missing or uninitialised user configuration fields.
+- Unnecessary Redis reads and writes.
+- Concurrent operations causing inconsistent state.
+- Incorrect handling of stored data and permissions.
+
+## 9.21.2
+
+- Bugfix: Redis reports array is undefined. Fallback to empty array.
+
+## 9.21.1
+
+- Hide owner and author metadata from chart details
+
+## 9.21.0
+
+### Parent-child dashboards filtering
+
+- Filters can now be applied across parent-child dashboards.
+- Filters are combined into a single panel and applied to their relevant datasets.
+- Shared filters are merged, with validation to ensure compatible configurations.
+
+## 9.20.3
+
+- Bugfix: Error when sorting sections containing numbers
+
+## 9.20.2
+
+- Add blacklist for sentry errors
+
+## 9.20.1
+
+- Hide labels for bar/doughnut charts if not enough space available
+
+## 9.20.0
+
+- Dashboard auditing rules for lists
+
+## 9.19.0
+
+- Dashboard auditing rules for scorecards, scorecard groups and matrix charts
+
+## 9.18.1
+
+- Show doughnut total centrally within ring
+
+## 9.18.0
+
+### Feature: Request a report via a URL
+
+A new GET route has been enabled that automatically requests and views a report/dashboard, without having to manually fill in filters values and request via the filters page. This is the first part of the internal linking feature that will enable links to reports/dashboards to be embedded within datasets that will automatically load.
+
+## 9.17.1
+
+- Bugfix: Dashboard audit rule throwing error when visualisation has no data
+
+## 9.17.0
+
+- Show dashboard metadata as part of chart details
+
+## 9.16.0
+
+- Sticky headings in lists in reports and dashboards: If the tables height is larger than the viewport then the table becomes scrollable with sticky heading columns
+
+## 9.15.0
+
+- Dashboard auditing rules for `line` and `line-timeseries` charts
+
+## 9.14.2
+
+Adding node 26 to supported engines. This unblocks teams to allow them to upgrade to the new LTS version of node.
+
+## 9.14.1
+
+### Accessibility improvements:
+
+- Fixed: Bookmark buttons use inconsistent toggle-button semantics
+- Fixed: Optional question not identified as optional
+- Fixed: Bookmark buttons have insufficient keyboard focus indicators
+- Fixed: "Rows per page" control accessible name does not match visible label
+- Fixed: Redundant links on the Download Enabled page lead to the same destination
+- Fixed: Excessive and inconsistent heading structure
+- Fixed: Improve contextual information for report action buttons
+
+## 9.14.0
+
+### Dashboard Auditing
+
+- Dashboard definition, visualisation and dataset auditing within a dashboard view to highlight errors, warnings and offer reccomendations to dashboards authors.
+- Configurable by providing `dashboardAudit: boolean` when initialising DPR services in the app. `dashboardAudit` is false by default.
+- Designed to be used as part of DPR tool UI to aid DPD authors to create compliant, accessible and meaningful dashboards.
+
+## 9.13.0
+
+- Show percentage symbols on tables, charts and tooltips
+
+## 9.12.0
+
+- Added `Additional support` help sections
+
+## 9.11.0
+
+### Improved usability of filter inputs
+
+- User-defined hints for all input types. Use `hint: string` on the filter definition in the DPD to provide additional guidance or information to users.
+- Updated filter help text to include guidance on how to discover valid values for ambiguous filters.
+- Autocomplete: Pressing the Down Arrow key while the input is empty now displays all available options.
+- Autocomplete Multi: Added a "Show all options" button that displays all available checkboxes. Then typing into the autocomplete field filters the visible list to matching option(s) only. Added a user-defined `minimumLength` option to control how many characters are required before matching options are shown.
+- Date Range: Disabled relative presets are now hidden instead of being displayed in a disabled state.
+
+## 9.10.1
+
+- Removed `DateMapper`
+
 ## 9.10.0
 
 ### Dashboard charts readiness checks

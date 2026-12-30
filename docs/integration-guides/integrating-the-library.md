@@ -4,7 +4,7 @@ title: Integrating the Library
 subsection: Integration Guides
 ---
 
-This component library can be added to a UI project by following the steps below.
+The library can be added to a UI project by following the steps below.
 
 These steps assume your project is already using the Gov.uk and MoJ libraries, and is based on Node Express.
 

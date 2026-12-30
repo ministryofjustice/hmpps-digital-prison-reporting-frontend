@@ -7,6 +7,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'scorecard-examples-no-ts',
   name: 'Scorecard - No TS in dataset',
   description: 'Scorecard examples',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

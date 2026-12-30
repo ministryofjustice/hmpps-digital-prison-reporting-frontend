@@ -1,0 +1,41 @@
+{%- from "moj/components/side-navigation/macro.njk" import mojSideNavigation %}
+
+{{
+  mojSideNavigation({
+    classes: 'govuk-!-padding-top-0',
+    sections: [
+      {
+        heading: {
+          text: "Features"
+        },
+        items: [
+          {
+            text: 'Filters',
+            href: ('/features/filtering/filters'),
+            active: page.filePathStem.indexOf('/features/filtering/filters') === 0
+          },
+          {
+            html: '<div class="dpr-docs-sub-nav"><span class="dpr-docs-sub-nav__bullet">▪︎</span>Authoring guidance</div>',
+            href: ('/features/filtering/authoring-guidance'),
+            active: page.filePathStem.indexOf('/features/filtering/authoring-guidance') === 0
+          },
+          {
+            html: '<div class="dpr-docs-sub-nav"><span class="dpr-docs-sub-nav__bullet">▪︎</span>Filter types</div>',
+            href: ('/features/filtering/custom-filters'),
+            active: page.filePathStem.indexOf('/features/filtering/custom-filters') === 0
+          },
+          {
+            html: '<div class="dpr-docs-sub-nav"><span class="dpr-docs-sub-nav__bullet">▪︎</span>Managing filters</div>',
+            href: ('/features/filtering/managing-filters'),
+            active: page.filePathStem.indexOf('/features/filtering/managing-filters') === 0
+          },
+          {
+            text: 'Managing reports',
+            href: ('/features/managing-reports'),
+            active: page.filePathStem.indexOf('/features/filtering/managing-reports') === 0
+          }
+        ]
+      }
+    ]
+  })
+}}

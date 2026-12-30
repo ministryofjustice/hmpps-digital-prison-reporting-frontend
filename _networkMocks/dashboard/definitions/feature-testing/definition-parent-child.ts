@@ -7,6 +7,10 @@ export const childDashboardOneDefinition = {
   id: 'test-child-dashboard-1',
   name: 'Child one dashboard',
   description: 'Dashboard used for mocking child 1 dashboard',
+  metadata: {
+    author: '',
+    owner: '',
+  },
   sections: [
     {
       id: 'child-one-section-1',
@@ -48,6 +52,11 @@ export const childDashboardTwoDefinition = {
   id: 'test-child-dashboard-2',
   name: 'Child two dashboard',
   description: 'Dashboard used for mocking child 2 dashboard',
+  metadata: {
+    author: 'Clark Kent',
+    owner: 'Perry White',
+    datasource: 'Daily Planet',
+  },
   sections: [
     {
       id: 'child-two-section-1',
@@ -90,6 +99,10 @@ export const parentChildDashboardDefinition: components['schemas']['DashboardDef
   id: 'test-parent-dashboard',
   name: 'Test Parent Dashboard',
   description: 'Dashboard used for mocking parent-child dashboards',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   childVariants: [childDashboardOneDefinition, childDashboardTwoDefinition],
   sections: [
     {

@@ -17,6 +17,8 @@
         padding-bottom: govuk-spacing(0);
 
         .filter-container {
+          grid-template-columns: 1fr 1fr;
+
           .dpr-filter-item {
             padding: govuk-spacing(0);
           }

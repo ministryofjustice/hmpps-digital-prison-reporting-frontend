@@ -19,15 +19,11 @@ export interface Scorecard {
   rag?: ScorecardRag | undefined
 }
 
-export interface ScorecardSubGroup {
-  name: string
-  scorecards: Scorecard[]
-}
-
 export interface ScorecardGroup {
   title?: string
   description?: string
   scorecards: Scorecard[]
+  mergedGroup?: boolean
 }
 
 export interface ScorecardTrend {

@@ -4,6 +4,7 @@ import { Services } from '../../../../types/Services'
 import ViewReportUtils from '../utils'
 import ErrorHandler from '../../../../utils/ErrorHandler/ErrorHandler'
 import PersonalisationUtils from '../../../../utils/Personalisation/personalisationUtils'
+import { ViewReportRouteParams } from '../types'
 
 export class ViewSyncController {
   layoutPath: string
@@ -17,7 +18,7 @@ export class ViewSyncController {
 
   resetFilters: RequestHandler = async (req, res, next) => {
     try {
-      const { id, reportId } = req.params as { id: string; reportId: string }
+      const { id, reportId } = req.params as ViewReportRouteParams
       const sessionKey = { id, reportId }
       await ViewReportUtils.resetFilters(req, res, sessionKey)
     } catch (error) {

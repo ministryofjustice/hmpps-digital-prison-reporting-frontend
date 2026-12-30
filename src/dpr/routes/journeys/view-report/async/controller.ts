@@ -7,6 +7,7 @@ import PersonalisationUtils from '../../../../utils/Personalisation/personalisat
 import ViewReportUtils, { redirectWithDefaults, updateStateToExpiredAndRedirect } from '../utils'
 import { renderReport } from './report/utils'
 import { renderDashboard } from './dashboard/utils'
+import { ViewReportRouteParams } from '../types'
 
 type RenderFunction<T = Record<string, unknown>> = (args: {
   req: Request
@@ -61,6 +62,8 @@ export class ViewAsyncController {
           next,
         })
 
+        const dashboardAudit = res.locals['dashboardAudit'] || []
+
         // If report/dashboard is expired redirect the the polling page to show expired status
         if (data.expired) {
           await updateStateToExpiredAndRedirect(req, res, this.services)
@@ -85,6 +88,7 @@ export class ViewAsyncController {
           ...data,
           validationErrors,
           subscriptionMessages,
+          dashboardAudit,
         })
       } catch (error) {
         const dprError = new ErrorHandler(error).formatError()
@@ -100,7 +104,7 @@ export class ViewAsyncController {
 
   resetFilters: RequestHandler = async (req, res, next) => {
     try {
-      const { id, reportId, tableId } = req.params as { id: string; reportId: string; tableId: string }
+      const { id, reportId, tableId } = req.params as ViewReportRouteParams
       const sessionKey = { id, reportId, tableId }
       await ViewReportUtils.resetFilters(req, res, sessionKey)
     } catch (error) {

@@ -12,25 +12,34 @@ The dashboard definition is responsible for defining the structure and IA of a d
 - zero or many visualisations within a section
 - zero or many dashboard children (for parent-child dashboards)
 
-**contents**
+## Definition
 - [Definition](#definition)
 - [Basic example](#basic-example)
 - [Parent-child example](#parent-child-example)
 
 <hr class='dpr-docs-hr'/>
 
-# Definition
+## Definition
 
 | Name          | Type    | Required | Description                                                             |
 | --------------| ------- | -------- | ------------------------------------------------------------------------|
 | `id`          | string  | yes      | The dashboard ID                                                        |
 | `name`        | string  | yes      | The dashboard title                                                     |
 | `description` | string  | yes      | The dashboard description                                               |
+| `metadata`    | object  | yes      | The dashboard metadata                                                  |
 | `dataset`     | string  | yes      | The dashboard dataset                                                   |
 | `section`     | array   | yes      | The dashboard sections. See [Section](#section)                         |
-| `child`       | array   | no       | The dashboard's children. See [Child](#child)                             |
+| `child`       | array   | no       | The dashboard's children. See [Child](#child)                           |
 
-## Section
+### Metadata
+
+| Name             | Type    | Required | Description                                                          |
+| -----------------| ------- | -------- | ---------------------------------------------------------------------|
+| `author`         | string  | yes      | The dashboard author                                                 |
+| `owner`          | string  | yes      | The dashboard owner                                                  |
+| `datasource`     | string  | no       | The dashboard data source                      |
+
+### Section
 
 | Name             | Type    | Required | Description                                                          |
 | -----------------| ------- | -------- | ---------------------------------------------------------------------|
@@ -39,7 +48,7 @@ The dashboard definition is responsible for defining the structure and IA of a d
 | `description`    | string  | yes      | The section description                                               |
 | `visualisation`  | array   | yes      | The visualisation definitions. See [Visualisation Definition](/dashboards/visualisations/visualisation-definition/)   |
 
-## Child
+### Child
 
 | Name             | Type    | Required | Description                                                          |
 | -----------------| ------- | -------- | ---------------------------------------------------------------------|
@@ -47,7 +56,7 @@ The dashboard definition is responsible for defining the structure and IA of a d
 
 <hr class='dpr-docs-hr'/>
 
-# Basic example
+## Basic example
 
 ```js
 {
@@ -55,6 +64,12 @@ The dashboard definition is responsible for defining the structure and IA of a d
   name: 'Dashboard Definition Example',
   description:
     'A dashboard is made up of multiple sections. Each section can have a title, description, and multiple visualisation types',
+    metadata:
+    {
+      author: 'Author name',
+      owner: 'Owner name',
+      datasource: 'Some data source'
+    },
   dataset: 'dataset-1',
   section: [
     {
@@ -81,7 +96,7 @@ The dashboard definition is responsible for defining the structure and IA of a d
 
 <hr class='dpr-docs-hr'/>
 
-# Parent-child example
+## Parent-child example
 
 For parent-child dashboards, the `child` property specifies a dashboard that holds zero or many child dashboards.
 Different dashboards may use different datasets in order to display visualisations bearing different data subjects.
@@ -95,6 +110,11 @@ Assuming a DPD was created containing 3 dashboards - one parent (id: `dashboard-
   name: 'Dashboard Parent Child Example',
   description:
     'A dashboard is made up of multiple sections. Each section can have a title, description, and multiple visualisation types',
+  metadata:
+  {
+      author: 'Author name',
+      owner: 'Owner name',
+  },
   dataset: 'dataset-1',
   section: [
     {

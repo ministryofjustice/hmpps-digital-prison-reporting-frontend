@@ -6,6 +6,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'line-timeseries-visualisation-bad-data',
   name: 'Line-timeseries charts dashboard - Bad Data',
   description: 'This dashboard represents example line-timeseries visualisations using the bad dataset.',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

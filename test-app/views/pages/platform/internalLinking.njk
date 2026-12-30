@@ -1,0 +1,28 @@
+{% extends "views/page.njk" %}
+
+{% block content %}
+  <h1 class="govuk-heading-l">Internal Linking</h1>
+
+  <h2>Reports</h2>
+
+  <ul class="govuk-list">
+  {% for link in reportlinks %}
+    <li class="govuk-!-margin-bottom-4">
+      <p class="govuk-body"><a href="http://localhost:3010/dpr/request-report/report/{{ link.ids }}/internal/{{ link.internalId }}/request{{ link.params }}">{{ link.title }}</a></p>
+      <p class="govuk-body-s"><i>{{link.params }}</i></p>
+    </li>
+  {% endfor %}
+  </ul>
+
+  <h2>Dashboards</h2>
+
+  <ul class="govuk-list">
+  {% for link in dashboardLinks %}
+    <li class="govuk-!-margin-bottom-4">
+      <p class="govuk-body"><a href="http://localhost:3010/dpr/request-report/dashboard/{{ link.ids }}/internal/{{ link.internalId }}/request{{ link.params }}">{{ link.title }}</a></p>
+      <p class="govuk-body-s"><i>{{link.params }}</i></p>
+    </li>
+  {% endfor %}
+  </ul>
+
+{% endblock %}

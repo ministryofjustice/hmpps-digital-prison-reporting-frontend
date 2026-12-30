@@ -1,13 +1,17 @@
 import { components } from '../../../../../../src/dpr/types/api'
 import { fullDataset } from '../../list/vis-definitions/full-data'
+import * as LineCharts from '../vis-definitions/defintitions'
 import { definition as monthlyDefinition } from './definition-granularity-monthly'
 import { definition as annuallyDefinition } from './definition-granularity-yearly'
-import * as LineCharts from '../vis-definitions/defintitions'
 
 export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'line-timeseries-visualisations-daily-dataset',
   name: 'Line-timeseries - Daily dataset',
   description: 'This dashboard represents example line-timeseries visualisations using a daily dataset.',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

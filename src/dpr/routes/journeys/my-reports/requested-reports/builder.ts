@@ -5,11 +5,11 @@ import {
   ReportType,
   RequestedDashboard,
   RequestedReport,
-  RequestFormData,
 } from '../../../../types/UserReports'
 import { StoreItemBuilder } from '../builder'
 import { RequestStatus } from '../../../../utils/ReportStatus/types'
 import { components } from '../../../../types/api'
+import { queryObjectToQs } from 'src/dpr/utils/queryMappers'
 
 export class RequestedReportBuilder extends StoreItemBuilder {
   filters!: ParamsConfig
@@ -21,13 +21,6 @@ export class RequestedReportBuilder extends StoreItemBuilder {
     res: Response,
   ) {
     super(res)
-  }
-
-  private buildReportData = () => {
-    const requestFormData: RequestFormData = this.req.body
-    this.reportType = requestFormData.type as ReportType
-
-    return this.buildReportMetaData(requestFormData)
   }
 
   private buildFilters = () => {
@@ -64,10 +57,16 @@ export class RequestedReportBuilder extends StoreItemBuilder {
       search,
     }
 
+    let reportUrlData
+    if (this.internalRequestId && this.interactiveQuery) {
+      reportUrlData = this.setReportSearch(this.interactiveQuery.query)
+    }
+
     return {
       origin,
       request: requestUrlData,
       polling: pollingUrlData,
+      ...(reportUrlData && { report: reportUrlData }),
     }
   }
 
@@ -81,6 +80,12 @@ export class RequestedReportBuilder extends StoreItemBuilder {
     return {
       fullUrl: pollingFullUrl,
       pathname: pollingPath,
+    }
+  }
+
+  private setReportSearch = (interactiveQuery: Record<string, string | string[]>) => {
+    return {
+      search: `?${queryObjectToQs(interactiveQuery)}`,
     }
   }
 
@@ -118,7 +123,6 @@ export class RequestedReportBuilder extends StoreItemBuilder {
   }
 
   build = (): RequestedReport => {
-    const reportData = this.buildReportData()
     const filters = this.buildFilters()
     const sortBy = this.buildSortData()
     const url = this.buildRequestUrls()
@@ -129,7 +133,7 @@ export class RequestedReportBuilder extends StoreItemBuilder {
     const metrics = this.buildSections()
 
     const requestedReportData: RequestedReport | RequestedDashboard = {
-      ...reportData,
+      ...this.reportData,
       ...this.executionData,
       ...(this.childExecutionData && { childExecutionData: this.childExecutionData }),
       ...(filters && { filters }),
@@ -137,6 +141,7 @@ export class RequestedReportBuilder extends StoreItemBuilder {
       ...(query && { query }),
       ...(interactiveQuery && { interactiveQuery }),
       ...(metrics && { metrics }),
+      ...(this.internalRequestId && { internalRequestId: this.internalRequestId }),
       url,
       status,
       timestamp,

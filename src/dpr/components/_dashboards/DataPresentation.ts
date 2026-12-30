@@ -53,6 +53,8 @@ export default class DataPresentation {
 
   reportQuery!: ReportQuery
 
+  filtersQueryParams!: Record<string, string | string[]>
+
   actions!: {
     actions: ReportAction[]
     downloadConfig: DownloadActionParams | undefined
@@ -226,7 +228,7 @@ export default class DataPresentation {
    * Gets the current request query
    *
    */
-  getCurrentQuery = () => {
+  getCurrentFiltersQuery = () => {
     // Filters from query string
     // 1. Initialise the filters query to the defaults from the DPD
     const interactiveDefaultSearch = getActiveJourneyValue(
@@ -246,6 +248,6 @@ export default class DataPresentation {
       filtersQuery = qsToQueryObject(currentSearch, 'filters.')
     }
 
-    return filtersQuery
+    this.filtersQueryParams = filtersQuery
   }
 }

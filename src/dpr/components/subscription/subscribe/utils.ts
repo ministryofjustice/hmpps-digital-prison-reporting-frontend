@@ -6,6 +6,7 @@ import { Services } from '../../../types/Services'
 import { captureDprError } from '../../../utils/captureError'
 import ErrorHandler from '../../../utils/ErrorHandler/ErrorHandler'
 import { GetSubscriptionResponse } from '../../../types/Subscriptions'
+import { ViewReportRouteParams } from 'src/dpr/routes/journeys/view-report/types'
 
 /**
  * Subscribes a user to a scheduled report
@@ -74,7 +75,7 @@ export const subscribe = async (req: Request, res: Response, services: Services)
  * @return {*}
  */
 const subscribeAndGetSubscriptionStatus = async (req: Request, token: string, services: Services) => {
-  const { reportId, id } = req.params as { reportId: string; id: string }
+  const { reportId, id } = req.params as ViewReportRouteParams
 
   const subscribeResponse = await services.subscriptionService.subscribe(token, reportId, id)
   const subscriptionsStatus = await services.subscriptionService.getSubscriptions(token)
@@ -117,7 +118,16 @@ const addToSubscriptionsList = async (
     status = subscriptionStatus.reportStatus
   }
 
-  let subscriptionBuilder = new SubscribedReportBuilder(req, res)
+  const { reportId, id, name, reportName, description, type, schedule } = req.body
+  let subscriptionBuilder = new SubscribedReportBuilder(req, res).withReportMetaData({
+    reportId,
+    id,
+    name,
+    reportName,
+    description,
+    type,
+    schedule,
+  })
 
   if (tableId) {
     subscriptionBuilder = subscriptionBuilder.withExecutionData({

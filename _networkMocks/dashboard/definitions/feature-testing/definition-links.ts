@@ -6,6 +6,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   name: 'List - with links',
   description:
     'This dashboard represents example list visualisations using the default dataset. The dashboard aims to show a list with a link in it',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

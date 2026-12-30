@@ -5,6 +5,10 @@ export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'line-timeseries-visualisations_invalid',
   name: 'Line-timeseries - Invalid visualisation definitions',
   description: 'This dashboard represents example invalid line-timeseries visualisations.',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

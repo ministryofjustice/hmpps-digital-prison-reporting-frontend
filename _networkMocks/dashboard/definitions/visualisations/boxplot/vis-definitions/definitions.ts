@@ -1,5 +1,5 @@
-import { components } from '../../../../../../src/dpr/types/api'
 import { DashboardVisualisationType } from '../../../../../../src/dpr/components/_dashboards/dashboard-visualisation/types'
+import { components } from '../../../../../../src/dpr/types/api'
 
 export const boxBlotWide1: components['schemas']['DashboardVisualisationDefinition'] = {
   id: 'box-plot-wide-1',

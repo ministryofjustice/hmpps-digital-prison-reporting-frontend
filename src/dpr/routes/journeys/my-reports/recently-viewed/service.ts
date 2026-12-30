@@ -26,6 +26,12 @@ class RecentlyViewedStoreService extends ReportStoreService {
     return userConfig.recentlyViewedReports.find(report => report.tableId === id)
   }
 
+  async getReportByInternalRequestId(id: string, userId: string) {
+    const userConfig = await this.getState(userId)
+
+    return userConfig.recentlyViewedReports.find(report => report.internalRequestId === id)
+  }
+
   async setRecentlyViewed(reportData: RequestedReport, userId: string) {
     const userConfig = await this.getState(userId)
     const { executionId } = reportData
@@ -37,7 +43,6 @@ class RecentlyViewedStoreService extends ReportStoreService {
     // Remove the old entry before inserting the new at index 0
     if (index > -1) {
       userConfig.recentlyViewedReports.splice(index, 1)
-      await this.saveState(userId, userConfig)
     }
 
     await this.addReport(reportData, userId, userConfig)
@@ -58,10 +63,10 @@ class RecentlyViewedStoreService extends ReportStoreService {
     await this.saveExpiredState(userConfig, index, userId)
   }
 
-  async setToExpiredByTableId(id: string, userId: string) {
+  async setToExpiredByTableId(id: string | undefined, userId: string) {
     const userConfig = await this.getState(userId)
 
-    const index = this.findIndexByTableId(id, userConfig.recentlyViewedReports)
+    const index = id ? this.findIndexByTableId(id, userConfig.recentlyViewedReports) : -1
     if (index !== -1) {
       await this.saveExpiredState(userConfig, index, userId)
     } else {
@@ -115,15 +120,22 @@ class RecentlyViewedStoreService extends ReportStoreService {
   }
 
   async removeSupersededViewedReports(removedExecutionIds: string[], userId: string): Promise<void> {
-    Promise.all(
-      removedExecutionIds.map(async executionId => {
-        const report = await this.getReportByExecutionId(executionId, userId)
-        if (report) {
-          const { reportId, id, tableId } = report
-          await this.removeReport(userId, reportId, id, tableId)
-        }
-      }),
-    ).then(() => undefined)
+    if (removedExecutionIds.length === 0) return
+
+    const userConfig = await this.getState(userId)
+    const { recentlyViewedReports } = userConfig
+
+    const executionIdsToRemove = new Set(removedExecutionIds)
+
+    const updatedReports = recentlyViewedReports.filter(report => {
+      return !report.executionId || !executionIdsToRemove.has(report.executionId)
+    })
+
+    if (updatedReports.length === recentlyViewedReports.length) return
+
+    userConfig.recentlyViewedReports = updatedReports
+
+    await this.saveState(userId, userConfig)
   }
 }
 

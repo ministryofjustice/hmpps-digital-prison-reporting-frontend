@@ -36,7 +36,7 @@ This guide describes the integration process to add FE components and processes 
 <a href="/dpr/request-report/report/report-id-2/variant-id-2-1/filters">Async report 3</a>
 ```
 
-See [async routes docs](/get-started/routes#asynchronous-routes) for route structure
+See [async routes docs](/concepts/routes#asynchronous-routes) for route structure
 
 ## Sync reports
 
@@ -48,7 +48,7 @@ See [async routes docs](/get-started/routes#asynchronous-routes) for route struc
 <a href="/dpr/view-report/sync/report/report-id-2/variant-id-2-1/load-report">Sync report 3</a>
 ```
 
-See [sync routes docs](/get-started/routes#synchronous-routes) for route structure
+See [sync routes docs](/concepts/routes#synchronous-routes) for route structure
 
 <hr class='dpr-docs-hr'>
 
@@ -75,7 +75,7 @@ The catalogue component is used to:
 
 There are two ways of interacting with this component:
 
-- Using the configured route, made available by integrating the HMPPS Datahub routes. See <a href="/get-started/routes" target="_blank">Routes</a>
+- Using the configured route, made available by integrating the HMPPS Datahub routes. See <a href="/concepts/routes" target="_blank">Routes</a>
 - Embedding the component into your HTML directly.
 
 ## Embedding the component into your HTML directly
@@ -111,8 +111,6 @@ export default routes
 { dprReportsCatalogue(catalogue) }
 ```
 
-See [Catalogue](/components/catalogue) component for usage and examples.
-
 <hr class='dpr-docs-hr'>
 
 # My Reports Component
@@ -130,7 +128,7 @@ It is responsible for:
 
 There are two ways of interacting with this component:
 
-- Using the configured route, made available by integrating the HMPPS Datahub routes. See <a href="/get-started/routes" target="_blank">Routes</a>
+- Using the configured route, made available by integrating the HMPPS Datahub routes. See <a href="/concepts/routes" target="_blank">Routes</a>
 - Embedding the component into your HTML directly
 
 ## Embedding the component into your HTML directly
@@ -167,7 +165,5 @@ export default routes
 
 { dprMyReports(myReportsData) }
 ```
-
-See [Reports List](/components/reports-list) component for usage and examples.
 
 <hr class='dpr-docs-hr'>

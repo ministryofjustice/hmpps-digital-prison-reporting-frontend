@@ -9,6 +9,7 @@ export interface AsyncReportUtilsParams {
   res: Response
   next?: NextFunction
   services: Services
+  internal?: boolean | undefined
 }
 
 export interface EmbeddedReportUtilsParams {

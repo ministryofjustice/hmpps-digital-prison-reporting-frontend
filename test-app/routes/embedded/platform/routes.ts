@@ -37,6 +37,12 @@ export default function routes(services: Services): Router {
     res.sendStatus(200)
   })
 
+  router.post('/toggleDashboardAudit', async (_req: Request, res: Response) => {
+    services.dashboardAuditService.enabled = !services.dashboardAuditService.enabled
+    res.app.locals['dashboardAuditEnabled'] = services.dashboardAuditService.enabled
+    res.sendStatus(200)
+  })
+
   // --------- REDIS ---------- //
 
   router.post('/setRedisState', async (req: Request, res: Response) => {
@@ -58,6 +64,20 @@ export default function routes(services: Services): Router {
       ...currentState,
       [userStoreKey]: userStoreValue,
     } as ReportStoreConfig)
+    res.sendStatus(200)
+  })
+
+  router.post('/setReportToExpired', async (req: Request, res: Response) => {
+    const { executionId, internalRequestId } = req.body
+
+    let report
+    if (internalRequestId) {
+      report = await services.recentlyViewedService.getReportByInternalRequestId(internalRequestId, 'userId')
+      if (report && report.executionId) await services.recentlyViewedService.setToExpired(report.executionId, 'userId')
+    } else if (executionId) {
+      await services.recentlyViewedService.setToExpired(executionId, 'userId')
+    }
+
     res.sendStatus(200)
   })
 

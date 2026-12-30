@@ -1,12 +1,16 @@
+import { components } from '../../../../../../src/dpr/types/api'
 import { fullDatasetHistoric } from '../vis-definitions/full-data'
 import * as List from '../vis-definitions/merged-historic'
-import { components } from '../../../../../../src/dpr/types/api'
 
 export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'list-visualisations_merged-dataset_historic',
   name: 'List - Merged dataset - Historic',
   description:
     'This dashboard represents example list visualisations using a merged dataset of historic data. The dashboard aims to show all the options available to display a list using a merged dataset',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

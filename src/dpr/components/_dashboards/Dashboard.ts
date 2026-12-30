@@ -8,16 +8,19 @@ import { Services } from '../../types/Services'
 import { LoadType, ReportType, RequestedReport } from '../../types/UserReports'
 import { FilterType } from '../_filters/filter-input/enum'
 import { GranularDateRangeFilterValue, PartialDate } from '../_filters/types'
-import { DashboardSection } from './dashboard-visualisation/types'
+import { DashboardSection, MoJTableHead } from './dashboard-visualisation/types'
 
 // Classes
 import ReportQuery from '../../types/ReportQuery'
 
 // Helpers
+import { GroupedAuditSuggestions } from 'src/dpr/services/dashboardAuditService/types'
 import DefinitionUtils from '../../utils/definitionUtils'
 import ErrorHandler from '../../utils/ErrorHandler/ErrorHandler'
+import { createTableRows } from './dashboard-list/utils'
 import { createDashboardSections } from './dashboard-section/utils'
 import DataPresentation from './DataPresentation'
+import { getChildQueryParams, getParentParams } from 'src/dpr/utils/queryMappers'
 
 export default class Dashboard extends DataPresentation {
   sections!: DashboardSection[]
@@ -31,6 +34,8 @@ export default class Dashboard extends DataPresentation {
   partialDate!: PartialDate | undefined
 
   dashboardFeatureFlags: Record<string, boolean>
+
+  audit!: GroupedAuditSuggestions
 
   constructor(
     services: Services,
@@ -57,8 +62,6 @@ export default class Dashboard extends DataPresentation {
 
     this.buildAppliedFilters()
 
-    this.buildReportQuery()
-
     await this.getData()
 
     if (this.expired) {
@@ -71,6 +74,8 @@ export default class Dashboard extends DataPresentation {
 
     await this.buildActions(ReportType.DASHBOARD)
 
+    this.auditDashboard()
+
     return {
       dashboardConfig: {
         ...reportMeta,
@@ -81,6 +86,7 @@ export default class Dashboard extends DataPresentation {
         ...this.savedDefaultsConfig,
         ...this.actions,
         ...(this.extractedRequestData && this.extractedRequestData),
+        ...(this.audit && { audit: this.audit, dataset: this.getDatasetAsTable() }),
       },
     }
   }
@@ -90,6 +96,8 @@ export default class Dashboard extends DataPresentation {
    *
    */
   getData = async () => {
+    this.getCurrentFiltersQuery()
+
     const childVariants = (this.definition as components['schemas']['DashboardDefinition'])?.childVariants
 
     if (childVariants) {
@@ -116,6 +124,7 @@ export default class Dashboard extends DataPresentation {
   }
 
   private getAsyncData = async () => {
+    this.buildReportQuery()
     const dashboardQueryRecord = this.reportQuery.toRecordWithFilterPrefix(true)
 
     const dashboardResultData = await this.services.dashboardService.getAsyncDashboard(
@@ -130,6 +139,7 @@ export default class Dashboard extends DataPresentation {
   }
 
   private getSyncData = async () => {
+    this.buildReportQuery()
     const reportQueryRecord = this.reportQuery.toRecordWithFilterPrefix(true)
 
     const dashboardData: DashboardDataResponse[][] = await this.services.dashboardService.getSyncDashboard(
@@ -179,12 +189,21 @@ export default class Dashboard extends DataPresentation {
       throw new Error('getParentChildData: No execution data found for child variants')
     }
 
+    const fields = this.fields ?? []
+    const childQueryParams = getChildQueryParams(childVariants, this.fields ?? [], this.filtersQueryParams)
+
     const allChildData = await Promise.all(
       childVariants.map(async childVariant => {
+        const currentQuery = childQueryParams.find(params => params.variantId === childVariant.id)?.query as Record<
+          string,
+          string
+        >
+
         const query = new ReportQuery({
-          fields: this.fields || [],
+          fields,
           template: 'parent-child',
-          queryParams: req.query,
+          queryParams: currentQuery ?? {},
+          reportType: ReportType.DASHBOARD,
         }).toRecordWithFilterPrefix(true)
 
         const childData = childExecutionData.find(e => e.variantId === childVariant.id)
@@ -204,6 +223,7 @@ export default class Dashboard extends DataPresentation {
 
           return {
             id: childVariant.id,
+            metadata: childVariant.metadata,
             data: childDashboard.flat().filter(Boolean),
             notFound: false,
           }
@@ -214,6 +234,7 @@ export default class Dashboard extends DataPresentation {
 
           return {
             id: childVariant.id,
+            metadata: undefined,
             data: [],
             notFound,
           }
@@ -272,14 +293,44 @@ export default class Dashboard extends DataPresentation {
    * Builds the report query
    */
   buildReportQuery = () => {
-    const queryParams = {
-      ...this.getCurrentQuery(),
-    }
+    const fields = this.fields ?? []
+
+    const parentQueryParams = getParentParams(
+      this.definition as components['schemas']['DashboardDefinition'],
+      fields,
+      this.filtersQueryParams,
+    )
 
     this.reportQuery = new ReportQuery({
-      fields: this.fields ?? [],
-      queryParams,
+      fields,
+      queryParams: parentQueryParams,
       reportType: ReportType.DASHBOARD,
     })
+  }
+
+  auditDashboard = () => {
+    if (!this.services.dashboardAuditService.enabled) {
+      return undefined
+    }
+
+    this.audit = this.services.dashboardAuditService.audit(
+      this.definition as components['schemas']['DashboardDefinition'],
+      this.sections,
+      this.dashboardData,
+    )
+  }
+
+  getDatasetAsTable = () => {
+    const rows = createTableRows(this.dashboardData)
+    const head: MoJTableHead[] = rows.length
+      ? Object.keys(this.dashboardData[0]).map(key => {
+          return { text: key || '' }
+        })
+      : []
+
+    return {
+      rows,
+      head,
+    }
   }
 }

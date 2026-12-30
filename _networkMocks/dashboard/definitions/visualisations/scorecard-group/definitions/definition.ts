@@ -1,11 +1,15 @@
-import * as Scorecards from '../vis-definitions/definitions'
 import { components } from '../../../../../../src/dpr/types/api'
 import { fullDatasetHistoric } from '../../list/vis-definitions/full-data'
+import * as Scorecards from '../vis-definitions/definitions'
 
 export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'scorecard-group-example',
   name: 'Scorecard Groups dashboard',
   description: 'Scorecard Group examples',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

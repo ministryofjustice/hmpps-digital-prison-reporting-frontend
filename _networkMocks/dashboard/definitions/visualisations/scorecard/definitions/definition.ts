@@ -1,12 +1,16 @@
 import { components } from '../../../../../../src/dpr/types/api'
-import * as Scorecards from '../vis-definitions/definitions'
 import * as BarCharts from '../../bar/vis-definitions/cols-as-labels'
 import { fullDatasetHistoric } from '../../list/vis-definitions/full-data'
+import * as Scorecards from '../vis-definitions/definitions'
 
 export const definition: components['schemas']['DashboardDefinition'] = {
   id: 'scorecard-examples',
   name: 'Scorecards dashboard',
   description: 'Scorecard examples',
+  metadata: {
+    author: 'Alfred Pennyworth',
+    owner: 'Bruce Wayne',
+  },
   sections: [
     {
       id: 'section-1',

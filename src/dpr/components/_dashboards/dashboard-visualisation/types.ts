@@ -1,3 +1,4 @@
+import { DashboardDataResponse } from 'src/dpr/types/Metrics'
 import z from 'zod'
 import { components } from '../../../types/api'
 import { ChartDetails } from '../../../types/Charts'
@@ -5,9 +6,9 @@ import { BarTimeseriesDefinitionMeasure } from '../../_charts/chart/bar-timeseri
 import { BarDefinitionMeasure } from '../../_charts/chart/bar/types'
 import { ChartOptionsType } from '../../_charts/chart/chart-config'
 import { DoughnutDefinitionMeasure } from '../../_charts/chart/doughnut/types'
-import { MatrixChartData } from '../../_charts/chart/matrix/types'
 import { LineTimeseriesDefinitionMeasure } from '../../_charts/chart/line-timeseries/types'
 import { LineDefinitionMeasure } from '../../_charts/chart/line/types'
+import { MatrixChartData } from '../../_charts/chart/matrix/types'
 import { PartialDate } from '../../_filters/types'
 import { Scorecard, ScorecardGroup } from '../scorecard/types'
 import DashboardVisualisationSchemas from './Validate'
@@ -25,6 +26,8 @@ export interface DashboardVisualisation {
   title?: string | undefined
   description?: string | undefined
   isEnabled: boolean
+  mergedGroup?: boolean
+  dataset?: DashboardDataResponse[] | undefined
   data:
     | Scorecard
     | Scorecard[]
@@ -32,6 +35,16 @@ export interface DashboardVisualisation {
     | DashboardVisualisationCardData
     | DashboardVisualisationTable
     | undefined
+}
+
+export interface DashboardVisualisationConfig {
+  chartData: {
+    chart?: DashboardVisualisationData | undefined
+    table?: MoJTable | undefined
+    tables?: MoJTable[] | undefined
+    details?: ChartDetails | undefined
+  }
+  dataset: DashboardDataResponse[] | undefined
 }
 
 export interface DashboardVisualisationCardData {

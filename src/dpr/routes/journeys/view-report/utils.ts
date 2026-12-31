@@ -20,6 +20,7 @@ import { joinQueryStrings } from '../../../utils/urlHelper'
 import { ReportData } from '../my-reports/builder'
 import { ViewedReportBuilder } from '../my-reports/recently-viewed/builder'
 import { getMyReport } from '../my-reports/utils'
+import { ViewReportRouteParams } from './types'
 
 /**
  * Apply interactive query to a REPORT
@@ -195,7 +196,11 @@ const applyFilters = (
  * @param {Request} req
  * @param {Response} res
  */
-const resetFilters = (req: Request, res: Response, sessionKey: { id: string; reportId: string; tableId?: string }) => {
+const resetFilters = (
+  req: Request,
+  res: Response,
+  sessionKey: { id: string; reportId: string; tableId?: string | undefined },
+) => {
   // Create the reset querystring
   const finalQuery = resetFiltersQueryString(req, sessionKey)
 
@@ -214,7 +219,7 @@ const resetFilters = (req: Request, res: Response, sessionKey: { id: string; rep
  */
 const resetFiltersQueryString = (
   req: Request,
-  sessionKey: { id: string; reportId: string; tableId?: string },
+  sessionKey: { id: string; reportId: string; tableId?: string | undefined },
 ): string => {
   const defaultSessionKey = { id: sessionKey.id, reportId: sessionKey.reportId }
   const defaultFiltersSearch = getActiveJourneyValue(req, defaultSessionKey, 'interactiveDefaultFiltersSearch')
@@ -244,7 +249,7 @@ const resetFiltersQueryString = (
  */
 const resetColumnsQueryString = (
   req: Request,
-  sessionKey: { id: string; reportId: string; tableId?: string },
+  sessionKey: { id: string; reportId: string; tableId?: string | undefined },
 ): string => {
   // get the default DPD filters
   const defaultSessionKey = { id: sessionKey.id, reportId: sessionKey.reportId }
@@ -263,7 +268,7 @@ const resetColumnsQueryString = (
  * Creates the default query string
  *
  * @param {Request} req
- * @return {*}  {(string | undefined)}
+ * @return {*} {(string | undefined)}
  */
 const createDefaultQueryString = (req: Request): string | undefined => {
   const { id, reportId, tableId } = req.params as {
@@ -285,33 +290,32 @@ const createDefaultQueryString = (req: Request): string | undefined => {
   const requestedSort = getActiveJourneyValue(req, { id, reportId, tableId }, 'requestedSortSearch')
 
   /**
-   * A report will always have default columns.
-   * Redirect when the request has no query params,
-   * applying default columns and optional filters.
+   * Redirect only when the request has no query params.
+   * Apply any available default columns, filters and sort.
    */
   const hasIncomingQueryParams = Object.keys(req.query).length > 0
-  if (hasIncomingQueryParams || !defaultColumnsSearch) {
+
+  if (hasIncomingQueryParams) {
     return undefined
   }
 
   // Filters: saved defaults override interactive default
-  const filtersToApply =
-    savedInteractiveDefaultsSearch && savedInteractiveDefaultsSearch.length
-      ? savedInteractiveDefaultsSearch
-      : defaultFiltersSearch
+  const filtersToApply = savedInteractiveDefaultsSearch?.length ? savedInteractiveDefaultsSearch : defaultFiltersSearch
 
   // Sort precedence: requested > default > none
   const sortToApply = requestedSort ?? defaultSort
 
-  // Build the query string progressively
   let query = defaultColumnsSearch
+
   if (filtersToApply) {
-    query = joinQueryStrings(query, filtersToApply)
+    query = query ? joinQueryStrings(query, filtersToApply) : filtersToApply
   }
+
   if (sortToApply) {
-    query = joinQueryStrings(query, sortToApply)
+    query = query ? joinQueryStrings(query, sortToApply) : sortToApply
   }
-  return query
+
+  return query || undefined
 }
 
 /**
@@ -339,7 +343,7 @@ export const redirectWithDefaults = (res: Response, req: Request) => {
  * @param {Services} services
  */
 export const updateStateToExpiredAndRedirect = async (req: Request, res: Response, services: Services) => {
-  const { tableId } = req.params as { tableId: string }
+  const { tableId } = req.params as ViewReportRouteParams
   const { dprUser } = LocalsHelper.getValues(res)
 
   // set the report to expired

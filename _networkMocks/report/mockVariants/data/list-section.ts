@@ -6,6 +6,7 @@ const section1_1 = [
     field4: 'Value 4',
     section1: '01/03/26',
     section2: 'A',
+    section3: 1.7,
   },
   {
     field1: 'Value 1',
@@ -14,6 +15,7 @@ const section1_1 = [
     field4: 'Value 4',
     section1: '01/03/26',
     section2: 'A',
+    section3: 1.7,
   },
   {
     field1: 'Value 1',
@@ -22,6 +24,7 @@ const section1_1 = [
     field4: 'Value 4',
     section1: '01/03/26',
     section2: 'A',
+    section3: 1.7,
   },
 ]
 
@@ -33,6 +36,7 @@ const section1_2 = [
     field4: 'Value 4',
     section1: '01/03/26',
     section2: 'B',
+    section3: 2.3,
   },
   {
     field1: 'Value 1',
@@ -41,6 +45,7 @@ const section1_2 = [
     field4: 'Value 4',
     section1: '01/03/26',
     section2: 'B',
+    section3: 2.3,
   },
   {
     field1: 'Value 1',
@@ -49,6 +54,7 @@ const section1_2 = [
     field4: 'Value 4',
     section1: '01/03/26',
     section2: 'B',
+    section3: 2.3,
   },
   {
     field1: 'Value 1',
@@ -57,6 +63,7 @@ const section1_2 = [
     field4: 'Value 4',
     section1: '01/03/26',
     section2: 'B',
+    section3: 2.3,
   },
 ]
 
@@ -68,6 +75,7 @@ const section2_1 = [
     field4: 'Value 4',
     section1: '02/02/26',
     section2: 'A',
+    section3: 1.7,
   },
   {
     field1: 'Value 1',
@@ -76,6 +84,7 @@ const section2_1 = [
     field4: 'Value 4',
     section1: '02/02/26',
     section2: 'A',
+    section3: 1.7,
   },
 ]
 
@@ -87,6 +96,7 @@ const section2_2 = [
     field4: 'Value 4',
     section1: '02/02/26',
     section2: 'B',
+    section3: 2.3,
   },
   {
     field1: 'Value 1',
@@ -95,6 +105,7 @@ const section2_2 = [
     field4: 'Value 4',
     section1: '02/02/26',
     section2: 'B',
+    section3: 2.3,
   },
   {
     field1: 'Value 1',
@@ -103,6 +114,7 @@ const section2_2 = [
     field4: 'Value 4',
     section1: '02/02/26',
     section2: 'B',
+    section3: 2.3,
   },
 ]
 
@@ -114,6 +126,7 @@ const section3_1 = [
     field4: 'Value 4',
     section1: '03/01/26',
     section2: 'A',
+    section3: 1.7,
   },
   {
     field1: 'Value 1',
@@ -122,6 +135,7 @@ const section3_1 = [
     field4: 'Value 4',
     section1: '03/01/26',
     section2: 'A',
+    section3: 1.7,
   },
 ]
 
@@ -133,6 +147,7 @@ const section3_2 = [
     field4: 'Value 4',
     section1: '03/01/26',
     section2: 'B',
+    section3: 2.3,
   },
   {
     field1: 'Value 1',
@@ -141,6 +156,7 @@ const section3_2 = [
     field4: 'Value 4',
     section1: '03/01/26',
     section2: 'B',
+    section3: 2.3,
   },
   {
     field1: 'Value 1',
@@ -149,6 +165,7 @@ const section3_2 = [
     field4: 'Value 4',
     section1: '03/01/26',
     section2: 'B',
+    section3: 2.3,
   },
 ]
 

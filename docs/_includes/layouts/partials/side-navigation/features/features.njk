@@ -1,0 +1,26 @@
+{%- from "moj/components/side-navigation/macro.njk" import mojSideNavigation %}
+
+{{
+  mojSideNavigation({
+    classes: 'govuk-!-padding-top-0',
+    sections: [
+      {
+        heading: {
+          text: "Features"
+        },
+        items: [
+          {
+            text: 'Filters',
+            href: ('/features/filtering/filters'),
+            active: page.filePathStem.indexOf('/features/filtering/filters') === 0
+          },
+          {
+            text: 'Managing reports',
+            href: ('/features/managing-reports'),
+            active: page.filePathStem.indexOf('/features/managing-reports') === 0
+          }
+        ]
+      }
+    ]
+  })
+}}

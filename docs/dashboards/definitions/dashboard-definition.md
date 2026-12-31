@@ -12,14 +12,14 @@ The dashboard definition is responsible for defining the structure and IA of a d
 - zero or many visualisations within a section
 - zero or many dashboard children (for parent-child dashboards)
 
-**contents**
+## Definition
 - [Definition](#definition)
 - [Basic example](#basic-example)
 - [Parent-child example](#parent-child-example)
 
 <hr class='dpr-docs-hr'/>
 
-# Definition
+## Definition
 
 | Name          | Type    | Required | Description                                                             |
 | --------------| ------- | -------- | ------------------------------------------------------------------------|
@@ -31,7 +31,7 @@ The dashboard definition is responsible for defining the structure and IA of a d
 | `section`     | array   | yes      | The dashboard sections. See [Section](#section)                         |
 | `child`       | array   | no       | The dashboard's children. See [Child](#child)                           |
 
-## Metadata
+### Metadata
 
 | Name             | Type    | Required | Description                                                          |
 | -----------------| ------- | -------- | ---------------------------------------------------------------------|
@@ -39,7 +39,7 @@ The dashboard definition is responsible for defining the structure and IA of a d
 | `owner`          | string  | yes      | The dashboard owner                                                  |
 | `datasource`     | string  | no       | The dashboard data source                      |
 
-## Section
+### Section
 
 | Name             | Type    | Required | Description                                                          |
 | -----------------| ------- | -------- | ---------------------------------------------------------------------|
@@ -48,7 +48,7 @@ The dashboard definition is responsible for defining the structure and IA of a d
 | `description`    | string  | yes      | The section description                                               |
 | `visualisation`  | array   | yes      | The visualisation definitions. See [Visualisation Definition](/dashboards/visualisations/visualisation-definition/)   |
 
-## Child
+### Child
 
 | Name             | Type    | Required | Description                                                          |
 | -----------------| ------- | -------- | ---------------------------------------------------------------------|
@@ -56,7 +56,7 @@ The dashboard definition is responsible for defining the structure and IA of a d
 
 <hr class='dpr-docs-hr'/>
 
-# Basic example
+## Basic example
 
 ```js
 {
@@ -96,7 +96,7 @@ The dashboard definition is responsible for defining the structure and IA of a d
 
 <hr class='dpr-docs-hr'/>
 
-# Parent-child example
+## Parent-child example
 
 For parent-child dashboards, the `child` property specifies a dashboard that holds zero or many child dashboards.
 Different dashboards may use different datasets in order to display visualisations bearing different data subjects.

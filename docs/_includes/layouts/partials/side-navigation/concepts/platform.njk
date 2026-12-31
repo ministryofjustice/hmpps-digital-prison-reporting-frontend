@@ -1,0 +1,46 @@
+{%- from "moj/components/side-navigation/macro.njk" import mojSideNavigation %}
+
+{{
+  mojSideNavigation({
+    classes: 'govuk-!-padding-top-0',
+    sections: [
+      {
+        heading: {
+          text: "Concepts"
+        },
+        items: [
+          {
+            text: 'Datasets and workflow',
+            href: ('/concepts/datasets-and-workflow'),
+            active: page.filePathStem.indexOf('/concepts/datasets-and-workflow') === 0
+          },
+          {
+            text: 'Asynchronous requests',
+            href: ('/concepts/async-requests'),
+            active: page.filePathStem.indexOf('/concepts/async-requests') === 0
+          },
+          {
+            text: 'Synchronous requests',
+            href: ('/concepts/sync-requests'),
+            active: page.filePathStem.indexOf('/concepts/sync-requests') === 0
+          },
+          {
+            text: 'Filtering',
+            href: ('/concepts/filtering'),
+            active: page.filePathStem.indexOf('/concepts/filtering') === 0
+          },
+          {
+            text: 'Reporting Routes',
+            href: ('/concepts/routes'),
+            active: page.filePathStem.indexOf('/concepts/routes') === 0
+          },
+          {
+            text: 'Environments',
+            href: ('/concepts/environments'),
+            active: page.filePathStem.indexOf('/concepts/environments') === 0
+          }
+        ]
+      }
+    ]
+  })
+}}

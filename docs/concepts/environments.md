@@ -1,7 +1,7 @@
 ---
 layout: layouts/get-started.njk
 title: Environments
-subsection: Platform
+subsection: Platform Concept
 ---
 
 ## Dev

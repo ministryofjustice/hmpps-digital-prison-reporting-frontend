@@ -1,6 +1,7 @@
 import { Response } from 'express'
 import { FilterType } from '../components/_filters/filter-input/enum'
 import { appendDateRangeValue, resolveDateRangeDefaults } from '../components/_inputs/date-range/utils'
+import { getParentChildFilters } from '../components/_dashboards/dashboard-filters/utils'
 import {
   appendGranularDateRangeValue,
   resolveGranularDateRangeDefaults,
@@ -46,6 +47,9 @@ export const getDefinitionByType = async (
     fields = getFields(definition)
   } else {
     definition = await services.dashboardService.getDefinition(token, reportId, id, queryData)
+    if ('childVariants' in definition && definition.childVariants?.length) {
+      definition.filterFields = getParentChildFilters(definition)
+    }
     fields = getDashboardFields(definition)
   }
 
@@ -475,7 +479,7 @@ const appendFilterDefaults = (params: URLSearchParams, field: FieldWithFilter) =
  * @param {components['schemas']['FieldDefinition'][]} fields
  * @return {*}
  */
-export const getDefaultColumnsQueryString = (fields: components['schemas']['FieldDefinition'][]) => {
+export const getDefaultColumnsQueryString = (fields: components['schemas']['FieldDefinition'][]): string => {
   const visibleCols = visibleColumns(fields)
   const mandatoryCols = mandatoryColumns(fields)
   const defaultColumns = Array.from(new Set([...mandatoryCols, ...visibleCols]))

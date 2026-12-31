@@ -7,6 +7,15 @@ import { ReportData } from '../my-reports/builder'
 import { QuerySummaryItem } from 'src/dpr/components/_async/request-details/types'
 import { components } from 'src/dpr/types/api'
 import { InteractiveQueryStrings } from 'src/dpr/utils/queryMappers'
+import { ReportType } from 'src/dpr/types/UserReports'
+
+export interface RequestReportRouteParam extends Record<string, string | undefined> {
+  type: ReportType
+  reportId: string
+  id: string
+  executionId?: string
+  internalRequestId?: string
+}
 
 export interface RequestProductParams {
   req: Request
@@ -42,6 +51,7 @@ export interface RequestDashboardParams {
   reportId: string
   id: string
   queryParams: Record<string, string> | ParsedQs
+  childQueryParams?: { variantId: string; query: Record<string, string> | ParsedQs }[] | undefined
   fields: components['schemas']['FieldDefinition'][]
   querySummary: QuerySummaryItem[]
   childVariants: components['schemas']['DashboardDefinition'][]

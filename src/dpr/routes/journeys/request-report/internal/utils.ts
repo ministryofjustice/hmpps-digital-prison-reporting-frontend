@@ -1,9 +1,11 @@
 import { Request, Response } from 'express'
 import { Services } from 'src/dpr/types/Services'
-import { RequestStatus } from 'src/dpr/types/UserReports'
-import { getDashboardFields, getFields } from 'src/dpr/utils/definitionUtils'
+import { ReportType, RequestStatus } from 'src/dpr/types/UserReports'
+import { getDefinitionByType, getFields } from 'src/dpr/utils/definitionUtils'
 import {
+  getChildQueryParams,
   getInteractiveQueryStringRequest,
+  getParentParams,
   getPrerequestQueryRequest,
   qsToQueryObject,
 } from 'src/dpr/utils/queryMappers'
@@ -11,6 +13,8 @@ import { getActiveJourneyValue } from 'src/dpr/utils/sessionHelper'
 import { buildFilterData, buildSortData } from 'src/dpr/components/_async/async-filters-form/utils'
 import { buildQuerySummary } from 'src/dpr/components/_async/request-details/utils'
 import { components } from 'src/dpr/types/api'
+import { FilterFieldWithVariant } from 'src/dpr/components/_dashboards/dashboard-filters/utils'
+import { RequestReportRouteParam } from '../types'
 
 /**
  * Checks whether an internal request exists in state for the current internal request
@@ -44,7 +48,7 @@ export const checkStoreForValidInternalRequestState = async (req: Request, res: 
  * @return {*}
  */
 export const getReportRequestDataFromRequestQuery = async (req: Request, token: string, services: Services) => {
-  const { reportId, id, internalRequestId } = req.params as { reportId: string; id: string; internalRequestId: string }
+  const { reportId, id, internalRequestId } = req.params as RequestReportRouteParam
   const { query } = req
 
   const definition = await services.reportingService.getDefinition(token, reportId, id)
@@ -88,12 +92,13 @@ export const getReportRequestDataFromRequestQuery = async (req: Request, token: 
  * @return {*}
  */
 export const getDashboardRequestDataFromRequestQuery = async (req: Request, token: string, services: Services) => {
-  const { reportId, id, internalRequestId } = req.params as { reportId: string; id: string; internalRequestId: string }
+  const { reportId, id, internalRequestId } = req.params as RequestReportRouteParam
   const { query } = req
 
-  const definition = await services.dashboardService.getDefinition(token, reportId, id)
+  const defData = await getDefinitionByType(ReportType.DASHBOARD, services, token, reportId, id)
+  const definition = defData.definition as components['schemas']['DashboardDefinition']
+  const fields = defData.fields as FilterFieldWithVariant[]
   const childVariants = definition.childVariants ?? []
-  const fields = getDashboardFields(definition)
 
   // Pre filters params
   const queryParams = getQueryParamsForRequest(req, reportId, id, fields, query as Record<string, string | string[]>)
@@ -104,13 +109,17 @@ export const getDashboardRequestDataFromRequestQuery = async (req: Request, toke
   const querySummary = buildQuerySummary(queryParams, fields)
   const filterData = buildFilterData(queryParams)
 
+  const parentQueryParams = getParentParams(definition, fields, queryParams)
+  const childQueryParams = getChildQueryParams(childVariants, fields, queryParams)
+
   return {
     reportId,
     id,
     fields,
     childVariants,
-    queryParams,
+    queryParams: parentQueryParams,
     querySummary,
+    childQueryParams,
     filterData,
     definition,
     internalRequestId,

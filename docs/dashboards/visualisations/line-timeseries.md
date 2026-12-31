@@ -8,16 +8,18 @@ subsection: Visualisation definition
 
 The `line-timeseries` chart visualisation type represents data as a line chart showing historic data.
 
+## Contents
+
 - [When to use](#when-to-use)
 - [When not to use](#when-not-to-use)
 - [How it works](#how-it-works)
 - [Definition](#definition)
-- [Data assumptions](#data-assumptions)
+- [Data constraints](#data-constraints)
 - [Examples](#examples)
 
 <hr class='dpr-docs-hr'/>
 
-# When to use
+## When to use
 
 Use a `line‑timeseries` chart when you need to show how a value changes over time. This chart type emphasizes trends, cycles, seasonality, and long‑term movement, making it ideal for temporal datasets.
 Choose a line‑timeseries chart when:
@@ -32,7 +34,7 @@ Use a line‑timeseries chart when helping users understand how something evolve
 
 <hr class='dpr-docs-hr'/>
 
-# When not to use
+## When not to use
 
 Avoid using a `line‑timeseries` chart when:
 
@@ -45,7 +47,7 @@ Avoid using a `line‑timeseries` chart when:
 
 <hr class='dpr-docs-hr'/>
 
-# How it works
+## How it works
 
 - **Line‑timeseries charts detect partial time periods** (e.g., the first or last month in a range that isn’t a full month).
 - **Partial periods are shown with a dotted line** to distinguish them from complete data.
@@ -54,7 +56,7 @@ Avoid using a `line‑timeseries` chart when:
 
 <hr class='dpr-docs-hr'/>
 
-# Definition
+## Definition
 
 ```js
 {
@@ -72,7 +74,7 @@ See the [Targeting data](/dashboards/visualisations/visualisation-dataset) for a
 
 <hr class='dpr-docs-hr'/>
 
-# Data assumptions
+## Data constraints
 
 - Ensure that your <strong>measure</strong> array in the definition includes an item of `type` of `timestamp` when specifying a timestamp measure.
 - The `timestamp` date format must be one of the following, depending on the granularity of the line chart desired:
@@ -80,9 +82,11 @@ See the [Targeting data](/dashboards/visualisations/visualisation-dataset) for a
   -  `YYYY-MM` for monthly granularity (e.g `2024-01`)
   -  `YYYY` for annual granularity (eg. `2024`)
 
+for more information on date formatting see [Data constraints](../data-constraints.md).
+
 <hr class='dpr-docs-hr'/>
 
-# Examples
+## Examples
 
 - [Daily Granularity](#daily-granularity)
 - [Monthly Granularity](#monthly-granularity)
@@ -90,7 +94,7 @@ See the [Targeting data](/dashboards/visualisations/visualisation-dataset) for a
 
 <hr class='dpr-docs-hr'/>
 
-# Daily Granularity
+## Daily Granularity
 
 This example demonstrates how are `line-timeseries` chart is visualised using data in day format (`YYYY-MM-DD`)
 
@@ -179,7 +183,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Monthly Granularity
+## Monthly Granularity
 
 This example demonstrates how are `line-timeseries` chart is visualised using data in month format (`YYYY-MM`)
 
@@ -267,7 +271,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Yearly Granularity
+## Yearly Granularity
 
 This example demonstrates how are `line-timeseries` chart is visualised using data in year format (`YYYY`)
 

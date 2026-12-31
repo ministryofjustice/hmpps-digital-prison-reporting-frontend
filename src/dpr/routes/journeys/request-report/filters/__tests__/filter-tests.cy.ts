@@ -1,7 +1,11 @@
 import { resetFeatureFlags } from 'test-app/routes/integrationTests/appStateUtils'
-import { checkA11y, executeReportStubs, selectAutocompleteOption } from '../../../../../../cypress-tests/cypressUtils'
+import {
+  checkA11y,
+  executeReportStubs,
+  selectAutocompleteOption,
+} from '../../../../../../../cypress-tests/cypressUtils'
 
-describe('Request a report', () => {
+describe('Request a report - filtering', () => {
   const path = '/embedded/platform/dpr/request-report/report/request-examples/request-example-success/filters'
   const orderPath = '/embedded/platform/dpr/request-report/report/feature-testing/feature-testing-filter-order/filters'
   let field2: Cypress.Chainable<JQuery<HTMLElement>>
@@ -446,14 +450,15 @@ describe('Request a report', () => {
       cy.wait('@requestSubmit')
         .its('request')
         .then(request => {
-          expect(request.query).to.have.property('filters.field1', 'value1.2')
-          expect(request.query).to.have.property('filters.field3.end', '2006-05-04')
-          expect(request.query).to.have.property('filters.field3.start', '2003-02-01')
-          expect(request.query).to.have.property('filters.field7', '2005-02-01')
-          expect(request.query).to.have.property('filters.field8')
-          cy.wrap(request.query['filters.field8']).should('deep.eq', ['value8.2', 'value8.3'])
-          expect(request.query).to.have.property('sortColumn', 'field1')
-          expect(request.query).to.have.property('sortedAsc', 'true')
+          const params = new URL(request.url).searchParams
+
+          expect(params.get('filters.field1')).to.equal('value1.2')
+          expect(params.get('filters.field3.end')).to.equal('2006-05-04')
+          expect(params.get('filters.field3.start')).to.equal('2003-02-01')
+          expect(params.get('filters.field7')).to.equal('2005-02-01')
+          expect(params.getAll('filters.field8')).to.deep.equal(['value8.2', 'value8.3'])
+          expect(params.get('sortColumn')).to.equal('field1')
+          expect(params.get('sortedAsc')).to.equal('true')
         })
     })
   })

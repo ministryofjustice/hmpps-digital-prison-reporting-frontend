@@ -61,6 +61,8 @@ export default class SubscriptionStoreService extends ReportStoreService {
     if (!sub) {
       subscriptions.unshift(reportStateData)
 
+      userConfig.subscriptions = subscriptions
+
       await this.saveState(userId, userConfig)
     }
   }
@@ -75,7 +77,9 @@ export default class SubscriptionStoreService extends ReportStoreService {
     const index = this.findIndexByReportAndVariantId(id, reportId, subscriptions)
 
     if (index >= 0) {
-      userConfig.subscriptions.splice(index, 1)
+      subscriptions.splice(index, 1)
+
+      userConfig.subscriptions = subscriptions
 
       await this.saveState(userId, userConfig)
     }

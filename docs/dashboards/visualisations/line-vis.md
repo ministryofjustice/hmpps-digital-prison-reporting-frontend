@@ -8,6 +8,8 @@ subsection: Visualisation definition
 
 The `line` chart visualisation type represents data as a matrix/heatmap chart visualisation.
 
+## Contents
+
 - [When to use](#when-to-use)
 - [When not to use](#when-not-to-use)
 - [Definition](#definition)
@@ -15,7 +17,7 @@ The `line` chart visualisation type represents data as a matrix/heatmap chart vi
 
 <hr class='dpr-docs-hr'/>
 
-# When to use
+## When to use
 
 Use a `line` chart when you want to show how a value changes across a continuous scale that is not limited to time. Line charts are ideal for highlighting patterns, progression, and relationships in continuous data.
 
@@ -31,7 +33,7 @@ Use a line chart when you need continuity without implying time‑based trends.
 
 <hr class='dpr-docs-hr'/>
 
-# When not to use
+## When not to use
 
 Avoid using a `line` chart when:
 
@@ -48,7 +50,7 @@ If your data represents values over time, use a `line‑timeseries` chart instea
 
 <hr class='dpr-docs-hr'/>
 
-# Definition
+## Definition
 
 ```js
 {
@@ -71,14 +73,14 @@ See the [Targeting data](/dashboards/visualisations/visualisation-dataset) for a
 
 <hr class='dpr-docs-hr'/>
 
-# Examples
+## Examples
 
 - [Define dataset columns as line labels](#define-dataset-columns-as-line-labels)
 - [Dataset values as labels](#dataset-values-as-labels)
 
 <hr class='dpr-docs-hr'/>
 
-# Define dataset columns as line labels
+## Define dataset columns as line labels
 
 In this example we will define which dataset columns to use in the line chart as follows:
 
@@ -153,7 +155,7 @@ This will produce the following chart visualisation
 
 <hr class='dpr-docs-hr'/>
 
-# Dataset values as labels
+## Dataset values as labels
 
 In this example we will use values in a specific column for the line labels, and use another column as the values for the bar.
 

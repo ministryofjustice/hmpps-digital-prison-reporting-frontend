@@ -1,5 +1,50 @@
 Below you can find the changes included in each release.
 
+## 9.21.5
+
+- Upgrade cypress to v16
+
+## 9.21.4
+
+- Bugfix: Default sort column now populated from query params when requesting a report
+
+## 9.21.3
+
+Redis service fixes that address the following issues:
+
+- Missing or uninitialised user configuration fields.
+- Unnecessary Redis reads and writes.
+- Concurrent operations causing inconsistent state.
+- Incorrect handling of stored data and permissions.
+
+## 9.21.2
+
+- Bugfix: Redis reports array is undefined. Fallback to empty array.
+
+## 9.21.1
+
+- Hide owner and author metadata from chart details
+
+## 9.21.0
+
+### Parent-child dashboards filtering
+
+- Filters can now be applied across parent-child dashboards.
+- Filters are combined into a single panel and applied to their relevant datasets.
+- Shared filters are merged, with validation to ensure compatible configurations.
+
+## 9.20.3
+
+- Bugfix: Error when sorting sections containing numbers
+
+## 9.20.2
+
+- Add blacklist for sentry errors
+
+## 9.20.1
+
+- Hide labels for bar/doughnut charts if not enough space available
+
 ## 9.20.0
 
 - Dashboard auditing rules for lists

@@ -5,6 +5,7 @@ import ReportQuery from '../types/ReportQuery'
 import Dict = NodeJS.Dict
 import { ListWithWarnings } from '../data/types'
 import { DEFAULT_DOWNLOAD_FORMAT, DownloadFormat } from '../types/Download'
+import type { ParsedQs } from 'qs'
 
 class ReportingService {
   constructor(private readonly reportingClient: ReportingClient) {
@@ -43,12 +44,7 @@ class ReportingService {
     return this.reportingClient.getDefinition(token, reportId, variantId, query)
   }
 
-  async requestAsyncReport(
-    token: string,
-    reportId: string,
-    variantId: string,
-    query: Record<string, string | boolean | number>,
-  ): Promise<Dict<string>> {
+  async requestAsyncReport(token: string, reportId: string, variantId: string, query: ParsedQs): Promise<Dict<string>> {
     return this.reportingClient.requestAsyncReport(token, reportId, variantId, query)
   }
 

@@ -11,7 +11,7 @@ const reportTemplateExampleListSection: components['schemas']['VariantDefinition
   printable: true,
   specification: {
     template: 'list-section',
-    sections: ['section1', 'section2'],
+    sections: ['section1', 'section2', 'section3'],
     fields: [
       {
         name: 'field1',
@@ -136,6 +136,18 @@ const reportTemplateExampleListSection: components['schemas']['VariantDefinition
         defaultsort: false,
         fieldSource: 'specfield',
         type: 'string',
+        mandatory: false,
+        visible: false,
+        calculated: false,
+        header: false,
+      },
+      {
+        name: 'section3',
+        display: 'Third',
+        sortable: true,
+        defaultsort: false,
+        fieldSource: 'specfield',
+        type: 'double',
         mandatory: false,
         visible: false,
         calculated: false,

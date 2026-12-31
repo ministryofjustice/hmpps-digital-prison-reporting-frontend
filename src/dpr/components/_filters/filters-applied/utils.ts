@@ -2,7 +2,7 @@ import { Request } from 'express'
 import { getActiveJourneyValue } from '../../../utils/sessionHelper'
 import { components } from '../../../types/api'
 import { qsToQueryObject } from '../../../utils/queryMappers'
-import { getFieldsWithFilters } from '../../../utils/definitionUtils'
+import { getFieldsWithInteractiveFilters } from '../../../utils/definitionUtils'
 import { FilterType } from '../filter-input/enum'
 import { formatFilterDisplay } from '../../../utils/filterDisplay'
 
@@ -40,7 +40,7 @@ export function buildAppliedFilters(
   let appliedFilters: AppliedFilterChip[] = []
   if (currentReportFiltersSearch) {
     const query = qsToQueryObject(currentReportFiltersSearch, 'filters.')
-    const filterFields = getFieldsWithFilters(fields)
+    const filterFields = getFieldsWithInteractiveFilters(fields)
     appliedFilters = buildAppliedFilterChips(query, filterFields)
   }
 

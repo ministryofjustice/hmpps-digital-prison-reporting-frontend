@@ -28,7 +28,8 @@ class DefaultFilterValuesService extends ReportStoreService {
     if (!this.enabled) return
 
     const userConfig = await this.getState(userId)
-    await this.init(userConfig, userId)
+
+    userConfig.defaultFilters ??= []
 
     const defaults = {
       reportId,
@@ -36,15 +37,15 @@ class DefaultFilterValuesService extends ReportStoreService {
       values,
     }
 
-    const defaultValuesIndex = await this.getIndex(userId, reportId, id)
-    if (userConfig.defaultFilters !== undefined) {
-      if (defaultValuesIndex === -1) {
-        userConfig.defaultFilters.push(defaults)
-      } else if (typeof defaultValuesIndex === 'number') {
-        userConfig.defaultFilters[defaultValuesIndex] = defaults
-      }
-      await this.saveState(userId, userConfig)
+    const defaultValuesIndex = this.getIndex(userConfig, reportId, id)
+
+    if (defaultValuesIndex === -1) {
+      userConfig.defaultFilters.push(defaults)
+    } else {
+      userConfig.defaultFilters[defaultValuesIndex] = defaults
     }
+
+    await this.saveState(userId, userConfig)
   }
 
   async get(
@@ -90,31 +91,36 @@ class DefaultFilterValuesService extends ReportStoreService {
     })
   }
 
-  private async getIndex(userId: string, reportId: string, id: string) {
-    const userConfig = await this.getState(userId)
-    return userConfig.defaultFilters?.findIndex(defaultFilter => {
-      return defaultFilter.id === id && defaultFilter.reportId === reportId
-    })
+  private getIndex(userConfig: ReportStoreConfig, reportId: string, id: string): number {
+    return (
+      userConfig.defaultFilters?.findIndex(defaultFilter => {
+        return defaultFilter.id === id && defaultFilter.reportId === reportId
+      }) ?? -1
+    )
   }
 
   async delete(userId: string, reportId: string, id: string, type: FiltersType): Promise<void> {
     if (!this.enabled) return
 
     const userConfig = await this.getState(userId)
-    const index = await this.getIndex(userId, reportId, id)
-    if (index !== undefined && index !== -1 && userConfig.defaultFilters) {
-      const defaults = userConfig.defaultFilters[index]
-      if (defaults.values.length > 0) {
-        const updatedValues = defaults.values.filter(value => {
-          const filtersType = !value.type ? FiltersType.REQUEST : value.type
-          return filtersType !== type
-        })
-        userConfig.defaultFilters[index].values = updatedValues
-      } else {
-        userConfig.defaultFilters.splice(index, 1)
-      }
-      await this.saveState(userId, userConfig)
+    const index = this.getIndex(userConfig, reportId, id)
+
+    if (index === -1 || !userConfig.defaultFilters) return
+
+    const defaults = userConfig.defaultFilters[index]
+
+    const updatedValues = defaults.values.filter(value => {
+      const filtersType = value.type ?? FiltersType.REQUEST
+      return filtersType !== type
+    })
+
+    if (updatedValues.length === 0) {
+      userConfig.defaultFilters.splice(index, 1)
+    } else {
+      userConfig.defaultFilters[index].values = updatedValues
     }
+
+    await this.saveState(userId, userConfig)
   }
 }
 

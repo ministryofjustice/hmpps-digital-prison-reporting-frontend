@@ -93,7 +93,7 @@ context('Viewing a parent-child dashboard', () => {
           cy.findByLabelText(/MetricThree values/).should('exist')
 
           cy.findByLabelText(/MetricOne values/).within(() => {
-            checkChartDetails(['Owner', 'Author', 'Values for'], ['Bruce Wayne', 'Alfred Pennyworth', 'Jan 25'])
+            checkChartDetails(['Values for'], ['Jan 25'])
           })
 
           cy.findByLabelText(/MetricThree values/).within(() => {
@@ -108,10 +108,7 @@ context('Viewing a parent-child dashboard', () => {
           cy.findByLabelText(/MetricThree values/).should('exist')
 
           cy.findByLabelText(/MetricThree values/).within(() => {
-            checkChartDetails(
-              ['Data source', 'Owner', 'Author', 'Values for'],
-              ['Daily Planet', 'Perry White', 'Clark Kent', 'Jan 25'],
-            )
+            checkChartDetails(['Data source', 'Values for'], ['Daily Planet', 'Jan 25'])
           })
         })
       })

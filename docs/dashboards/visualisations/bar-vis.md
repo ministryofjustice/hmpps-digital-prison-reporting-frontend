@@ -8,6 +8,8 @@ subsection: Visualisation definition
 
 The `bar` chart visualisation type represents data as a bar chart visualisation.
 
+## Contents
+
 - [When to use](#when-to-use)
 - [When not to use](#when-not-to-use)
 - [Definition](#definition)
@@ -15,7 +17,7 @@ The `bar` chart visualisation type represents data as a bar chart visualisation.
 
 <hr class='dpr-docs-hr'/>
 
-# When to use
+## When to use
 
 Use a bar chart when you want to compare discrete categories or show differences in magnitude between groups. Bar charts make it easy to see which categories are larger or smaller at a glance.
 
@@ -31,7 +33,7 @@ Bar charts are especially effective when clarity and straightforward comparison 
 
 <hr class='dpr-docs-hr'/>
 
-# When not to use
+## When not to use
 
 Avoid using a `bar` chart when:
 
@@ -42,7 +44,7 @@ Avoid using a `bar` chart when:
 - The focus is on overall trends, not the comparison of categories.
 - Your values represent cumulative or flowing data, better suited to an area or line chart.
 
-# Definition
+## Definition
 
 ```js
 {
@@ -81,7 +83,7 @@ option: {
 
 <hr class='dpr-docs-hr'/>
 
-# Examples
+## Examples
 
 - [Define dataset columns as bar labels](#define-dataset-columns-as-bar-labels)
 - [Dataset values as labels](#dataset-values-as-labels)

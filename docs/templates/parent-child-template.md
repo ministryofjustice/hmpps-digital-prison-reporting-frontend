@@ -1,5 +1,5 @@
 ---
-layout: layouts/get-started.njk
+layout: layouts/reports.njk
 title: Parent-child report
 subsection: Report Examples
 ---

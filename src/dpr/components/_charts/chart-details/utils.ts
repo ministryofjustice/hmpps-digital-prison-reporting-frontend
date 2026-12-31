@@ -120,13 +120,15 @@ const createMeta = (metadata: components['schemas']['DashboardDefinition']['meta
     meta.push({ label: 'Data source', value: metadata.datasource })
   }
 
-  if (metadata.owner) {
-    meta.push({ label: 'Owner', value: metadata.owner })
-  }
+  // Temporarily hide owner and author metadata for DPR2-3362
 
-  if (metadata.author) {
-    meta.push({ label: 'Author', value: metadata.author })
-  }
+  // if (metadata.owner) {
+  //   meta.push({ label: 'Owner', value: metadata.owner })
+  // }
+
+  // if (metadata.author) {
+  //   meta.push({ label: 'Author', value: metadata.author })
+  // }
 
   return meta
 }

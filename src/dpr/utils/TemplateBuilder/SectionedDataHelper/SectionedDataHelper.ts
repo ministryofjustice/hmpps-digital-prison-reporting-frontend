@@ -190,6 +190,7 @@ export class SectionedDataHelper {
     const nameOrder = this.getSortField()
     const direction = this.getSortDirection()
     const { sections } = sectionedData
+
     if (sections.length === 0) return sectionedData
 
     // Default order is the order of the keyObj.name fields in the first section
@@ -203,33 +204,36 @@ export class SectionedDataHelper {
       .concat(defaultOrder.filter(name => !nameOrder.includes(name)))
 
     const buildMap = (keyObj: SectionKey[]) =>
-      keyObj.reduce<Record<string, string>>((acc, ko) => ({ ...acc, [ko.name]: ko.value }), {})
+      keyObj.reduce<Record<string, string | number>>((acc, ko) => ({ ...acc, [ko.name]: ko.value }), {})
 
     const sortedSections = [...sections].sort((a, b) => {
       const aMap = buildMap(a.keyObj)
       const bMap = buildMap(b.keyObj)
 
       // Compare using final order
-      const comparisons = finalOrder.map(name => {
-        const aVal = aMap[name] ?? ''
-        const bVal = bMap[name] ?? ''
+      for (const name of finalOrder) {
+        const aVal = String(aMap[name] ?? '')
+        const bVal = String(bMap[name] ?? '')
 
         const aDate = parseIfDate(aVal)
         const bDate = parseIfDate(bVal)
 
-        // date sorting
+        // Date sorting
         if (aDate && bDate) {
           const diff = aDate.valueOf() - bDate.valueOf()
+
           if (diff !== 0) return diff * direction
-          return 0
+        } else {
+          // Numeric and string sorting
+          const diff = aVal.localeCompare(bVal, undefined, {
+            numeric: true,
+          })
+
+          if (diff !== 0) return diff * direction
         }
+      }
 
-        // fallback to string sorting
-        return aVal.localeCompare(bVal, undefined, { numeric: true }) * direction
-      })
-
-      // Return first non-zero comparison
-      return comparisons.find(x => x !== 0) ?? 0
+      return 0
     })
 
     return {

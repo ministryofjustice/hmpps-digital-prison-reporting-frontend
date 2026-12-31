@@ -67,7 +67,7 @@ const buildParentChildReport = (
 export const createReportTemplateData = (
   definition: components['schemas']['SingleVariantReportDefinition'],
   columns: Columns,
-  reportData: Dict<string>[],
+  reportData: Record<string, string>[],
   childData: ChildData[],
   summariesData: AsyncSummary[],
   reportQuery: ReportQuery,
@@ -80,12 +80,12 @@ export const createReportTemplateData = (
     case 'summary-section':
     case 'summary':
     case 'list-section': {
-      return buildReport(definition, columns, reportData as Record<string, string>[], summariesData, reportQuery)
+      return buildReport(definition, columns, reportData, summariesData, reportQuery)
     }
 
     case 'parent-child':
     case 'parent-child-section': {
-      return buildParentChildReport(definition, columns, reportData as Record<string, string>[], childData, reportQuery)
+      return buildParentChildReport(definition, columns, reportData, childData, reportQuery)
     }
 
     default: {

@@ -1,0 +1,32 @@
+{% extends "./base.njk" %}
+{%- from "moj/components/side-navigation/macro.njk" import mojSideNavigation %}
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+
+{% block content %}
+  <div class="govuk-width-container govuk-grid-row app-flex-container">
+    <div class="govuk-grid-column-one-quarter dpr-docs-sidebar">
+      <h3 class="dpr-sidbar-section-titles dpr-sidbar-section-titles--top">Reports</h3>
+      {% include "./partials/side-navigation/reports/example-reports.njk" %}
+      <hr class='dpr-docs-hr--small'/>
+      <h3 class="dpr-sidbar-section-titles">Platform</h3>
+      {% include "./partials/side-navigation/concepts/platform.njk" %}
+      {% include "./partials/side-navigation/features/features.njk" %}
+    </div>
+
+    <div class="govuk-grid-column-three-quarters">
+      <main id="main-content" class="govuk-main-wrapper app-prose-scope" role="main">
+        <h1 class="govuk-heading-xl">
+          {% if not isIndex %}
+            {% if subsection %}<span class="govuk-caption-xl">{{ subsection }}</span>{% endif %}
+          {% endif %}
+          {{ title }}
+        </h1>
+
+        {{ content | safe }}
+
+        {% block exampleContent %}
+        {% endblock %}
+      </main>
+    </div>
+  </div>
+{% endblock %}

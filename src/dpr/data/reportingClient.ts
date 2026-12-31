@@ -8,6 +8,7 @@ import type { ResultWithHeaders } from './restClient'
 import RestClient from './restClient'
 import { ApiConfig, Count, ListWithWarnings } from './types'
 import Dict = NodeJS.Dict
+import type { ParsedQs } from 'qs'
 
 class ReportingClient {
   restClient: RestClient
@@ -99,12 +100,7 @@ class ReportingClient {
       .then(response => <components['schemas']['SingleVariantReportDefinition']>response)
   }
 
-  requestAsyncReport(
-    token: string,
-    reportId: string,
-    variantId: string,
-    query: Record<string, string | boolean | number>,
-  ): Promise<Dict<string>> {
+  requestAsyncReport(token: string, reportId: string, variantId: string, query: ParsedQs): Promise<Dict<string>> {
     this.logInfo('Request report', { reportId, variantId })
 
     return this.restClient

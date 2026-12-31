@@ -3,6 +3,7 @@ import { Services } from '../../../../../types/Services'
 import ViewReportUtils from '../../utils'
 import ErrorHandler from '../../../../../utils/ErrorHandler/ErrorHandler'
 import { LoadType } from '../../../../../types/UserReports'
+import { ViewReportRouteParams } from '../../types'
 
 export class ViewAsyncReportController {
   layoutPath: string
@@ -28,7 +29,7 @@ export class ViewAsyncReportController {
 
   resetColumns: RequestHandler = async (req, res, next) => {
     try {
-      const { id, reportId, tableId } = req.params as { id: string; reportId: string; tableId: string }
+      const { id, reportId, tableId } = req.params as ViewReportRouteParams
 
       // Create the final querystring
       const finalQuery = ViewReportUtils.resetColumnsQueryString(req, { id, reportId, tableId })
